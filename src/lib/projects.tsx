@@ -107,6 +107,15 @@ const projects: Project[] = [
     tags: ['AI', 'Economics', 'Data Vis'],
   },
   {
+    title: 'hn2',
+    blurb:
+      'A clean Material You-style Hacker News reader for Android, with a home-screen widget to keep the front page one glance away. New version of the much-loved, but unmaintained Materialistic app.',
+    repo: 'https://github.com/ndom91/android-hn',
+    demo: 'https://github.com/ndom91/android-hn/releases/latest/download/hn2-debug.apk',
+    status: 'live',
+    tags: ['Android', 'Hacker News'],
+  },
+  {
     title: 'briefkasten',
     blurb:
       'Self-hosted bookmarking and RSS reader web app. Originally written years ago in React, the latest deployed iteration is a SvelteKit rewrite.',
