@@ -84,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-rule px-2 py-0.5 text-xs uppercase tracking-[0.16em] text-muted transition-colors group-hover:border-accent"
+                className="border border-rule px-1.5 py-px text-[11px] uppercase tracking-widest text-muted transition-colors group-hover:border-accent"
               >
                 {tag}
               </span>
