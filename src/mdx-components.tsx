@@ -25,6 +25,7 @@ export const mdxComponents: MDXComponents = {
   img: MdxImage as unknown as MDXComponent,
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
+  table: MdxTable as unknown as MDXComponent,
 }
 
 function MdxImage({ alt = '', className, dataLqip: placeholderSrc, ...props }: MdxImageProps) {
@@ -68,6 +69,15 @@ function MdxImage({ alt = '', className, dataLqip: placeholderSrc, ...props }: M
       {image}
       <figcaption className="mdx-image-caption">{alt}</figcaption>
     </figure>
+  )
+}
+
+// Scroll wide tables in place instead of widening the whole page on mobile.
+function MdxTable(props: ComponentPropsWithoutRef<'table'>) {
+  return (
+    <div className="overflow-x-auto">
+      <table {...props} />
+    </div>
   )
 }
 

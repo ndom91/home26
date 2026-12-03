@@ -141,7 +141,7 @@ export function ScreenshotLink({
 
   return (
     <span
-      className="group/screenshot relative inline-block"
+      className="group/screenshot relative"
       onFocusCapture={loadPreview}
       onPointerEnter={loadPreview}
     >

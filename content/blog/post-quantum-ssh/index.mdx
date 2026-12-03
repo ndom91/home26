@@ -28,7 +28,7 @@ cover:
 >
 > The `^` keeps the default algorithms as fallbacks. This prefers the new algorithms rather than requiring them.
 
-After reading the [NSA's advisory to accelerate the transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) and [Filippo Valsorda's take on it](https://words.filippo.io/nsa-advisory/), I wanted to try post-quantum SSH on my homelab. The [OpenSSH post-quantum page](https://www.openssh.org/pq.html) is also a useful introduction to key exchange.
+After reading the [NSA's advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) to accelerate the transition to post-quantum cryptography and [Filippo Valsorda's take on it](https://words.filippo.io/nsa-advisory/), I wanted to try post-quantum SSH on my homelab. The [OpenSSH post-quantum page](https://www.openssh.org/pq.html) is also a useful introduction to key exchange.
 
 My OPNsense firewall was ready for it, but my Proxmox host and Ubuntu container needed a newer OpenSSH version than their repositories currently provide.
 
