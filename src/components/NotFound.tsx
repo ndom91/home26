@@ -1,3 +1,4 @@
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { Link } from '@tanstack/react-router'
 import { EyebrowBars } from './EyebrowBars'
 import { LifeField } from './LifeField'
@@ -24,7 +25,8 @@ export function NotFound() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_32rem] lg:items-end">
             <h1
               id="notfound-title"
-              className="m-0 min-w-0 text-balance font-heading text-[clamp(6rem,12vw,9.5rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.02em] text-blog-text"
+              data-text="404"
+              className="glitch-text m-0 min-w-0 text-balance font-heading text-[clamp(6rem,12vw,9.5rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.02em] text-blog-text"
             >
               404
             </h1>
@@ -43,7 +45,10 @@ export function NotFound() {
                 className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.7rem] uppercase tracking-[0.16em] [&>a]:relative [&>a]:inline-flex [&>a]:items-center [&>a]:transition-colors [&>a]:hover:text-accent"
                 aria-label="Recover"
               >
-                <Link to="/">&larr; Home</Link>
+                <Link to="/" className="gap-2">
+                  <ArrowLeft aria-hidden="true" size={16} />
+                  Home
+                </Link>
                 <Link to="/blog">Read the blog</Link>
                 <Link to="/projects">See the projects</Link>
               </nav>
