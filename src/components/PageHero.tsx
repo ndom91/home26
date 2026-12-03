@@ -3,7 +3,7 @@ type PageHeroProps = {
   title: string
   description: string
   meta: [primary: string, secondary: string]
-  /** Optical nudge for the title word so it sits tight against the "./" prefix. */
+  /** Optical nudge between the "./" prefix and the word. The y shift moves the prefix, so the word keeps the shared baseline. */
   titleOffset: { x: string; y: string }
 }
 
@@ -14,7 +14,7 @@ export function PageHero({ title, description, meta, titleOffset }: PageHeroProp
         className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.5] dark:opacity-[0.20] mix-blend-overlay"
         aria-hidden="true"
       />
-      <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 min-[820px]:grid-cols-[minmax(0,1fr)_27.5rem]">
+      <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 min-[820px]:items-baseline-last min-[820px]:grid-cols-[minmax(0,1fr)_27.5rem]">
         {/* The Future only ships a 400 file; font-bold is synthesized, like the home wordmark. */}
         <h1
           data-text={`./${title}`}
@@ -22,13 +22,12 @@ export function PageHero({ title, description, meta, titleOffset }: PageHeroProp
         >
           <span
             aria-hidden="true"
-            className="text-[color-mix(in_oklab,var(--ink)_18%,var(--paper))]"
+            className="relative text-[color-mix(in_oklab,var(--ink)_18%,var(--paper))]"
+            style={{ top: `calc(-1 * ${titleOffset.y})` }}
           >
             ./
           </span>
-          <span className="relative" style={{ marginLeft: titleOffset.x, top: titleOffset.y }}>
-            {title}
-          </span>
+          <span style={{ marginLeft: titleOffset.x }}>{title}</span>
         </h1>
         <div className="flex flex-col gap-[22px]">
           <p className="m-0 text-[11px] uppercase tracking-[0.16em] text-muted">
