@@ -46,6 +46,7 @@ export function descriptionFromContent(content: string) {
         block.length > 0 &&
         !block.startsWith('import ') &&
         !block.startsWith('#') &&
+        !block.startsWith('>') &&
         !block.startsWith('```') &&
         !block.startsWith('<')
     )
@@ -59,7 +60,9 @@ export function descriptionFromContent(content: string) {
     .replace(/<[^>]+>/g, '')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[`*_>#]/g, '')
+    .replace(/[`*>#]/g, '')
+    // Emphasis underscores only, so snake_case words survive.
+    .replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
     .replace(/\s+/g, ' ')
     .trim()
 

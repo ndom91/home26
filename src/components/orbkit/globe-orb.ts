@@ -5,9 +5,10 @@ import { shdr14Orb } from './shdr-14'
 // plasma is turned down. Layer a planet surface into the same rotating frame
 // as the plasma: continents with relief and detail, darker oceans, and a cloud
 // shell that turns at its own rate so the two layers parallax.
-const MAIN_ANCHOR = 'void main() {'
-const LIGHT_ANCHOR = 'float lambert = clamp(dot(n, normalize(vec3(-0.45, 0.55, 0.7))), 0.0, 1.0);'
-const LUM_ANCHOR = 'lum = pow(clamp(lum * gainNow, 0.0, 1.0), uP_contrast);'
+export const MAIN_ANCHOR = 'void main() {'
+export const LIGHT_ANCHOR =
+  'float lambert = clamp(dot(n, normalize(vec3(-0.45, 0.55, 0.7))), 0.0, 1.0);'
+export const LUM_ANCHOR = 'lum = pow(clamp(lum * gainNow, 0.0, 1.0), uP_contrast);'
 
 // lightX/lightY shift SHDR-14's fixed upper-left key light, so the pointer or
 // device tilt can steer it.
@@ -57,12 +58,6 @@ const SURFACE = `
   float cloudMask = smoothstep(0.52, 0.68, cloudN);
   lum = mix(lum, 0.25 + lambert, uP_clouds * cloudMask);
   ${LUM_ANCHOR}`
-
-for (const anchor of [MAIN_ANCHOR, LIGHT_ANCHOR, LUM_ANCHOR]) {
-  if (!shdr14Orb.frag.includes(anchor)) {
-    throw new Error(`globe-orb: SHDR-14 shader changed, anchor not found: ${anchor}`)
-  }
-}
 
 export const globeOrb: OrbVariant = {
   ...shdr14Orb,

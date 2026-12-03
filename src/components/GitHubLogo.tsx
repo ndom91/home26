@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-export function GitHub({ className = 'lucide size-4', ...props }: SVGProps<SVGSVGElement>) {
+export function GitHub({ className = 'size-4', ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

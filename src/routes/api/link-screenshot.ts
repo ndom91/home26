@@ -217,15 +217,21 @@ async function cacheScreenshot(
   contentType: string,
   normalizedUrl: string
 ): Promise<ScreenshotResult> {
-  await bucket.put(cacheKey, body, {
-    httpMetadata: {
-      contentType,
-    },
-    customMetadata: {
-      createdAt: new Date().toISOString(),
-      sourceUrl: normalizedUrl,
-    },
-  })
+  // A failed R2 write must not discard an already-paid capture: still serve it.
+  try {
+    await bucket.put(cacheKey, body, {
+      httpMetadata: {
+        contentType,
+      },
+      customMetadata: {
+        createdAt: new Date().toISOString(),
+        sourceUrl: normalizedUrl,
+      },
+    })
+  } catch (error) {
+    // biome-ignore lint/suspicious/noConsole: Emit Worker diagnostics for R2 write failures.
+    console.error(`Link screenshot R2 write failed for ${normalizedUrl} (${cacheKey})`, error)
+  }
 
   screenshotFailureCooldowns.delete(cacheKey)
 

@@ -78,6 +78,13 @@ const config = defineConfig({
       }),
     },
     tanstackStart({
+      router: {
+        codeSplittingOptions: {
+          // Default groupings plus the loader, so `allPosts` in the blog loaders
+          // stays out of the main client bundle.
+          defaultBehavior: [['loader'], ['component'], ['errorComponent'], ['notFoundComponent']],
+        },
+      },
       prerender: {
         enabled: true,
         crawlLinks: true,

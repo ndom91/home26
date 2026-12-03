@@ -58,7 +58,7 @@ function publishedAtFromFrontmatter(content: string): number {
 // then project-card links. A Set preserves insertion order and dedupes, so a
 // URL shared by posts keeps its newest position.
 function collectTargets(): string[] {
-  const posts: { content: string; publishedAt: number }[] = []
+  const posts: { body: string; publishedAt: number }[] = []
 
   for (const entry of readdirSync(BLOG_DIR, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith('.mdx')) {
@@ -66,7 +66,11 @@ function collectTargets(): string[] {
     }
 
     const content = readFileSync(join(entry.parentPath, entry.name), 'utf8')
-    posts.push({ content, publishedAt: publishedAtFromFrontmatter(content) })
+    // Scan only the body, like the site build: frontmatter-only URLs never render.
+    posts.push({
+      body: parseFrontmatter(content)?.body ?? content,
+      publishedAt: publishedAtFromFrontmatter(content),
+    })
   }
 
   posts.sort((a, b) => b.publishedAt - a.publishedAt)
@@ -74,7 +78,7 @@ function collectTargets(): string[] {
   const targets = new Set<string>()
 
   for (const post of posts) {
-    for (const url of collectBlogLinkTargets(post.content)) {
+    for (const url of collectBlogLinkTargets(post.body)) {
       targets.add(url)
     }
   }
@@ -118,12 +122,15 @@ async function main() {
     } catch (error) {
       failed += 1
       console.warn(`  ! ${normalizedUrl}: ${error instanceof Error ? error.message : error}`)
+      // A failure may have consumed Browser Run budget, so pace it like a miss.
+      await sleep(WARM_REQUEST_INTERVAL_MS)
       continue
     }
 
     if (!response.ok) {
       failed += 1
       console.warn(`  ! ${normalizedUrl}: ${response.status} ${response.statusText}`)
+      await sleep(WARM_REQUEST_INTERVAL_MS)
       continue
     }
 

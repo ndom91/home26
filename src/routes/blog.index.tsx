@@ -84,8 +84,8 @@ function BlogIndex() {
             {featuredPost ? <FeaturedPostCard post={featuredPost} /> : null}
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-              {archivePosts.map((post, index) => (
-                <PostCard key={post.slug} post={post} eager={index < 4} />
+              {archivePosts.map((post) => (
+                <PostCard key={post.slug} post={post} />
               ))}
             </div>
           </div>

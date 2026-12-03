@@ -17,11 +17,10 @@ type MDXComponents = Record<string, MDXComponent>
 type MdxImageProps = ImgHTMLAttributes<HTMLImageElement> & { dataLqip?: string }
 
 const ImageZoomDisabledContext = createContext(false)
-const ImageCaptionHandledContext = createContext(false)
 
 export const mdxComponents: MDXComponents = {
   a: MdxAnchor as unknown as MDXComponent,
-  figure: MdxFigure as unknown as MDXComponent,
+  figure: CodeFigure as unknown as MDXComponent,
   img: MdxImage as unknown as MDXComponent,
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
@@ -30,10 +29,9 @@ export const mdxComponents: MDXComponents = {
 
 function MdxImage({ alt = '', className, dataLqip: placeholderSrc, ...props }: MdxImageProps) {
   const isZoomDisabled = useContext(ImageZoomDisabledContext)
-  const isCaptionHandled = useContext(ImageCaptionHandledContext)
   const imageClassName = ['mdx-zoom-image', className].filter(Boolean).join(' ')
 
-  const image = isZoomDisabled ? (
+  return isZoomDisabled ? (
     <ProgressiveImage
       alt={alt}
       className={imageClassName}
@@ -59,17 +57,6 @@ function MdxImage({ alt = '', className, dataLqip: placeholderSrc, ...props }: M
       />
     </Zoom>
   )
-
-  if (!alt || isCaptionHandled) {
-    return image
-  }
-
-  return (
-    <figure className="mdx-image-figure">
-      {image}
-      <figcaption className="mdx-image-caption">{alt}</figcaption>
-    </figure>
-  )
 }
 
 // Scroll wide tables in place instead of widening the whole page on mobile.
@@ -78,24 +65,6 @@ function MdxTable(props: ComponentPropsWithoutRef<'table'>) {
     <div className="overflow-x-auto">
       <table {...props} />
     </div>
-  )
-}
-
-function MdxFigure({ children, className, ...props }: ComponentPropsWithoutRef<'figure'>) {
-  if (className?.split(' ').includes('mdx-image-figure')) {
-    return (
-      <ImageCaptionHandledContext.Provider value={true}>
-        <figure className={className} {...props}>
-          {children}
-        </figure>
-      </ImageCaptionHandledContext.Provider>
-    )
-  }
-
-  return (
-    <CodeFigure className={className} {...props}>
-      {children}
-    </CodeFigure>
   )
 }
 

@@ -28,7 +28,7 @@ The site should stay static, lean, and fast. Blog content lives in this reposito
 - `src/routes/__root.tsx` defines the root HTML shell, global head links, and theme bootstrap script.
 - `src/router.tsx` creates the TanStack Router instance.
 - `content-collections.ts` defines the blog content schema, slug derivation, cover image imports, and MDX component imports.
-- `src/lib/blog.ts` exposes sorted and filtered generated Content Collections posts.
+- `src/lib/blog.ts` exposes sorted generated Content Collections posts.
 - `content/blog/**/index.mdx` and `content/blog/*.mdx` contain blog posts.
 - `src/components/mdx/` contains React components intended for MDX usage.
 - `src/mdx-components.tsx` provides the MDX component mapping.
@@ -49,7 +49,6 @@ description: Short summary used on index pages and metadata.
 publishedAt: 2026-05-10
 tags:
   - example
-draft: false
 cover:
   imageFile: ./cover.png
 discussionAtprotoUri: at://did:plc:example/app.bsky.feed.post/example
@@ -60,11 +59,11 @@ discussionAtprotoUri: at://did:plc:example/app.bsky.feed.post/example
 
 Notes:
 
-- `description`, `tags`, `draft`, `cover`, and `discussionAtprotoUri` are optional.
+- `description`, `tags`, `cover`, and `discussionAtprotoUri` are optional.
 - `publishedAt` is preferred; legacy `date` is still accepted by the transform.
 - If `description` is omitted, it is derived from the first suitable content paragraph.
 - Slugs are derived from the file path. For example, `content/blog/macbook/index.mdx` becomes `/blog/macbook`; `content/blog/hello-mdx.mdx` becomes `/blog/hello-mdx`.
-- Draft posts are filtered out by `getPublishedPosts()` and `getPublishedPost()`.
+- Keep drafts outside `content/blog/`: everything there is compiled and shipped.
 - Cover images are imported at build time through the `#content/*` import alias.
 
 ## MDX Pipeline

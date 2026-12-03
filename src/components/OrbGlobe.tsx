@@ -23,7 +23,10 @@ const ORB_PARAMS = {
 
 // orbkit's demo is 140 cells across 280px. `cells` counts cells per canvas
 // width, so scale it with our much larger orb to keep the same 2px dots.
+// MAX_DPR renders the canvas at 1/CELL_PX of the CSS size, so each dot is one
+// canvas pixel and the shader runs once per dot instead of CELL_PX² times.
 const CELL_PX = 2
+const MAX_DPR = 1 / CELL_PX
 
 // How far the pointer or tilt can swing the key light. 1 moves it roughly a
 // quarter turn around the orb.
@@ -174,12 +177,11 @@ export function OrbGlobe() {
       {colors && measured ? (
         <ShaderOrb
           variant={globeOrb}
-          className="absolute inset-0 size-full"
+          // pixelated keeps the upscaled one-pixel dots crisp instead of blurred.
+          className="absolute inset-0 size-full [image-rendering:pixelated]"
           params={paramsRef.current}
           colors={colors}
-          // Content is quantized to 2px cells, so a 1x backing store loses no
-          // detail and keeps the layered surface noise cheap on retina.
-          maxDpr={1}
+          maxDpr={MAX_DPR}
         />
       ) : null}
     </div>

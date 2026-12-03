@@ -346,6 +346,8 @@ export function ShaderOrb({
   const stateVolumesRef = useRef(stateVolumes)
   const volumesRef = useRef(volumes)
   const pausedRef = useRef(paused)
+  // Set only under reduced motion, where no loop picks up prop changes.
+  const redrawRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     stateRef.current = state
@@ -356,6 +358,7 @@ export function ShaderOrb({
     stateVolumesRef.current = stateVolumes
     volumesRef.current = volumes
     pausedRef.current = paused
+    redrawRef.current?.()
   }, [state, params, colors, statePresets, stateColors, stateVolumes, volumes, paused])
 
   useEffect(() => {
@@ -467,7 +470,13 @@ export function ShaderOrb({
       resize()
 
       const resizeObserver =
-        typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null
+        typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(() => {
+              resize()
+              // A size change clears the canvas; the loop repaints, a still frame must redraw.
+              redrawRef.current?.()
+            })
+          : null
       resizeObserver?.observe(canvas)
 
       /* --- visibility: don't burn a render loop on an offscreen orb -------- */
@@ -477,8 +486,12 @@ export function ShaderOrb({
           ? new IntersectionObserver(
               (entries) => {
                 visible = Boolean(entries[0]?.isIntersecting)
-                if (visible) {
+                if (!visible) {
+                  cancelAnimationFrame(raf)
+                  raf = 0
+                } else if (!raf && !reduceMotion) {
                   last = performance.now() / 1000
+                  raf = requestAnimationFrame(loop)
                 }
               },
               { rootMargin: '150px 0px', threshold: 0 }
@@ -526,7 +539,7 @@ export function ShaderOrb({
         const stateVolume = stateVolumesRef.current?.[stateRef.current]
         const targetIn = liveVolumes?.input ?? stateVolume?.input ?? tin
         const targetOut = liveVolumes?.output ?? stateVolume?.output ?? tout
-        const kVol = 1 - Math.exp(-dt * 12)
+        const kVol = snap ? 1 : 1 - Math.exp(-dt * 12)
         cur.in += (targetIn - cur.in) * kVol
         cur.out += (targetOut - cur.out) * kVol
 
@@ -648,6 +661,7 @@ export function ShaderOrb({
       }
 
       const releaseGL = () => {
+        redrawRef.current = null
         resizeObserver?.disconnect()
         intersectionObserver?.disconnect()
         gl.deleteProgram(prog)
@@ -661,6 +675,8 @@ export function ShaderOrb({
         // state's targets, since a spring would only be part-way there.
         tSec = 1
         uploadAndDraw(1, true)
+        // dt = 0 redraws the same still frame: no clock advances, targets snap.
+        redrawRef.current = () => uploadAndDraw(0, true)
         return releaseGL
       }
 
@@ -669,7 +685,7 @@ export function ShaderOrb({
         const now = performance.now() / 1000
         const dt = Math.min(now - last, 0.05)
         last = now
-        if (!visible || pausedRef.current) return
+        if (pausedRef.current) return
         tSec += dt
 
         /*
@@ -721,7 +737,8 @@ export function ShaderOrb({
         frame above.
       */
       uploadAndDraw(1)
-      loop()
+      // Offscreen orbs start when the IntersectionObserver reports them visible.
+      if (visible) loop()
 
       return () => {
         cancelAnimationFrame(raf)

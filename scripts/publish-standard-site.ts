@@ -23,7 +23,6 @@ type FrontmatterPost = {
   contentPath: string
   date: string
   description: string
-  draft: boolean
   frontmatter: string
   publishedAt: string
   slug: string
@@ -85,7 +84,7 @@ if (session && session.did !== DID) {
 }
 
 const publicationUri = await upsertPublication()
-const posts = readPosts().filter((post) => !post.draft && (!options.post || post.slug === options.post))
+const posts = readPosts().filter((post) => !options.post || post.slug === options.post)
 
 if (options.post && posts.length === 0) {
   throw new Error(`No published post found for slug: ${options.post}`)
@@ -325,7 +324,6 @@ function readPost(contentPath: string): FrontmatterPost {
     // Same derivation as the site (content-collections.ts), so ATproto and
     // ndo.dev always show the same description.
     description: string(data.description) ?? descriptionFromContent(body),
-    draft: data.draft === true,
     frontmatter: raw,
     publishedAt,
     slug: slugFromPath(relative(BLOG_ROOT, contentPath)),

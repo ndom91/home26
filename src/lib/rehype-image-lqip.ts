@@ -13,12 +13,7 @@ interface VFile {
   path?: string
 }
 
-// The first image in a post may be above the fold, so only later ones lazy-load.
-async function addLqips(
-  node: HastNode,
-  filePath: string,
-  state: { seenImage: boolean }
-): Promise<void> {
+async function addLqips(node: HastNode, filePath: string): Promise<void> {
   if (node.type === 'element' && node.tagName === 'img') {
     const src = node.properties?.src
 
@@ -43,13 +38,12 @@ async function addLqips(
         node.properties.width = width
         node.properties.height = height
         node.properties.decoding = 'async'
-        if (state.seenImage) node.properties.loading = 'lazy'
+        node.properties.loading = 'lazy'
       }
-      state.seenImage = true
     }
   }
 
-  for (const child of node.children ?? []) await addLqips(child, filePath, state)
+  for (const child of node.children ?? []) await addLqips(child, filePath)
 }
 
 /**
@@ -62,6 +56,6 @@ export function rehypeImageLqip() {
       return
     }
 
-    await addLqips(tree, file.path, { seenImage: false })
+    await addLqips(tree, file.path)
   }
 }

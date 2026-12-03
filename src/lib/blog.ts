@@ -4,12 +4,8 @@ export type BlogPost = (typeof allPosts)[number]
 
 export type PostListItem = BlogPost
 
-function getAllPosts() {
-  return [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-}
-
 export function getPublishedPosts() {
-  return getAllPosts().filter((post) => !post.draft)
+  return [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 }
 
 export function getPublishedPost(slug: string) {

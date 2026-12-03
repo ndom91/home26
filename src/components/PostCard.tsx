@@ -4,7 +4,7 @@ import { pointerSweepHandlers, pointerSweepOverlayClass } from '../lib/pointer-s
 import { PostCardMeta, PostCardTags } from './PostCardMeta'
 import { PostCover, postCardShellClass } from './PostCover'
 
-export function PostCard({ post, eager = false }: { post: PostListItem; eager?: boolean }) {
+export function PostCard({ post }: { post: PostListItem }) {
   return (
     <Link
       to="/blog/$slug"
@@ -19,7 +19,7 @@ export function PostCard({ post, eager = false }: { post: PostListItem; eager?: 
         className="relative z-1 overflow-hidden border-b border-blog-rule"
         imageClassName="aspect-4/3 w-full object-cover transition-transform duration-400 ease-smooth-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         sizes="(min-width: 96rem) 25vw, (min-width: 80rem) 33vw, (min-width: 40rem) 50vw, 100vw"
-        loading={eager ? 'eager' : 'lazy'}
+        loading="lazy"
         decoding="async"
       />
       <div className="relative z-1 flex flex-1 flex-col p-4">
