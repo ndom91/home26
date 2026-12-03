@@ -1,4 +1,5 @@
 import { type PostListItem, readTimeLabel } from '../lib/blog'
+import { Tag } from './Tag'
 
 export function PostCardMeta({
   post,
@@ -24,12 +25,5 @@ export function PostCardMeta({
 }
 
 export function PostCardTags({ post }: { post: PostListItem }) {
-  return post.tags.slice(0, 2).map((tag) => (
-    <span
-      key={tag}
-      className="font-mono border border-blog-rule bg-blog-bg px-1.5 py-px text-[11px] uppercase tracking-widest text-blog-muted transition-colors group-hover:border-blog-accent group-hover:text-blog-tag-hover"
-    >
-      {tag}
-    </span>
-  ))
+  return post.tags.slice(0, 2).map((tag) => <Tag key={tag}>{tag}</Tag>)
 }

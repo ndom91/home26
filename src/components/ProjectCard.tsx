@@ -2,16 +2,14 @@ import { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut'
 import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen'
 import { Star } from '@phosphor-icons/react/dist/csr/Star'
 import type { Icon } from '@phosphor-icons/react/lib'
-import { pointerSweepHandlers } from '../lib/pointer-sweep'
+import { pointerSweepHandlers, pointerSweepOverlayClass } from '../lib/pointer-sweep'
 import type { Project, ProjectStatus } from '../lib/projects'
 import { GitHub } from './GitHubLogo'
 import { ProgressiveImage } from './ProgressiveImage'
+import { Tag } from './Tag'
 
 const cardFlairClass =
   'group relative z-0 flex h-full flex-col bg-paper [--detail-accent:var(--globe-accent)] hover:z-20 focus-within:z-20'
-
-const cardFlairOverlayClass =
-  'pointer-sweep pointer-events-none absolute inset-0 z-0 overflow-hidden [--sweep-inset:-30%] [--sweep-width:min(42rem,190%)] [--sweep-mid:0.12] [--sweep-peak:0.16]'
 
 const statusStyles: Record<ProjectStatus, { dot: string; label: string }> = {
   live: { dot: 'bg-emerald-500', label: 'Live' },
@@ -40,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <div className={cardFlairClass} {...pointerSweepHandlers}>
-      <div aria-hidden="true" className={cardFlairOverlayClass} />
+      <div aria-hidden="true" className={pointerSweepOverlayClass} />
       {project.image ? (
         <div className="relative z-1 overflow-hidden border-b border-rule">
           <ProgressiveImage
@@ -81,12 +79,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.tags.length > 0 ? (
           <div className="mt-4 mb-5 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="sweep-edge border border-rule px-1.5 py-px text-[11px] uppercase tracking-widest text-muted"
-              >
-                {tag}
-              </span>
+              <Tag key={tag}>{tag}</Tag>
             ))}
           </div>
         ) : null}

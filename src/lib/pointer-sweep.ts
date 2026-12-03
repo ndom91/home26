@@ -162,6 +162,10 @@ function handlePointerLeave(event: PointerEvent<HTMLElement>) {
   sweeps.delete(el)
 }
 
+/** Absolutely positioned sweep layer for cards whose content sits above it at `z-1`. */
+export const pointerSweepOverlayClass =
+  'pointer-sweep pointer-events-none absolute inset-0 z-0 overflow-hidden [--sweep-inset:-30%] [--sweep-width:min(42rem,190%)] [--sweep-mid:0.12] [--sweep-peak:0.16]'
+
 /** Pointer handlers to spread onto an element for the accent-sweep effect. */
 export const pointerSweepHandlers = {
   onPointerEnter: handlePointerEnter,

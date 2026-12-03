@@ -3,9 +3,9 @@ import type { PostListItem } from '../lib/blog'
 import { FieldNoteBadge } from './FieldNoteBadge'
 import { ProgressiveImage } from './ProgressiveImage'
 
-// Shared shell for post list cards (PostCard, FeaturedPostCard).
+// Shared shell for post list cards (PostCard, FeaturedPostCard); both run the pointer sweep.
 export const postCardShellClass =
-  'group overflow-hidden border border-blog-rule bg-blog-panel transition-[border-color,background-color,translate,scale] duration-250 ease-smooth-out hover:-translate-y-0.5 hover:border-blog-accent hover:bg-blog-hover active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0'
+  'group relative overflow-hidden [--detail-accent:var(--globe-accent)] border border-blog-rule bg-blog-panel transition-[border-color,background-color,translate,scale] duration-250 ease-smooth-out hover:-translate-y-0.5 hover:border-blog-accent hover:bg-blog-hover active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:translate-y-0'
 
 type PostCoverProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'srcSet'> & {
   post: PostListItem

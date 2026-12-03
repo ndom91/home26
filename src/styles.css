@@ -174,7 +174,6 @@
   --color-blog-faint: var(--blog-faint);
   --color-blog-empty: var(--blog-empty);
   --color-blog-description: var(--blog-description);
-  --color-blog-tag-hover: var(--blog-tag-hover);
   --color-blog-accent: var(--blog-accent);
 
   --ease-spring-toggle: cubic-bezier(0.2, 0.9, 0.15, 1.15);
@@ -208,7 +207,6 @@
     --blog-faint: #9d8492;
     --blog-empty: #8d7582;
     --blog-description: #57444f;
-    --blog-tag-hover: #1b1318;
     --blog-accent: #853957;
     color-scheme: light;
   }
@@ -234,7 +232,6 @@
     --blog-faint: #6f5a66;
     --blog-empty: #8e7b86;
     --blog-description: #c9b8c2;
-    --blog-tag-hover: #e9dde3;
     --blog-accent: #d88aa8;
     color-scheme: dark;
   }
