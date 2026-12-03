@@ -89,8 +89,6 @@ Then I generated a new key at a different path, leaving the old one alone:
 
 Optionally choose a passphrase when prompted. The file ending in `.pub` is the public key to add to a server; the other file is your private key and stays on your Mac.
 
-I generated the key with 10.6, then accidentally connected with Apple's 10.5 client. It failed with `unknown or unsupported key type`.
-
 To prefer Homebrew's tools in zsh, add this to `~/.zshrc`:
 
 ```bash
@@ -138,7 +136,7 @@ I tested the hybrid host key explicitly:
 ssh -vv -o HostKeyAlgorithms=ssh-mldsa44-ed25519 my-firewall
 ```
 
-This time the output included `kex: host key algorithm: ssh-mldsa44-ed25519`. If SSH asks you to trust a new host key, compare its fingerprint with the one shown on the firewall's trusted console before accepting it. On my OPNsense installation, the public host keys are under `/conf/sshd/`; `ssh-keygen -lf /path/to/host_key.pub` prints a fingerprint.
+This time the output included `kex: host key algorithm: ssh-mldsa44-ed25519`. If SSH asks you to trust a new host key, compare its fingerprint with the one shown on the firewall's trusted console before accepting it.
 
 To require that host key on future connections, I added a host-specific setting **above** `Host *`:
 
