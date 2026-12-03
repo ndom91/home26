@@ -4,8 +4,8 @@ import { LifeField } from '../components/LifeField'
 import { OrbGlobe } from '../components/OrbGlobe'
 import { SiteHeader } from '../components/SiteHeader'
 import { fontPreload } from '../lib/font-preload'
+import { pointerSweepHandlers } from '../lib/pointer-sweep'
 import { canonicalLink } from '../lib/social-meta'
-import { usePointerSweep } from '../lib/use-pointer-sweep'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -20,7 +20,7 @@ export const Route = createFileRoute('/')({
 
 const homeBarCellClass = 'px-5 py-4'
 const detailCardClass =
-  'pointer-sweep relative min-h-32 overflow-hidden border-r border-rule p-[1.15rem] [--hover-color-strength:1] [--hover-tilt:2.5deg] [--hover-x:50%] max-[520px]:min-h-28 max-[520px]:p-4'
+  'pointer-sweep relative min-h-32 overflow-hidden border-r border-rule p-[1.15rem] max-[520px]:min-h-28 max-[520px]:p-4'
 const detailLabelClass = 'relative z-1 mb-2 block text-[0.72rem] uppercase tracking-[0.22em]'
 const detailValueClass = 'relative z-1 text-[0.72rem] uppercase tracking-[0.14em] text-muted'
 
@@ -35,8 +35,6 @@ const details = [
   { label: 'Source', value: 'Open', accentClass: '[--detail-accent:118_76_153]' },
 ] as const
 function Home() {
-  const pointerSweep = usePointerSweep()
-
   return (
     <main className="relative grid min-h-dvh grid-rows-[auto_1fr_auto] overflow-hidden bg-paper font-body text-ink">
       <LifeField />
@@ -82,7 +80,7 @@ function Home() {
               <div
                 key={detail.label}
                 className={`${detailCardClass} ${detail.accentClass} ${index < 2 ? 'border-b border-rule' : ''}`}
-                {...pointerSweep}
+                {...pointerSweepHandlers}
               >
                 <strong className={detailLabelClass}>{detail.label}</strong>
                 <span className={detailValueClass}>{detail.value}</span>

@@ -2,13 +2,13 @@ import { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut'
 import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen'
 import { Star } from '@phosphor-icons/react/dist/csr/Star'
 import type { Icon } from '@phosphor-icons/react/lib'
+import { pointerSweepHandlers } from '../lib/pointer-sweep'
 import type { Project, ProjectStatus } from '../lib/projects'
-import { usePointerSweep } from '../lib/use-pointer-sweep'
 import { GitHub } from './GitHubLogo'
 import { ProgressiveImage } from './ProgressiveImage'
 
 const cardFlairClass =
-  'group relative z-0 flex h-full flex-col bg-paper [--detail-accent:var(--globe-accent)] [--hover-color-strength:1] [--hover-tilt:2.5deg] [--hover-x:50%] hover:z-20 focus-within:z-20'
+  'group relative z-0 flex h-full flex-col bg-paper [--detail-accent:var(--globe-accent)] hover:z-20 focus-within:z-20'
 
 const cardFlairOverlayClass =
   'pointer-sweep pointer-events-none absolute inset-0 z-0 overflow-hidden [--sweep-inset:-30%] [--sweep-width:min(42rem,190%)] [--sweep-mid:0.12] [--sweep-peak:0.16]'
@@ -25,7 +25,6 @@ const iconLinkClass =
 export function ProjectCard({ project }: { project: Project }) {
   const status = statusStyles[project.status]
   const titleHref = project.demo ?? project.repo
-  const pointerSweep = usePointerSweep()
 
   const iconLinks: { href: string; label: string; Icon: Icon | typeof GitHub }[] = []
   if (project.repo)
@@ -40,7 +39,7 @@ export function ProjectCard({ project }: { project: Project }) {
     iconLinks.push({ href: project.docs, label: `${project.title} documentation`, Icon: BookOpen })
 
   return (
-    <div className={cardFlairClass} {...pointerSweep}>
+    <div className={cardFlairClass} {...pointerSweepHandlers}>
       <div aria-hidden="true" className={cardFlairOverlayClass} />
       {project.image ? (
         <div className="relative z-1 overflow-hidden border-b border-rule">

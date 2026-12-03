@@ -310,12 +310,12 @@
   }
 }
 
-/* Pointer-driven accent sweep + grit, driven by src/lib/use-pointer-sweep.ts
+/* Pointer-driven accent sweep + grit, driven by src/lib/pointer-sweep.ts
    (--hover-x, --hover-tilt, --hover-color-strength) and coloured by
    --detail-accent. Lights up on its own hover or on a parent .group hover.
    Knobs: --sweep-inset, --sweep-width, --sweep-mid, --sweep-peak. */
 @utility pointer-sweep {
-  --sweep-int: calc(var(--hover-color-strength) * var(--sweep-dampen));
+  --sweep-int: calc(var(--hover-color-strength, 1) * var(--sweep-dampen));
 
   &::before,
   &::after {
@@ -342,8 +342,8 @@
       transparent
     );
     filter: blur(8px);
-    translate: calc(var(--hover-x) - 50%) 0;
-    rotate: var(--hover-tilt);
+    translate: calc(var(--hover-x, 50%) - 50%) 0;
+    rotate: var(--hover-tilt, 2deg);
   }
 
   &::after {
@@ -368,8 +368,9 @@
 }
 
 /* Lights the part of an element's 1px border the pointer-sweep band is over.
-   --hover-x comes from the card (use-pointer-sweep.ts); --badge-x is the
-   element's left offset in that card, measured once on pointer enter. */
+   --hover-x comes from the card (pointer-sweep.ts); --badge-x is the
+   element's left offset in that card, measured once on pointer enter.
+   Knob: --sweep-edge-width (band width). */
 @property --sweep-edge-glow {
   syntax: '<number>';
   inherits: false;
@@ -377,6 +378,7 @@
 }
 
 @utility sweep-edge {
+  --sweep-edge-width: 20rem;
   position: relative;
 
   &::before {
@@ -392,8 +394,8 @@
         transparent
       )
       no-repeat;
-    background-size: 20rem 100%;
-    background-position-x: calc(var(--hover-x) - var(--badge-x, 0px) - 10rem);
+    background-size: var(--sweep-edge-width) 100%;
+    background-position-x: calc(var(--hover-x, 50%) - var(--badge-x, 0px) - var(--sweep-edge-width) / 2);
     /* Show the gradient only on the border ring. */
     mask:
       linear-gradient(#000 0 0) content-box exclude,
