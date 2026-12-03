@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { ArrowLeft } from 'lucide-react'
 import { type CSSProperties, Suspense, useRef } from 'react'
 import { BlueskyComments } from '../components/BlueskyComments'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
@@ -155,9 +156,10 @@ function BlogPost() {
           <div className="flex h-14 items-center sm:block sm:h-auto">
             <Link
               to="/blog"
-              className="font-mono relative inline-flex items-center text-xs uppercase tracking-widest text-blog-muted transition-colors before:absolute before:inset-x-[-0.35rem] before:inset-y-[-0.75rem] before:content-[''] hover:text-blog-accent focus-visible:outline-2! focus-visible:outline-blog-accent! focus-visible:outline-offset-2!"
+              className="font-mono relative inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blog-muted transition-colors before:absolute before:inset-x-[-0.35rem] before:inset-y-[-0.75rem] before:content-[''] hover:text-blog-accent focus-visible:outline-2! focus-visible:outline-blog-accent! focus-visible:outline-offset-2!"
             >
-              ← WRITING
+              <ArrowLeft aria-hidden="true" size={14} />
+              WRITING
             </Link>
           </div>
           <div
@@ -254,9 +256,10 @@ function BlogPost() {
               <div className="shrink-0">
                 <Link
                   to="/blog"
-                  className="inline-block py-2 font-mono text-xs uppercase tracking-widest text-blog-muted transition-colors hover:text-blog-accent focus-visible:outline-2 focus-visible:outline-blog-accent motion-reduce:transition-none"
+                  className="inline-flex items-center gap-2 py-2 font-mono text-xs uppercase tracking-widest text-blog-muted transition-colors hover:text-blog-accent focus-visible:outline-2 focus-visible:outline-blog-accent motion-reduce:transition-none"
                 >
-                  ← WRITING
+                  <ArrowLeft aria-hidden="true" size={14} />
+                  WRITING
                 </Link>
                 <p className="mt-2 max-w-[300px] wrap-break-word font-heading text-[1.3rem] font-semibold leading-[1.15] text-blog-text">
                   {meta.title}
