@@ -1,0 +1,179 @@
+---
+title: "Trying out post-quantum SSH keys"
+description: "Moving my SSH connections toward post-quantum cryptography, and what worked on macOS, OPNsense, Debian, and Ubuntu."
+publishedAt: "2026-12-03"
+tags: ["security", "ssh", "linux", "homelab"]
+draft: false
+---
+
+> [!NOTE]
+> **TL;DR:** Aim for OpenSSH 10.6p2 or newer for hybrid post-quantum SSH keys.
+>
+> - **macOS 27.2:** The built-in 10.5 client is too old. Install a newer version with `brew install openssh`.
+> - **OPNsense 26.7.10:** Ships 10.6p2, so it works.
+> - **Debian 13 and Ubuntu 26.04:** Stable repositories don't have a new enough version yet. Watch for an update.
+>
+> With a compatible client, prefer the new algorithms in `~/.ssh/config`:
+>
+> ```sshconfig
+> Host *
+>   PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519
+>   HostKeyAlgorithms ^ssh-mldsa44-ed25519
+>   KexAlgorithms ^mlkem768x25519-sha256
+> ```
+>
+> The `^` keeps the default algorithms as fallbacks. This prefers the new algorithms rather than requiring them.
+
+After reading [Filippo Valsorda's take on the recent NSA advisory](https://words.filippo.io/nsa-advisory/), I wanted to see what moving my own SSH connections to post-quantum cryptography would involve. OpenSSH already supports hybrid post-quantum key exchange, and its newer releases support hybrid authentication keys too.
+
+The short version: my OPNsense firewall supports both, but my up-to-date Debian 13 Proxmox host and Ubuntu 26.04 container don't yet support the new authentication keys. They do support post-quantum key exchange, though, so there is still something to check even if your servers aren't ready for new keys.
+
+## Key exchange vs. authentication
+
+There are a few different keys involved in an SSH connection:
+
+- **Key exchange** establishes the shared secrets used to encrypt the session. A post-quantum key exchange helps protect traffic recorded today from being decrypted later by a sufficiently capable quantum computer.
+- **The server's host key** lets the client verify the identity of the server it's connecting to.
+- **Your user key** lets the server verify your identity when you log in.
+
+OpenSSH's post-quantum algorithms are hybrids: they combine a post-quantum algorithm with a classical one. For example, `mlkem768x25519-sha256` combines ML-KEM with X25519 for key exchange, while `ssh-mldsa44-ed25519` combines ML-DSA-44 and Ed25519 for signatures.
+
+Updating your user key doesn't change the server's host key, and neither tells you which key exchange the connection negotiated. We'll check all three below.
+
+Filippo's post also discusses a possible more immediate threat to some elliptic curve cryptography. That is his interpretation of an advisory that doesn't disclose the underlying discoveries, not a published demonstration of a specific attack.
+
+## Which OpenSSH version do I need?
+
+Here's the state of the packages I checked on December 3, 2026. Package versions can change, so check the repositories for your own release too.
+
+| System | OpenSSH version | Hybrid key exchange | Current hybrid authentication keys |
+| --- | --- | --- | --- |
+| macOS 27.2, system OpenSSH | 10.5p1 on my Mac | Yes | Experimental format only |
+| macOS, Homebrew OpenSSH | 10.6p2 | Yes | Yes |
+| OPNsense 26.7.10 | 10.6p2 | Yes | Yes |
+| Debian 13 / Proxmox VE 9 | 10.0p1 Debian package | Yes | No |
+| Ubuntu 26.04 LTS | 10.2p1 | Yes | No |
+
+The Debian package on my Proxmox host reports `10.0p2` in its SSH banner even though the package version is `10.0p1-7+deb13u4`. My Ubuntu container reports `10.2p1-2ubuntu3.8`.
+
+Debian's [package tracker](https://tracker.debian.org/pkg/openssh) lists 10.3 in Trixie backports and 10.6p2 in testing and unstable. Ubuntu's [package listing](https://launchpad.net/ubuntu/+source/openssh) has 10.2 for 26.04 LTS. Neither stable package supports the current hybrid signature format. Distribution backports can change this, so version numbers alone aren't always definitive.
+
+OpenSSH 10.4 and 10.5 had experimental support for ML-DSA-44/Ed25519 signatures, but 10.6 changed the format and enabled it by default. Per the [10.6 release notes](https://www.openssh.org/txt/release-10.6), keys generated with the experimental implementation must be regenerated. I ran into this myself.
+
+## Getting a newer SSH client on macOS
+
+My Mac's system `ssh-keygen` was OpenSSH 10.5p1, so the first ML-DSA key I generated was the experimental kind. You can check the start of the **public** key to see which format you have:
+
+```bash
+head -c 100 ~/.ssh/id_mldsa44_ed25519.pub
+```
+
+The experimental key starts with `ssh-mldsa44-ed25519@openssh.com`. The current format starts with `ssh-mldsa44-ed25519`, without the suffix. Don't share your private key.
+
+I installed OpenSSH 10.6p2 via [Homebrew](https://formulae.brew.sh/formula/openssh):
+
+```bash
+brew install openssh
+"$(brew --prefix openssh)/bin/ssh" -V
+```
+
+Then I generated a new key at a different path, leaving the old one alone:
+
+```bash
+"$(brew --prefix openssh)/bin/ssh-keygen" \
+  -t mldsa44-ed25519 \
+  -f ~/.ssh/id_mldsa44_ed25519_10_6
+```
+
+Choose a passphrase when prompted. The file ending in `.pub` is the public key to add to a server; the other file is your private key and stays on your Mac.
+
+I also had to make sure I was using the Homebrew client when connecting. At one point I generated the key with 10.6 but connected with Apple's 10.5 client, which failed with `unknown or unsupported key type`.
+
+To prefer Homebrew's tools in zsh, add this to `~/.zshrc`:
+
+```bash
+export PATH="$(brew --prefix openssh)/bin:$PATH"
+```
+
+Open a new shell or run `source ~/.zshrc`, then check `type -a ssh` and `ssh -V`. This changes the tools found by your shell, not necessarily GUI apps or programs that call `/usr/bin/ssh` directly.
+
+## Prefer the new algorithms
+
+This is the relevant part of my `~/.ssh/config` using the Homebrew client:
+
+```sshconfig
+Host *
+  PubkeyAcceptedAlgorithms ^ssh-mldsa44-ed25519
+  HostKeyAlgorithms ^ssh-mldsa44-ed25519
+  KexAlgorithms ^mlkem768x25519-sha256
+```
+
+The `^` puts each algorithm at the front of the default list. It **prefers** the hybrid algorithms but keeps the defaults as fallbacks. An older host can therefore still connect using a classical host key or key exchange if that's all it supports. If you need to require a particular algorithm, use a host-specific setting without `^`, and test it before relying on it.
+
+SSH normally uses the first value it finds for an option, so put host-specific settings above `Host *`. Also, my older macOS system client didn't understand the current hybrid signature format. A global config containing these algorithm names may not work with older SSH clients, including apps that explicitly use the system binary.
+
+To inspect the effective configuration for a host:
+
+```bash
+ssh -G my-host | grep -E '^(pubkeyacceptedalgorithms|hostkeyalgorithms|kexalgorithms) '
+```
+
+That shows what the client is configured to offer, not what the connection actually uses.
+
+## Testing OPNsense
+
+My OPNsense 26.7.10 firewall runs OpenSSH 10.6p2. After adding my new **public** key to my user account and keeping the old key as a fallback, I connected with:
+
+```bash
+ssh -vv my-firewall
+```
+
+The useful parts of the output looked like this:
+
+```text
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: Server accepts key: ... MLDSA44-ED25519 ...
+Authenticated to my-firewall using "publickey".
+```
+
+So the connection used ML-KEM for key exchange and accepted my hybrid user key, but it still used an Ed25519 host key. The server offered a hybrid host key too; the client had picked Ed25519 under its previous preference order.
+
+I tested the hybrid host key explicitly:
+
+```bash
+ssh -vv -o HostKeyAlgorithms=ssh-mldsa44-ed25519 my-firewall
+```
+
+This time the output included `kex: host key algorithm: ssh-mldsa44-ed25519`. If SSH asks you to trust a new host key, compare its fingerprint with the one shown on the firewall's trusted console before accepting it. On my OPNsense installation, the public host keys are under `/conf/sshd/`; `ssh-keygen -lf /path/to/host_key.pub` prints a fingerprint.
+
+To require that host key on future connections, I added a host-specific setting **above** `Host *`:
+
+```sshconfig
+Host my-firewall
+  HostKeyAlgorithms ssh-mldsa44-ed25519
+```
+
+With no `^`, this requires the hybrid host key and fails instead of falling back. Keep your existing connection and a recovery path open while testing changes like this.
+
+## Debian and Ubuntu
+
+My Proxmox host runs Debian 13, and my Docker LXC container runs Ubuntu 26.04. Both servers are up to date using their configured repositories, but neither can accept the current ML-DSA user key. Offering it to the Ubuntu server failed and SSH moved on to the next authentication method.
+
+Both connections did negotiate `mlkem768x25519-sha256`, though. The server host keys were still Ed25519, and I logged in with my existing RSA user key. This is worth checking before assuming that an older user key means your connection also uses a classical key exchange.
+
+For now I'm keeping the distribution-managed SSH servers and the existing authentication keys on these machines. A newer Debian or Ubuntu package, a locally built package, or a separately maintained OpenSSH build may be options later, but mixing packages from another distribution release or replacing `sshd` on a machine you rely on deserves some care. Test changes with console access and a rollback plan.
+
+Keeping an old authorized key is useful for compatibility, but it also remains another way to authenticate. Don't remove it until you've verified the replacement works and have a recovery path.
+
+## Check an existing connection
+
+Run this from the client you actually use:
+
+```bash
+ssh -vv my-host
+```
+
+Look for `kex: algorithm`, `kex: host key algorithm`, and `Server accepts key`. The first tells you the negotiated key exchange, the second the server's host-key algorithm, and the third which user key the server accepted.
+
+`ssh -V` reports the client version. On a Linux server, `sshd -V` reports the daemon version, and `ssh -Q key` lists key types the local client knows about. The [OpenSSH post-quantum page](https://www.openssh.org/pq.html) has more background on key exchange; its section saying post-quantum signatures are still in the future predates the 10.6 release.
