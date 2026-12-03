@@ -27,7 +27,10 @@ export function PageHero({ title, description, meta, titleOffset }: PageHeroProp
           >
             ./
           </span>
-          <span style={{ marginLeft: titleOffset.x }}>{title}</span>
+          {/* relative so the word paints over the (also relative) prefix where they overlap */}
+          <span className="relative" style={{ marginLeft: titleOffset.x }}>
+            {title}
+          </span>
         </h1>
         <div className="flex flex-col gap-[22px]">
           <p className="m-0 text-[11px] uppercase tracking-[0.16em] text-muted">
