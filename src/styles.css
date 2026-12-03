@@ -367,6 +367,48 @@
   }
 }
 
+/* Lights the part of an element's 1px border the pointer-sweep band is over.
+   --hover-x comes from the card (use-pointer-sweep.ts); --badge-x is the
+   element's left offset in that card, measured once on pointer enter. */
+@property --sweep-edge-glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@utility sweep-edge {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(var(--detail-accent) / calc(0.85 * var(--sweep-edge-glow))) 50%,
+        transparent
+      )
+      no-repeat;
+    background-size: 20rem 100%;
+    background-position-x: calc(var(--hover-x) - var(--badge-x, 0px) - 10rem);
+    /* Show the gradient only on the border ring. */
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    transition: --sweep-edge-glow 500ms var(--default-transition-timing-function);
+  }
+
+  @media (hover: hover) {
+    :where(.group):hover &::before {
+      --sweep-edge-glow: 1;
+      transition-duration: 180ms;
+    }
+  }
+}
+
 @layer components {
   .theme-toggle-thumb {
     translate: 0 0;

@@ -52,6 +52,10 @@ function handlePointerEnter(event: PointerEvent<HTMLElement>) {
   if (prefersReducedMotion()) return
   const rect = event.currentTarget.getBoundingClientRect()
   setHoverPosition(event.currentTarget, event.clientX - rect.left)
+  // Offsets for `sweep-edge` children; measured once per hover, not per frame.
+  for (const edge of event.currentTarget.querySelectorAll<HTMLElement>('.sweep-edge')) {
+    edge.style.setProperty('--badge-x', `${edge.getBoundingClientRect().left - rect.left}px`)
+  }
 }
 
 function handlePointerMove(event: PointerEvent<HTMLElement>) {
