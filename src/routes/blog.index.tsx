@@ -6,6 +6,7 @@ import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 import type { PostListItem } from '../lib/blog'
 import { getPublishedPosts } from '../lib/blog'
+import { fontPreload } from '../lib/font-preload'
 import { canonicalLink, socialMeta } from '../lib/social-meta'
 import {
   blogId,
@@ -31,7 +32,11 @@ export const Route = createFileRoute('/blog/')({
         { title: 'Blog — ndom91' },
         ...socialMeta({ title: 'Blog — ndom91', description: blogDescription, path: '/blog' }),
       ],
-      links: [canonicalLink('/blog')],
+      links: [
+        canonicalLink('/blog'),
+        fontPreload('/the-future-regular.woff2'),
+        fontPreload('/fonts/ibm-plex-mono-200.woff2'),
+      ],
       scripts: [
         {
           type: 'application/ld+json',
@@ -70,8 +75,15 @@ function BlogIndex() {
       <SiteHeader />
 
       <PageHero
-        title="WRITE"
+        title="write"
         description="Notes on software, self-hosting, and the projects I've built along the way."
+        meta={[
+          `${posts.length} posts`,
+          posts.length
+            ? `${posts.at(-1)?.publishedAt.slice(0, 4)} — ${posts[0].publishedAt.slice(0, 4)}`
+            : '—',
+        ]}
+        titleOffset={{ x: '-0.12em', y: '0' }}
       />
 
       <div className="flex-1 px-6 py-8 sm:py-10">

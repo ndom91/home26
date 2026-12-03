@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EyebrowBars } from '../components/EyebrowBars'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
 import { PageHero } from '../components/PageHero'
 import { ProjectCard } from '../components/ProjectCard'
@@ -26,6 +25,8 @@ export const Route = createFileRoute('/projects')({
       canonicalLink('/projects'),
       fontPreload('/clash-display-variable.woff2'),
       fontPreload('/PPNeueMontreal-Variable.woff2'),
+      fontPreload('/the-future-regular.woff2'),
+      fontPreload('/fonts/ibm-plex-mono-200.woff2'),
     ],
   }),
   component: Projects,
@@ -42,9 +43,13 @@ function Projects() {
       <SiteHeader />
 
       <PageHero
-        title="BUILD"
+        title="build"
         description={projectsDescription}
-        eyebrow={<EyebrowBars className="mb-4" />}
+        meta={[
+          `${projects.length} projects`,
+          `${projects.filter((project) => project.status === 'live').length} live`,
+        ]}
+        titleOffset={{ x: '-0.06em', y: '0.08em' }}
       />
 
       <div className="flex-1 px-6 py-8 sm:py-10">
