@@ -71,13 +71,7 @@ function BlogIndex() {
 
       <PageHero
         title="WRITE"
-        description="Field notes, server rituals, UI experiments, and the occasional strongly held opinion."
-        eyebrow={
-          <p className="font-mono sm:mt-4 sm:mb-6 text-[11px] uppercase tracking-widest text-blog-muted">
-            ARCHIVE
-          </p>
-        }
-        meta={`${posts.length} ${posts.length === 1 ? 'entry' : 'entries'} indexed`}
+        description="Notes on software, self-hosting, and the projects I've built along the way."
       />
 
       <div className="flex-1 px-6 py-8 sm:py-10">

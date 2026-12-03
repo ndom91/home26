@@ -8,6 +8,7 @@ export function PostCard({ post, eager = false }: { post: PostListItem; eager?: 
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
+      aria-label={post.title}
       className={`${postCardShellClass} flex h-full flex-col`}
     >
       <PostCover
@@ -32,12 +33,6 @@ export function PostCard({ post, eager = false }: { post: PostListItem; eager?: 
               <PostCardTags post={post} />
             </div>
           )}
-          <div className="font-mono flex items-center justify-between border-t border-blog-rule pt-3 text-[10px] uppercase tracking-widest text-blog-muted transition-colors group-hover:text-blog-accent">
-            <span>{post.type === 'field-notes' ? 'Read note' : 'Read post'}</span>
-            <span className="transition-transform duration-250 ease-smooth-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-              →
-            </span>
-          </div>
         </div>
       </div>
     </Link>

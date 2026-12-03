@@ -1,3 +1,5 @@
+import { MoonStars } from '@phosphor-icons/react/dist/csr/MoonStars'
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun'
 import { Link } from '@tanstack/react-router'
 import type { MouseEvent } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -7,7 +9,7 @@ const homeBarClass =
   'relative z-10 grid min-h-16 grid-cols-[auto_1fr] items-center border-b border-rule bg-paper text-[0.7rem] uppercase tracking-[0.16em] text-ink max-[820px]:grid-cols-[minmax(0,1fr)_auto] max-[520px]:text-[0.72rem] max-[520px]:tracking-[0.17em]'
 const homeBarCellClass = 'px-5 py-4 max-[520px]:px-4 max-[520px]:py-5'
 const themeIconClass =
-  'absolute top-1/2 left-1/2 size-[0.95rem] -translate-x-1/2 -translate-y-1/2 origin-center stroke-[2.2] transition-[opacity,scale,filter] duration-250 ease-in-out motion-reduce:duration-[1ms]'
+  'absolute top-1/2 left-1/2 size-[0.95rem] -translate-x-1/2 -translate-y-1/2 origin-center transition-[opacity,scale,filter] duration-250 ease-in-out motion-reduce:duration-[1ms]'
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 // The inline script in __root.tsx always resolves data-theme before paint.
@@ -106,44 +108,12 @@ export function SiteHeader() {
           aria-hidden="true"
         >
           <span className="theme-toggle-thumb relative grid aspect-square w-full place-items-center rounded-full bg-ink text-paper transition-[background,color,translate] duration-[540ms] ease-spring-toggle motion-reduce:duration-[1ms]">
-            <svg
-              className={`${themeIconClass} theme-toggle-sun`}
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 3v1" />
-              <path d="M12 20v1" />
-              <path d="M3 12h1" />
-              <path d="M20 12h1" />
-              <path d="m18.364 5.636-.707.707" />
-              <path d="m6.343 17.657-.707.707" />
-              <path d="m5.636 5.636.707.707" />
-              <path d="m17.657 17.657.707.707" />
-            </svg>
-            <svg
-              className={`${themeIconClass} theme-toggle-moon`}
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M18 5h4" />
-              <path d="M20 3v4" />
-              <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-            </svg>
+            <span className={`${themeIconClass} theme-toggle-sun`}>
+              <Sun size="100%" />
+            </span>
+            <span className={`${themeIconClass} theme-toggle-moon`}>
+              <MoonStars size="100%" />
+            </span>
           </span>
         </span>
       </button>

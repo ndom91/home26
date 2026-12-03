@@ -1,5 +1,6 @@
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft'
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { ArrowLeft } from 'lucide-react'
 import { type CSSProperties, Suspense, useRef } from 'react'
 import { BlueskyComments } from '../components/BlueskyComments'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
@@ -158,7 +159,7 @@ function BlogPost() {
               to="/blog"
               className="font-mono relative inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blog-muted transition-colors before:absolute before:inset-x-[-0.35rem] before:inset-y-[-0.75rem] before:content-[''] hover:text-blog-accent focus-visible:outline-2! focus-visible:outline-blog-accent! focus-visible:outline-offset-2!"
             >
-              <ArrowLeft aria-hidden="true" size={14} />
+              <ArrowLeft aria-hidden="true" size={16} />
               WRITING
             </Link>
           </div>
@@ -258,7 +259,7 @@ function BlogPost() {
                   to="/blog"
                   className="inline-flex items-center gap-2 py-2 font-mono text-xs uppercase tracking-widest text-blog-muted transition-colors hover:text-blog-accent focus-visible:outline-2 focus-visible:outline-blog-accent motion-reduce:transition-none"
                 >
-                  <ArrowLeft aria-hidden="true" size={14} />
+                  <ArrowLeft aria-hidden="true" size={16} />
                   WRITING
                 </Link>
                 <p className="mt-2 max-w-[300px] wrap-break-word font-heading text-[1.3rem] font-semibold leading-[1.15] text-blog-text">
@@ -372,7 +373,7 @@ function ArticleNavLink({
       }`}
     >
       <div>
-        <p className="font-mono mb-4 text-[9px] uppercase tracking-widest text-blog-faint transition-colors group-hover:text-blog-accent">
+        <p className="font-mono mb-4 text-xs uppercase tracking-widest text-blog-faint transition-colors group-hover:text-blog-accent">
           {isNext ? 'Next article' : 'Prev article'}
         </p>
         <h2 className="text-balance font-heading text-lg font-extrabold uppercase leading-[1] text-blog-text transition-colors group-hover:text-blog-accent sm:text-2xl">
@@ -383,13 +384,13 @@ function ArticleNavLink({
         </p>
       </div>
       <div
-        className={`font-mono mt-6 flex items-center gap-3 text-[10px] uppercase tracking-widest text-blog-muted transition-colors group-hover:text-blog-accent ${
+        className={`font-mono mt-6 flex items-center gap-3 text-xs uppercase tracking-widest text-blog-muted transition-colors group-hover:text-blog-accent ${
           isNext ? 'justify-end' : ''
         }`}
       >
         {!isNext ? (
           <span className="transition-transform group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-            ←
+            <ArrowLeft aria-hidden="true" size={16} />
           </span>
         ) : null}
         <time dateTime={post.publishedAt} className="tabular-nums">
@@ -397,7 +398,7 @@ function ArticleNavLink({
         </time>
         {isNext ? (
           <span className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-            →
+            <ArrowRight aria-hidden="true" size={16} />
           </span>
         ) : null}
       </div>

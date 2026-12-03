@@ -2,12 +2,11 @@ import type { ReactNode } from 'react'
 
 type PageHeroProps = {
   description: string
-  eyebrow: ReactNode
-  meta: ReactNode
+  eyebrow?: ReactNode
   title: string
 }
 
-export function PageHero({ description, eyebrow, meta, title }: PageHeroProps) {
+export function PageHero({ description, eyebrow, title }: PageHeroProps) {
   return (
     <div
       className={`relative isolate overflow-hidden border-b px-6 py-12 sm:py-16 border-rule bg-[radial-gradient(circle_at_82%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_34%),linear-gradient(225deg,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent_48%)]`}
@@ -24,11 +23,6 @@ export function PageHero({ description, eyebrow, meta, title }: PageHeroProps) {
           </h1>
           <div className={`border-l pl-4 lg:pb-3 border-rule`}>
             <p className={`text-pretty text-xs leading-6 text-muted`}>{description}</p>
-            <p
-              className={`mt-4 font-bold text-[0.66rem] tabular-nums uppercase tracking-[0.2em] text-muted`}
-            >
-              {meta}
-            </p>
           </div>
         </div>
       </div>

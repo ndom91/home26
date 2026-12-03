@@ -10,8 +10,7 @@ import { linkScreenshotUrls } from '../lib/link-screenshots.generated'
 import { getProjects } from '../lib/projects'
 import { canonicalLink, socialMeta } from '../lib/social-meta'
 
-const projectsDescription =
-  'Some experiments survived contact with production. These are those — the tools, side quests, and libraries that earned a spot.'
+const projectsDescription = 'Tools, libraries, and side projects I have built.'
 
 export const Route = createFileRoute('/projects')({
   head: () => ({
@@ -46,7 +45,6 @@ function Projects() {
         title="BUILD"
         description={projectsDescription}
         eyebrow={<EyebrowBars className="mb-4" />}
-        meta={`${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`}
       />
 
       <div className="flex-1 px-6 py-8 sm:py-10">

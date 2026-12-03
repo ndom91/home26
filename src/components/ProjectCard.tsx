@@ -1,4 +1,7 @@
-import { BookOpen, ExternalLink, type LucideIcon, Star } from 'lucide-react'
+import { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut'
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen'
+import { Star } from '@phosphor-icons/react/dist/csr/Star'
+import type { Icon } from '@phosphor-icons/react/lib'
 import type { Project, ProjectStatus } from '../lib/projects'
 import { usePointerSweep } from '../lib/use-pointer-sweep'
 import { GitHub } from './GitHubLogo'
@@ -24,11 +27,15 @@ export function ProjectCard({ project }: { project: Project }) {
   const titleHref = project.demo ?? project.repo
   const pointerSweep = usePointerSweep()
 
-  const iconLinks: { href: string; label: string; Icon: LucideIcon | typeof GitHub }[] = []
+  const iconLinks: { href: string; label: string; Icon: Icon | typeof GitHub }[] = []
   if (project.repo)
     iconLinks.push({ href: project.repo, label: `${project.title} repository`, Icon: GitHub })
   if (project.demo)
-    iconLinks.push({ href: project.demo, label: `${project.title} live demo`, Icon: ExternalLink })
+    iconLinks.push({
+      href: project.demo,
+      label: `${project.title} live demo`,
+      Icon: ArrowSquareOut,
+    })
   if (project.docs)
     iconLinks.push({ href: project.docs, label: `${project.title} documentation`, Icon: BookOpen })
 
@@ -48,7 +55,7 @@ export function ProjectCard({ project }: { project: Project }) {
       ) : null}
 
       <div className="relative z-1 flex flex-1 flex-col p-[1.15rem] max-[520px]:p-4">
-        <div className="mb-3 flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.18em] text-muted">
+        <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted">
           <span className={`size-2 rounded-full ${status.dot}`} aria-hidden="true" />
           <span>{status.label}</span>
         </div>
@@ -77,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="border border-rule px-2 py-0.5 text-[0.62rem] uppercase tracking-[0.16em] text-muted transition-colors group-hover:border-accent"
+                className="border border-rule px-2 py-0.5 text-xs uppercase tracking-[0.16em] text-muted transition-colors group-hover:border-accent"
               >
                 {tag}
               </span>
@@ -95,7 +102,10 @@ export function ProjectCard({ project }: { project: Project }) {
               aria-label={label}
               className={`${iconLinkClass} project-action`}
             >
-              <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
+              <span className="grid size-4 place-items-center" aria-hidden="true">
+                <Icon size={16} />
+              </span>
+              <span className="sr-only">{label}</span>
             </a>
           ))}
           {project.stars !== undefined ? (
@@ -106,7 +116,7 @@ export function ProjectCard({ project }: { project: Project }) {
               aria-label={`${project.title} GitHub stars: ${project.stars}`}
               className="project-star ml-auto flex min-h-10 items-center gap-1.5 text-[0.72rem] tabular-nums text-muted transition-[color,scale] hover:text-accent active:scale-[0.96] motion-reduce:transition-none"
             >
-              <Star className="size-3.5" strokeWidth={2} aria-hidden="true" />
+              <Star size={16} aria-hidden="true" />
               {project.stars.toLocaleString('en-US')}
             </a>
           ) : null}

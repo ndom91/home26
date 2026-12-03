@@ -91,14 +91,11 @@ export function BlueskyComments({ discussionAtprotoUri }: { discussionAtprotoUri
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono mb-2 text-[9px] uppercase tracking-widest text-blog-faint">
-            Discussion
-          </p>
           <h2
             id="bluesky-comments-heading"
             className="text-balance font-heading text-2xl font-extrabold uppercase tracking-normal text-blog-text"
           >
-            On the Atmosphere
+            Discussion
           </h2>
         </div>
         <a
