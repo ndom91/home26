@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { LIGHTS_NUM, navItems } from '../lib/nav-items'
 import { useThemeToggle } from '../lib/use-theme-toggle'
 import { ActiveNavLine, hideCellLine, useActiveLine } from './ActiveNavLine'
+import { LightsSwitch } from './LightsSwitch'
 import { MobileNav } from './MobileNav'
 import { NavItemLink } from './NavItemLink'
 
@@ -23,9 +24,6 @@ export const railGlassClass =
  * number, label, then an optional value. It sits absolutely over the top of the
  * page and scrolls away; heroes pad by --rail-h so their backgrounds run up
  * behind it. Phones get MobileNav.
- *
- * Rendered once in the root shell, not per route, so it stays mounted and the
- * active underline can slide between pages.
  */
 export function SiteHeader() {
   const { isLight, toggleTheme } = useThemeToggle()
@@ -56,24 +54,19 @@ export function SiteHeader() {
             </NavItemLink>
           ))}
           <div aria-hidden="true" className="min-w-0 flex-1 border-r border-glass-rule" />
-          <button
-            type="button"
-            role="switch"
-            aria-label="Lights"
-            aria-checked={isLight}
-            onClick={toggleTheme}
-            // Kept out of the root snapshot so the value swaps live while the page reveals.
-            className={`${cellClass} cursor-pointer bg-transparent [view-transition-name:disabled]`}
+          <LightsSwitch
+            isLight={isLight}
+            toggleTheme={toggleTheme}
+            className={`${cellClass} bg-transparent`}
           >
             <span className={numberClass}>{LIGHTS_NUM}</span>
             {/* Below 900px the label drops, like the counts, but the state stays visible. */}
             <span className={`${labelClass} max-[900px]:hidden`}>Lights</span>
-            {/* Driven by data-theme, so the prerendered HTML is right before hydration. */}
             <span aria-hidden="true" className={`${valueClass} uppercase`}>
               <span className="text-ink dark:hidden">On</span>
               <span className="hidden dark:inline">Off</span>
             </span>
-          </button>
+          </LightsSwitch>
           {activeLine ? <ActiveNavLine line={activeLine} edge="bottom" /> : null}
         </nav>
       </header>

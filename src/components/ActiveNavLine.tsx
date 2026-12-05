@@ -28,12 +28,14 @@ export function useActiveLine(navRef: RefObject<HTMLElement | null>): ActiveLine
     function measure() {
       const active = nav?.querySelector<HTMLElement>('[aria-current="page"]')
       // clientWidth skips the cell's right rule, matching the fallback underline.
-      setLine(active ? { x: active.offsetLeft, width: active.clientWidth } : null)
+      const next = active ? { x: active.offsetLeft, width: active.clientWidth } : null
+      setLine((prev) => (prev?.x === next?.x && prev?.width === next?.width ? prev : next))
     }
 
     measure()
     const observer = new ResizeObserver(measure)
-    for (const cell of nav.children) observer.observe(cell)
+    // Cells only: observing the line itself would re-measure every frame of its slide.
+    for (const cell of nav.querySelectorAll(':scope > a, :scope > button')) observer.observe(cell)
     return () => observer.disconnect()
   }, [navRef, pathname])
 

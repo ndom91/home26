@@ -70,8 +70,7 @@ function Home() {
       data-page="home"
       className={`relative isolate flex min-h-dvh flex-col overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
-      {/* Centre sits 70px in from the right edge and 45px above the top (35px / 22px on phones),
-        so only its lower-left quarter shows. */}
+      {/* Centred just off the top-right corner, so only its lower-left quarter shows. */}
       <OrbGlobe className="pointer-events-none absolute top-[-45px] right-[70px] w-[800px] translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-[0.22] max-[520px]:top-[-22px] max-[520px]:right-[35px] max-[520px]:w-[520px]" />
 
       <main className="flex grow flex-col">
@@ -225,7 +224,7 @@ function ColumnHeader({ id, label, link }: ColumnHeaderProps) {
           className="group/link relative inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-accent transition-colors duration-350 ease-smooth-out before:absolute before:-inset-3 before:content-[''] hover:text-ink focus-visible:text-ink motion-reduce:transition-none"
         >
           ./more
-          {/* Nudges toward the destination on hover, timed like transitions.dev's learn-more hover. */}
+          {/* Nudges toward the destination on hover and focus. */}
           <span
             aria-hidden="true"
             className="inline-flex transition-transform duration-350 ease-smooth-out group-hover/link:translate-x-[3px] group-focus-visible/link:translate-x-[3px] motion-reduce:transition-none"

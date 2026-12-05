@@ -33,7 +33,8 @@ export function NavItemLink({ item, className, children }: NavItemLinkProps) {
   return (
     <Link
       to={item.to}
-      activeOptions={{ exact: item.to === '/' }}
+      // includeSearch: false, or a landing URL like /?utm_source=x leaves Home inactive.
+      activeOptions={{ exact: item.to === '/', includeSearch: false }}
       activeProps={activeProps}
       className={className}
     >

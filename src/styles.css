@@ -211,16 +211,10 @@
     --blog-description: #57444f;
     --blog-accent: #853957;
     /* Height of the absolute SiteHeader rail (24px top pad + 40px cells + 2px border).
-       Page heroes pad by it so their backgrounds run up behind the rail. */
+       Page heroes pad by it so their backgrounds run up behind the rail; below 520px the
+       rail is hidden and each hero sets its own phone padding. */
     --rail-h: 66px;
     color-scheme: light;
-  }
-
-  /* Phones get the bottom thumb bar instead of the rail. */
-  @media (width < 520px) {
-    :root {
-      --rail-h: 0px;
-    }
   }
 
 
@@ -1140,6 +1134,8 @@ html[data-theme='dark'] .prose :where([data-rmiz] img.mdx-zoom-image) {
 
 .t-shimmer::before {
   content: attr(data-text);
+  /* Empty alt text, like .glitch-text, so the label isn't announced twice. */
+  content: attr(data-text) / "";
   position: absolute;
   inset: 0;
   pointer-events: none;

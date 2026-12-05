@@ -12,6 +12,13 @@ export function getPublishedPost(slug: string) {
   return getPublishedPosts().find((post) => post.slug === slug)
 }
 
+// Exact read time for post pages, e.g. "6m 47s".
+export function formatReadTime(seconds: number): string {
+  const minutes = Math.floor(seconds / 60)
+  const remainder = seconds % 60
+  return minutes > 0 ? `${minutes}m ${remainder}s` : `${remainder}s`
+}
+
 // Compact read-time label for list cards, e.g. "4 min" (floors at 1).
 export function readTimeLabel(seconds: number): string {
   return `${Math.max(1, Math.round(seconds / 60))} min`

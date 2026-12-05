@@ -3,7 +3,7 @@ import type { PostHeading } from './post-headings'
 
 // A shared offset keeps the active section and anchor landing position aligned.
 // It also clears the 50px mobile reading strip.
-export const ACTIVE_OFFSET_PX = 140
+const ACTIVE_OFFSET_PX = 140
 
 type TocProgress = {
   activeId: string | null

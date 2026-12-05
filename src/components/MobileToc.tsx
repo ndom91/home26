@@ -1,5 +1,6 @@
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown'
 import { type MouseEvent, type RefObject, useEffect, useRef, useState } from 'react'
+import { formatReadTime } from '../lib/blog'
 import type { PostHeading } from '../lib/post-headings'
 import { navigateToHeading, useTocProgress } from '../lib/use-toc-progress'
 
@@ -20,7 +21,6 @@ function rowTitleClass(isCurrent: boolean, isRead: boolean) {
 type MobileTocProps = {
   headings: PostHeading[]
   containerRef: RefObject<HTMLElement | null>
-  readTime: string
   readTimeSeconds: number
 }
 
@@ -29,7 +29,7 @@ type MobileTocProps = {
  * first heading reaches the activation line and opens into the full outline.
  * Key it by post slug so a route change resets it closed.
  */
-export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }: MobileTocProps) {
+export function MobileToc({ headings, containerRef, readTimeSeconds }: MobileTocProps) {
   const { activeId, progress, reachedFirstHeading } = useTocProgress(
     headings,
     containerRef,
@@ -39,6 +39,11 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const isOpen = open && reachedFirstHeading
+
+  // Close when the strip slides away, so it doesn't reopen on its own later.
+  useEffect(() => {
+    if (!reachedFirstHeading) setOpen(false)
+  }, [reachedFirstHeading])
 
   // Close on Escape or a tap outside the strip and panel.
   useEffect(() => {
@@ -72,9 +77,8 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
   const minutesLeft = Math.round((readTimeSeconds * (1 - progress / 100)) / 60)
 
   function onRowClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (!navigateToHeading(event, id)) return
-    setOpen(false)
-    buttonRef.current?.focus({ preventScroll: true })
+    // navigateToHeading already moved focus to the heading, so leave it there.
+    if (navigateToHeading(event, id)) setOpen(false)
   }
 
   return (
@@ -169,7 +173,8 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
         >
           <span>On this page</span>
           <span>
-            {readTime} · {minutesLeft > 0 ? `about ${minutesLeft}m left` : 'done'}
+            {formatReadTime(readTimeSeconds)} ·{' '}
+            {minutesLeft > 0 ? `about ${minutesLeft}m left` : 'done'}
           </span>
         </p>
       </nav>

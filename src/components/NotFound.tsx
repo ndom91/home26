@@ -14,7 +14,7 @@ export function NotFound() {
       <LifeField />
 
       <main
-        className="relative z-1 grid place-items-center px-6 pt-[calc(var(--rail-h)+4rem)] pb-16 md:px-24 sm:pt-[calc(var(--rail-h)+6rem)] sm:pb-24"
+        className="relative z-1 grid place-items-center px-6 pt-[calc(var(--rail-h)+4rem)] pb-16 max-[520px]:pt-16 md:px-24 sm:pt-[calc(var(--rail-h)+6rem)] sm:pb-24"
         aria-labelledby="notfound-title"
       >
         <div className="w-full max-w-7xl">

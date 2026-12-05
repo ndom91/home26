@@ -12,7 +12,7 @@ import { SiteFooter } from '../components/SiteFooter'
 import { railGlassClass } from '../components/SiteHeader'
 import { TableOfContents } from '../components/TableOfContents'
 import type { BlogPost as BlogPostType } from '../lib/blog'
-import { getPublishedPosts, longestWordEm } from '../lib/blog'
+import { formatReadTime, getPublishedPosts, longestWordEm } from '../lib/blog'
 import { getPostBody, preloadPostBody } from '../lib/post-body'
 import { canonicalLink, SOCIAL_IMAGE, socialMeta } from '../lib/social-meta'
 import {
@@ -31,12 +31,6 @@ type ArticleNavPost = Pick<BlogPostType, 'description' | 'publishedAt' | 'slug' 
 type PostLoaderData = BlogPostType & {
   nextPost: ArticleNavPost | null
   previousPost: ArticleNavPost | null
-}
-
-function formatReadTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60)
-  const remainder = seconds % 60
-  return minutes > 0 ? `${minutes}m ${remainder}s` : `${remainder}s`
 }
 
 function toArticleNavPost(post: BlogPostType): ArticleNavPost {
@@ -286,7 +280,6 @@ function BlogPost() {
                 key={meta.slug}
                 headings={meta.headings}
                 containerRef={articleRef}
-                readTime={readTime}
                 readTimeSeconds={meta.readTimeSeconds}
               />
             </div>

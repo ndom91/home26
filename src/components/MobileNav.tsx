@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { LIGHTS_NUM, navItems } from '../lib/nav-items'
 import type { useThemeToggle } from '../lib/use-theme-toggle'
 import { ActiveNavLine, hideCellLine, useActiveLine } from './ActiveNavLine'
+import { LightsSwitch } from './LightsSwitch'
 import { NavItemLink } from './NavItemLink'
 
 /** Add to each page wrapper so the last content clears the fixed bar on phones. */
@@ -38,23 +39,18 @@ export function MobileNav({ isLight, toggleTheme }: MobileNavProps) {
           </span>
         </NavItemLink>
       ))}
-      <button
-        type="button"
-        role="switch"
-        aria-label="Lights"
-        aria-checked={isLight}
-        onClick={toggleTheme}
-        // Kept out of the root snapshot so the value swaps live while the page reveals.
-        className={`${cellClass} cursor-pointer border-0 bg-transparent p-0 [view-transition-name:disabled]`}
+      <LightsSwitch
+        isLight={isLight}
+        toggleTheme={toggleTheme}
+        className={`${cellClass} border-0 bg-transparent p-0`}
       >
         <span className={numberClass}>{LIGHTS_NUM}</span>
-        {/* "Lights Off" can't fit a 64px cell; Day / Night reads as the state on its own.
-          Driven by data-theme, so the prerendered HTML is right before hydration. */}
+        {/* "Lights Off" can't fit a 64px cell; Day / Night reads as the state on its own. */}
         <span>
           <span className="dark:hidden">Day</span>
           <span className="hidden dark:inline">Night</span>
         </span>
-      </button>
+      </LightsSwitch>
       {activeLine ? <ActiveNavLine line={activeLine} edge="top" /> : null}
     </nav>
   )
