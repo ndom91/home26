@@ -81,7 +81,7 @@ function BlogIndex() {
             ? `${posts.at(-1)?.publishedAt.slice(0, 4)} — ${posts[0].publishedAt.slice(0, 4)}`
             : '—',
         ]}
-        titleOffset={{ x: '-0.12em', y: '0' }}
+        titleOffset={{ x: '-0.12em', y: '0.08em' }}
       />
 
       <div className="flex-1 px-6 py-8 sm:py-10">
