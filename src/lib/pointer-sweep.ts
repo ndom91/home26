@@ -1,6 +1,6 @@
 import type { PointerEvent } from 'react'
 
-// Pointer-driven accent sweep + tilt shared by the home detail cards
+// Pointer-driven accent sweep + tilt shared by the home About rows
 // (src/routes/index.tsx) and the project cards (src/components/ProjectCard.tsx).
 //
 // It writes three CSS custom properties the `pointer-sweep` and `sweep-edge`

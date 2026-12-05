@@ -263,9 +263,9 @@
     scrollbar-width: thin;
   }
 
-  /* 404 fills the viewport and never scrolls, so drop the reserved
+  /* 404 and home fill the viewport and rarely scroll, so drop the reserved
      gutter that would otherwise leave a gap at the right edge. */
-  html:has(main[data-page='not-found']) {
+  html:has(main:is([data-page='not-found'], [data-page='home'])) {
     scrollbar-gutter: auto;
   }
 
