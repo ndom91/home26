@@ -40,7 +40,7 @@ const projects: Project[] = [
       "A fully local agentic coding plugin that intercepts plan mode and opens an annotation UI in your browser. Mark up the plan, send structured feedback to the agent, and receive a revised version — iterate as many times as you need until you're ready to approve.",
     repo: 'https://github.com/ndom91/open-plan-annotator',
     status: 'live',
-    tags: ['TypeScript', 'Agent Plugin'],
+    tags: ['Agent Plugin', 'TypeScript'],
   },
   {
     title: 'ESP32 e-ink Homelab Dashboard',

@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 const homeBarClass =
-  'relative z-10 grid min-h-16 grid-cols-[auto_1fr] items-center border-b border-rule text-[0.7rem] uppercase tracking-[0.16em] text-ink max-[820px]:grid-cols-[minmax(0,1fr)_auto] max-[520px]:text-[0.72rem] max-[520px]:tracking-[0.17em]'
+  'relative z-10 grid min-h-16 grid-cols-[auto_1fr] items-center text-[0.7rem] uppercase tracking-[0.16em] text-ink max-[820px]:grid-cols-[minmax(0,1fr)_auto] max-[520px]:text-[0.72rem] max-[520px]:tracking-[0.17em]'
 const homeBarCellClass = 'px-5 py-4 max-[520px]:px-4 max-[520px]:py-5'
 const themeIconClass =
   'absolute top-1/2 left-1/2 size-[0.95rem] -translate-x-1/2 -translate-y-1/2 origin-center transition-[opacity,scale,filter] duration-250 ease-in-out motion-reduce:duration-[1ms]'
@@ -96,7 +96,9 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   }
 
   return (
-    <header className={`${homeBarClass} ${overlay ? 'bg-transparent' : 'bg-paper'}`}>
+    <header
+      className={`${homeBarClass} ${overlay ? 'bg-transparent' : 'border-b border-rule bg-paper'}`}
+    >
       <nav
         className={`${homeBarCellClass} flex min-w-0 flex-wrap justify-center gap-x-5 gap-y-2 max-[820px]:justify-start max-[520px]:gap-x-4 [&>a]:relative [&>a]:inline-flex [&>a]:items-center [&>a]:transition-colors [&>a]:before:absolute [&>a]:before:inset-x-[-0.35rem] [&>a]:before:inset-y-[-0.875rem] [&>a]:before:content-[''] [&>a]:hover:text-accent`}
         aria-label="Primary"

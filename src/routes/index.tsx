@@ -41,7 +41,7 @@ const aboutItems = [
   },
   { prefix: 'In', value: 'Berlin', accentClass: '[--detail-accent:8_151_154]' },
   { prefix: 'Always', value: 'Building', accentClass: '[--detail-accent:219_126_39]' },
-  { prefix: 'Source', value: 'Open', accentClass: '[--detail-accent:118_76_153]' },
+  { prefix: 'Open', value: 'Source', accentClass: '[--detail-accent:118_76_153]' },
 ] as const
 
 const tagline = 'Software Engineer · Open Source · Linux · Woodworking · Electronics'
@@ -206,9 +206,16 @@ function ColumnHeader({ id, label, link }: ColumnHeaderProps) {
       {link && (
         <Link
           to={link.to}
-          className="relative inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-accent before:absolute before:-inset-3 before:content-['']"
+          className="group/link relative inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-accent transition-colors duration-350 ease-smooth-out before:absolute before:-inset-3 before:content-[''] hover:text-ink focus-visible:text-ink motion-reduce:transition-none"
         >
-          {link.label} <ArrowRight aria-hidden="true" size={14} />
+          {link.label}
+          {/* Nudges toward the destination on hover, timed like transitions.dev's learn-more hover. */}
+          <span
+            aria-hidden="true"
+            className="inline-flex transition-transform duration-350 ease-smooth-out group-hover/link:translate-x-[3px] group-focus-visible/link:translate-x-[3px] motion-reduce:transition-none"
+          >
+            <ArrowRight size={14} />
+          </span>
         </Link>
       )}
     </header>
