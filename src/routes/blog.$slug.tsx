@@ -9,7 +9,7 @@ import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-contex
 import { PostShare } from '../components/PostShare'
 import { ProgressiveImage } from '../components/ProgressiveImage'
 import { SiteFooter } from '../components/SiteFooter'
-import { railGlassClass, SiteHeader } from '../components/SiteHeader'
+import { railGlassClass } from '../components/SiteHeader'
 import { TableOfContents } from '../components/TableOfContents'
 import type { BlogPost as BlogPostType } from '../lib/blog'
 import { getPublishedPosts, longestWordEm } from '../lib/blog'
@@ -148,8 +148,6 @@ function BlogPost() {
 
   return (
     <div className={`flex min-h-screen flex-col bg-blog-bg text-blog-text ${mobileNavClearance}`}>
-      <SiteHeader />
-
       <header className="relative isolate overflow-hidden border-b border-blog-rule bg-[radial-gradient(circle_at_18%_8%,color-mix(in_oklab,var(--color-blog-accent)_20%,transparent),transparent_32%),radial-gradient(circle_at_82%_18%,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_28%),linear-gradient(135deg,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_48%)] px-5 pb-8 sm:px-6 sm:pb-12 min-[520px]:pt-[calc(var(--rail-h)+2.5rem)] lg:pt-[calc(var(--rail-h)+3rem)] lg:pb-16">
         <div
           className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.05] mix-blend-overlay"

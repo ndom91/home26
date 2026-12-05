@@ -1,6 +1,7 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { SiteHeader } from '../components/SiteHeader'
 import { fontPreload } from '../lib/font-preload'
 import { siteDescription, siteName, socialMeta } from '../lib/social-meta'
 import { personId, serializeJsonLd, siteLanguage, siteUrl, websiteId } from '../lib/structured-data'
@@ -125,6 +126,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         ) : null}
       </head>
       <body>
+        {/* Shared by every page (404 included) and kept mounted so the rail underline can slide. */}
+        <SiteHeader />
         {children}
         {import.meta.env.DEV ? (
           <TanStackDevtools

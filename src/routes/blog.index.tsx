@@ -4,7 +4,6 @@ import { mobileNavClearance } from '../components/MobileNav'
 import { PageHero } from '../components/PageHero'
 import { PostCard } from '../components/PostCard'
 import { SiteFooter } from '../components/SiteFooter'
-import { SiteHeader } from '../components/SiteHeader'
 import type { PostListItem } from '../lib/blog'
 import { getPublishedPosts } from '../lib/blog'
 import { fontPreload } from '../lib/font-preload'
@@ -73,8 +72,6 @@ function BlogIndex() {
 
   return (
     <div className={`flex min-h-screen flex-col bg-blog-bg text-blog-text ${mobileNavClearance}`}>
-      <SiteHeader />
-
       <PageHero
         title="write"
         description="Notes on software, self-hosting, and the projects I've built along the way."

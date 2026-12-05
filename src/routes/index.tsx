@@ -3,7 +3,6 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { mobileNavClearance } from '../components/MobileNav'
 import { OrbGlobe } from '../components/OrbGlobe'
-import { SiteHeader } from '../components/SiteHeader'
 import { type BlogPost, getPublishedPosts } from '../lib/blog'
 import { fontPreload } from '../lib/font-preload'
 import { pointerSweepHandlers } from '../lib/pointer-sweep'
@@ -74,8 +73,6 @@ function Home() {
       {/* Centre sits 70px in from the right edge and 45px above the top (35px / 22px on phones),
         so only its lower-left quarter shows. */}
       <OrbGlobe className="pointer-events-none absolute top-[-45px] right-[70px] w-[800px] translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-[0.22] max-[520px]:top-[-22px] max-[520px]:right-[35px] max-[520px]:w-[520px]" />
-
-      <SiteHeader />
 
       <main className="flex grow flex-col">
         <section

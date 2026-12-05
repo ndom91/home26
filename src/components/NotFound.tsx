@@ -4,7 +4,6 @@ import { EyebrowBars } from './EyebrowBars'
 import { LifeField } from './LifeField'
 import { mobileNavClearance } from './MobileNav'
 import { SiteFooter } from './SiteFooter'
-import { SiteHeader } from './SiteHeader'
 
 export function NotFound() {
   return (
@@ -13,8 +12,6 @@ export function NotFound() {
       className={`relative grid min-h-dvh grid-rows-[1fr_auto] overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
       <LifeField />
-
-      <SiteHeader />
 
       <main
         className="relative z-1 grid place-items-center px-6 pt-[calc(var(--rail-h)+4rem)] pb-16 md:px-24 sm:pt-[calc(var(--rail-h)+6rem)] sm:pb-24"

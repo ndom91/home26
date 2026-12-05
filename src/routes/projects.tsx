@@ -4,7 +4,6 @@ import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-contex
 import { PageHero } from '../components/PageHero'
 import { ProjectCard } from '../components/ProjectCard'
 import { SiteFooter } from '../components/SiteFooter'
-import { SiteHeader } from '../components/SiteHeader'
 import { fontPreload } from '../lib/font-preload'
 import { linkScreenshotUrls } from '../lib/link-screenshots.generated'
 import { getProjects } from '../lib/projects'
@@ -41,8 +40,6 @@ function Projects() {
 
   return (
     <div className={`flex min-h-dvh flex-col bg-paper font-body text-ink ${mobileNavClearance}`}>
-      <SiteHeader />
-
       <PageHero
         title="build"
         description={projectsDescription}
