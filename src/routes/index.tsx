@@ -94,8 +94,8 @@ function Home() {
           </h1>
           <div className="flex flex-col gap-[22px]">
             <p className="m-0 text-pretty font-body text-[1.75rem] font-extralight leading-[1.16] tracking-[-0.04em] max-[520px]:text-[21px]">
-              I like building web tools, developer systems, and the occasional over-engineered side
-              quest.
+              Web tinkerer, recovering smart home addict, owner of too many ESP32s. Mostly on
+              purpose.
             </p>
             {/* One strip, prefix stacked over value, so all four fit on a 360px phone.
                 From 1024px the About column in the index table replaces it. */}

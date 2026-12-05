@@ -2,7 +2,7 @@ import { absoluteSiteUrl, isoDateToUtcDateTime, siteUrl } from './structured-dat
 
 export const siteName = 'ndom91'
 export const siteDescription =
-  'Nico (ndom91), software engineer. I like building web tools, developer systems, and the occasional over-engineered side quest.'
+  'Nico (ndom91), software engineer. Web tinkerer, recovering smart home addict, owner of too many ESP32s. Mostly on purpose.'
 
 /** Link-preview card size (1.91:1), used for the per-post cover crop. */
 export const SOCIAL_IMAGE = { width: 1200, height: 630 } as const
