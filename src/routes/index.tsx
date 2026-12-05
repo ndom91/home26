@@ -71,14 +71,15 @@ function Home() {
       data-page="home"
       className={`relative isolate flex min-h-dvh flex-col overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
-      {/* Centred 70px in from the top-right corner (35px on phones), so only its lower-left quarter shows. */}
+      {/* Centre sits 70px in from the right edge and 45px above the top (35px / 22px on phones),
+        so only its lower-left quarter shows. */}
       <OrbGlobe className="pointer-events-none absolute top-[-45px] right-[70px] w-[800px] translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-[0.22] max-[520px]:top-[-22px] max-[520px]:right-[35px] max-[520px]:w-[520px]" />
 
       <SiteHeader />
 
       <main className="flex grow flex-col">
         <section
-          className="relative flex flex-col justify-end border-b border-rule px-6 pt-[calc(var(--rail-h)+3rem)] pb-11 min-[521px]:min-h-[calc(340px+var(--rail-h))] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
+          className="relative flex flex-col justify-end border-b border-rule px-6 pt-[calc(var(--rail-h)+3rem)] pb-11 min-[520px]:min-h-[calc(340px+var(--rail-h))] min-[520px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
           aria-labelledby="home-title"
         >
           {/* PageHero's accent wash, mirrored to the top-left so it stays clear of the globe;
@@ -94,12 +95,12 @@ function Home() {
             className="pointer-events-none absolute inset-0 -z-1 bg-(image:--grit-image) bg-size-[926px_auto] bg-repeat opacity-35 mask-[linear-gradient(135deg,black_20%,transparent_75%)] dark:opacity-20"
             aria-hidden="true"
           />
-          <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 max-[820px]:gap-7 min-[821px]:grid-cols-[minmax(0,1fr)_27.5rem]">
+          <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 max-[820px]:gap-7 min-[820px]:grid-cols-[minmax(0,1fr)_27.5rem]">
             {/* Desktop size tracks the space left of the 27.5rem column; "domino" is about 3.1em wide. */}
             <h1
               id="home-title"
               data-text=".domino"
-              className="glitch-text m-0 whitespace-nowrap font-domino text-[clamp(4rem,24vw,9rem)] font-bold leading-[0.8] tracking-[-0.075em] min-[821px]:text-[clamp(4rem,calc((100vw-34rem)/3.2),11rem)] max-[520px]:text-[clamp(4rem,26.5vw,7rem)]"
+              className="glitch-text m-0 whitespace-nowrap font-domino text-[clamp(4rem,24vw,9rem)] font-bold leading-[0.8] tracking-[-0.075em] min-[820px]:text-[clamp(4rem,calc((100vw-34rem)/3.2),11rem)] max-[520px]:text-[clamp(4rem,26.5vw,7rem)]"
             >
               .domino
             </h1>
@@ -112,7 +113,7 @@ function Home() {
                 From 1024px the About column in the index table replaces it. */}
               <ul
                 aria-label="About"
-                className="m-0 flex list-none divide-x divide-rule border border-rule p-0 text-[11px] uppercase tracking-[0.12em] text-ink min-[521px]:w-fit min-[1024px]:hidden"
+                className="m-0 flex list-none divide-x divide-rule border border-rule p-0 text-[11px] uppercase tracking-[0.12em] text-ink min-[520px]:w-fit min-[1024px]:hidden"
               >
                 {aboutItems.map((item) => {
                   const content = (
@@ -131,6 +132,7 @@ function Home() {
                           className={`${aboutCellClass} transition-colors hover:text-accent motion-reduce:transition-none`}
                         >
                           {content}
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       ) : (
                         <span className={aboutCellClass}>{content}</span>
@@ -197,7 +199,10 @@ function ProjectLink({ project, className }: { project: Project; className: stri
         aria-hidden="true"
         className={`size-1.5 rounded-full ${project.status === 'live' ? 'bg-emerald-700 dark:bg-emerald-500' : 'bg-rule'}`}
       />
-      <span className={`truncate text-[13px] ${rowTitleHoverClass}`}>{project.title}</span>
+      <span className={`truncate text-[13px] ${rowTitleHoverClass}`}>
+        {project.title}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </span>
       <span className={`ps-4 text-[11px] ${faintClass}`}>{project.tags[0]}</span>
     </a>
   )
@@ -263,12 +268,12 @@ function AboutColumn() {
 
 function IndexTable({ posts, projects }: { posts: BlogPost[]; projects: Project[] }) {
   return (
-    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-rule min-[1329px]:border-x max-[520px]:hidden min-[821px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
+    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-rule min-[1329px]:border-x max-[520px]:hidden min-[820px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
       <AboutColumn />
 
       <section
         aria-labelledby="index-writing"
-        className="min-w-0 min-[821px]:border-r min-[821px]:border-rule"
+        className="min-w-0 min-[820px]:border-r min-[820px]:border-rule"
       >
         <ColumnHeader
           id="index-writing"
@@ -359,7 +364,7 @@ function MobileIndex({
   projectCount: number
 }) {
   return (
-    <div className="relative flex-1 min-[521px]:hidden">
+    <div className="relative flex-1 min-[520px]:hidden">
       <MobileSection label="./write" count={postCount} open allHref="/blog" allLabel="all posts">
         {posts.map((post) => (
           <li key={post.slug}>

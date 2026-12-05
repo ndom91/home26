@@ -217,7 +217,7 @@
   }
 
   /* Phones get the bottom thumb bar instead of the rail. */
-  @media (width <= 520px) {
+  @media (width < 520px) {
     :root {
       --rail-h: 0px;
     }

@@ -22,3 +22,6 @@ export const navItems: NavItem[] = [
     external: true,
   },
 ]
+
+/** The Lights switch is the fifth and last numbered cell in both navs. */
+export const LIGHTS_NUM = '05'
