@@ -1097,18 +1097,19 @@ html[data-theme='dark'] .prose :where([data-rmiz] img.mdx-zoom-image) {
     animation: micro-reveal 250ms ease-out both;
   }
 
+  /* Blog <details> and the mobile home index sections. */
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    .prose details {
+    :is(.prose details, details.home-disclosure) {
       interpolate-size: allow-keywords;
     }
 
-    .prose details::details-content {
+    :is(.prose details, details.home-disclosure)::details-content {
       block-size: 0;
       overflow: clip;
       transition: block-size 250ms var(--ease-smooth-out), content-visibility 250ms allow-discrete;
     }
 
-    .prose details[open]::details-content {
+    :is(.prose details, details.home-disclosure)[open]::details-content {
       block-size: auto;
     }
   }

@@ -27,10 +27,12 @@ const rowHoverClass =
   'transition-colors hover:bg-blog-hover dark:hover:bg-blog-panel motion-reduce:transition-none'
 const rowTitleHoverClass =
   'transition-colors group-hover/row:text-accent motion-reduce:transition-none'
+// 46px tall, so the Plain link is a full tap target without a pseudo-element.
+const aboutCellClass = 'flex min-h-[46px] flex-auto flex-col justify-center gap-0.5 px-2.5 py-1.5'
 const tableRowClass = 'grid h-[52px] items-center border-b border-rule px-6'
 
 // accentClass tints each About row's hover sweep (desktop table only).
-const badges = [
+const aboutItems = [
   {
     prefix: 'At',
     value: 'Plain',
@@ -60,11 +62,8 @@ function postDate(post: BlogPost) {
 
 function Home() {
   const posts = getPublishedPosts()
+  // projects.tsx is kept newest first, so the top of the list is the most recent work.
   const projects = getProjects()
-  // Featured first, then the rest of the live ones, in authored order.
-  const shownProjects = projects
-    .filter((project) => project.featured || project.status === 'live')
-    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
 
   return (
     <main
@@ -98,48 +97,50 @@ function Home() {
               I like building web tools, developer systems, and the occasional over-engineered side
               quest.
             </p>
-            {/* From 1024px the About column in the index table replaces these. */}
+            {/* One strip, prefix stacked over value, so all four fit on a 360px phone.
+                From 1024px the About column in the index table replaces it. */}
             <ul
               aria-label="About"
-              className="m-0 flex list-none flex-wrap gap-2 p-0 min-[1024px]:hidden"
+              className="m-0 flex list-none divide-x divide-rule border border-rule p-0 text-[11px] uppercase tracking-[0.12em] text-ink min-[521px]:w-fit min-[1024px]:hidden"
             >
-              {badges.map((badge) => (
-                <li
-                  key={badge.prefix}
-                  className="flex border border-rule text-[11px] uppercase tracking-[0.12em] text-ink"
-                >
-                  {'href' in badge ? (
-                    <a
-                      href={badge.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      // The pseudo-element stretches the tap target to 44px without growing the badge.
-                      className="relative px-[9px] py-[3px] transition-colors before:absolute before:inset-x-0 before:-inset-y-[10px] before:content-[''] hover:text-accent motion-reduce:transition-none"
-                    >
-                      <span className={faintClass}>{badge.prefix}</span> {badge.value}{' '}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : (
-                    <span className="px-[9px] py-[3px]">
-                      <span className={faintClass}>{badge.prefix}</span> {badge.value}
-                    </span>
-                  )}
-                </li>
-              ))}
+              {aboutItems.map((item) => {
+                const content = (
+                  <>
+                    <span className={`text-[10px] ${faintClass}`}>{item.prefix}</span>
+                    {item.value}
+                  </>
+                )
+                return (
+                  <li key={item.prefix} className="flex flex-auto">
+                    {'href' in item ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`${aboutCellClass} transition-colors hover:text-accent motion-reduce:transition-none`}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <span className={aboutCellClass}>{content}</span>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>
       </section>
 
-      <IndexTable posts={posts.slice(0, 4)} projects={shownProjects.slice(0, 4)} />
+      <IndexTable posts={posts.slice(0, 4)} projects={projects.slice(0, 4)} />
       <MobileIndex
         posts={posts.slice(0, 3)}
         postCount={posts.length}
-        projects={shownProjects.slice(0, 3)}
+        projects={projects.slice(0, 3)}
         projectCount={projects.length}
       />
 
-      <footer className="relative flex items-center justify-between gap-6 border-t border-rule px-6 py-2 text-xs uppercase tracking-[0.2em] text-muted max-[520px]:border-t-0 max-[520px]:px-5 max-[520px]:py-4">
+      <footer className="relative flex items-center justify-between gap-6 border-t border-rule px-6 py-2 text-[0.7rem] uppercase tracking-[0.16em] text-muted max-[520px]:border-t-0 max-[520px]:text-[0.72rem] max-[520px]:tracking-[0.17em] max-[520px]:px-5 max-[520px]:py-4">
         <span className="min-w-0 truncate max-[520px]:hidden">{tagline}</span>
         <nav aria-label="Elsewhere" className="flex shrink-0 gap-x-7">
           {footerLinks.map(([label, href]) => (
@@ -222,16 +223,16 @@ function AboutColumn() {
     >
       <ColumnHeader id="index-about" label="About" />
       <dl className="m-0">
-        {badges.map((badge) => (
+        {aboutItems.map((item) => (
           <div
-            key={badge.prefix}
-            className={`pointer-sweep relative ${tableRowClass} grid-cols-[112px_minmax(0,1fr)] overflow-hidden ${badge.accentClass}`}
+            key={item.prefix}
+            className={`pointer-sweep relative ${tableRowClass} grid-cols-[112px_minmax(0,1fr)] overflow-hidden ${item.accentClass}`}
             {...pointerSweepHandlers}
           >
             <dt className={`relative z-1 text-[11px] uppercase tracking-[0.16em] ${faintClass}`}>
-              {badge.prefix}
+              {item.prefix}
             </dt>
-            <dd className="relative z-1 m-0 truncate font-reading text-base">{badge.value}</dd>
+            <dd className="relative z-1 m-0 truncate font-reading text-base">{item.value}</dd>
           </div>
         ))}
       </dl>
@@ -241,7 +242,7 @@ function AboutColumn() {
 
 function IndexTable({ posts, projects }: { posts: BlogPost[]; projects: Project[] }) {
   return (
-    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-x border-rule max-[520px]:hidden min-[821px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
+    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-rule min-[1281px]:border-x max-[520px]:hidden min-[821px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
       <AboutColumn />
 
       <section
@@ -297,14 +298,14 @@ type MobileSectionProps = {
 // Native <details> keeps the collapse working with no JavaScript.
 function MobileSection({ label, count, open, allHref, allLabel, children }: MobileSectionProps) {
   return (
-    <details open={open} className="group/section border-b border-rule">
+    <details open={open} className="home-disclosure group/section border-b border-rule">
       <summary className="flex h-14 cursor-pointer list-none items-center justify-between px-5 [&::-webkit-details-marker]:hidden">
         <span className="text-xs uppercase tracking-[0.2em]">
           {label} <span className={faintClass}>· {count}</span>
         </span>
         <span
           aria-hidden="true"
-          className="text-xl leading-none text-accent transition-transform group-open/section:rotate-45 motion-reduce:transition-none"
+          className="text-xl leading-none text-accent transition-transform duration-250 ease-smooth-out group-open/section:rotate-45 motion-reduce:transition-none"
         >
           +
         </span>
@@ -312,7 +313,7 @@ function MobileSection({ label, count, open, allHref, allLabel, children }: Mobi
       <ul className="m-0 list-none p-0">{children}</ul>
       <Link
         to={allHref}
-        className="flex min-h-12 items-center gap-2 border-t border-rule px-5 text-[13px] text-accent hover:underline hover:underline-offset-4"
+        className="flex min-h-12 items-center gap-2 border-t border-rule px-5 text-[13px] text-accent"
       >
         {allLabel}
         <ArrowRight aria-hidden="true" size={16} />
@@ -334,13 +335,7 @@ function MobileIndex({
 }) {
   return (
     <div className="relative flex-1 min-[521px]:hidden">
-      <MobileSection
-        label="Writing"
-        count={postCount}
-        open
-        allHref="/blog"
-        allLabel="./write — all posts"
-      >
+      <MobileSection label="./write" count={postCount} open allHref="/blog" allLabel="all posts">
         {posts.map((post) => (
           <li key={post.slug}>
             <PostLink post={post} className="flex flex-col gap-2 border-t border-rule px-5 py-4" />
@@ -348,10 +343,10 @@ function MobileIndex({
         ))}
       </MobileSection>
       <MobileSection
-        label="Building"
+        label="./build"
         count={projectCount}
         allHref="/projects"
-        allLabel="./build — all projects"
+        allLabel="all projects"
       >
         {projects.map((project) => (
           <li key={project.title}>
