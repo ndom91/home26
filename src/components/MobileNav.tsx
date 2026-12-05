@@ -6,7 +6,7 @@ import { ThemeSwitchTrack, type useThemeToggle } from './ThemeSwitch'
 export const mobileNavClearance = 'max-[520px]:pb-[calc(4rem+env(safe-area-inset-bottom))]'
 
 const cellClass =
-  'group flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-[0.1em] text-blog-description outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent'
+  'group flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] uppercase tracking-[0.1em] text-blog-description outline-none transition-colors duration-150 active:bg-blog-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none'
 const linkCellClass = `${cellClass} border-r border-rule aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_2px_0_var(--accent)]`
 const numberClass = 'font-mono text-[11px] text-muted group-aria-[current=page]:text-accent'
 

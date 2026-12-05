@@ -1072,6 +1072,30 @@ html[data-theme='dark'] .prose :where([data-rmiz] img.mdx-zoom-image) {
     animation: micro-reveal 250ms ease-out both;
   }
 
+  /* Mobile TOC outline: grows from the reading strip like a dropdown, closes faster.
+     Transitioning display keeps [hidden] on the element, so it still leaves the
+     accessibility tree; browsers without @starting-style just toggle instantly. */
+  .toc-panel {
+    transform-origin: top;
+    transition:
+      opacity 250ms var(--ease-smooth-out),
+      scale 250ms var(--ease-smooth-out),
+      display 250ms allow-discrete;
+  }
+
+  .toc-panel[hidden] {
+    opacity: 0;
+    scale: 0.99;
+    transition-duration: 150ms;
+  }
+
+  @starting-style {
+    .toc-panel:not([hidden]) {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
   /* Blog <details> and the mobile home index sections. */
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     :is(.prose details, details.home-disclosure) {
@@ -1094,6 +1118,60 @@ html[data-theme='dark'] .prose :where([data-rmiz] img.mdx-zoom-image) {
   from {
     opacity: 0;
     transform: translateY(4px);
+  }
+}
+
+/* transitions.dev shimmer text, for waiting labels (Bluesky comments loading).
+   ::before repeats the label from data-text and sweeps a highlight band across it.
+   The colours read the blog palette, so the sweep follows the theme. */
+:root {
+  --shimmer-dur: 2000ms;
+  --shimmer-base: var(--blog-description);
+  --shimmer-highlight: var(--blog-text);
+  --shimmer-band: 400%;
+  --shimmer-ease: linear;
+}
+
+.t-shimmer {
+  position: relative;
+  display: inline-block;
+  color: var(--shimmer-base);
+}
+
+.t-shimmer::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    var(--shimmer-highlight) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: var(--shimmer-band) 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: t-shimmer var(--shimmer-dur) var(--shimmer-ease) infinite;
+}
+
+@keyframes t-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-shimmer::before {
+    animation: none !important;
   }
 }
 

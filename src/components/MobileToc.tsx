@@ -82,7 +82,7 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
       ref={rootRef}
       aria-hidden={!reachedFirstHeading}
       inert={!reachedFirstHeading}
-      className={`fixed inset-x-0 top-0 z-30 transition-transform duration-200 motion-reduce:transition-none ${
+      className={`fixed inset-x-0 top-0 z-30 transition-transform duration-250 ease-smooth-out motion-reduce:transition-none ${
         reachedFirstHeading ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
@@ -109,7 +109,7 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
             </span>
             <span
               aria-hidden="true"
-              className={`inline-flex text-accent transition-transform duration-200 motion-reduce:transition-none ${
+              className={`inline-flex text-accent transition-transform duration-250 ease-smooth-out motion-reduce:transition-none ${
                 isOpen ? 'rotate-180' : ''
               }`}
             >
@@ -130,7 +130,7 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
         id={PANEL_ID}
         aria-label="On this page"
         hidden={!isOpen}
-        className="max-h-[70dvh] overflow-y-auto bg-paper shadow-[0_16px_24px_-16px_rgb(0_0_0/0.35)]"
+        className="toc-panel max-h-[70dvh] overflow-y-auto bg-paper shadow-[0_16px_24px_-16px_rgb(0_0_0/0.35)]"
       >
         <ol className="m-0 list-none p-0">
           {headings.map((heading, index) => {

@@ -67,7 +67,10 @@ export function PostShare({
             <span aria-hidden="true" className="text-blog-faint">
               └
             </span>
-            {copied ? 'Copied ✓' : 'Copy URL'}
+            {/* Keyed so the new label replays the same micro-reveal as code-block copy buttons. */}
+            <span key={copied ? 'copied' : 'idle'} className="copy-state">
+              {copied ? 'Copied ✓' : 'Copy URL'}
+            </span>
           </button>
         </li>
       </ul>

@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+// Repeated in data-text so the shimmer's ::before can draw over the same glyphs.
+const LOADING_LABEL = 'Loading Bluesky comments...'
+
 const blueskyThreadEndpoint = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread'
 
 type BlueskyAuthor = {
@@ -109,8 +112,10 @@ export function BlueskyComments({ discussionAtprotoUri }: { discussionAtprotoUri
       </div>
 
       {state.status === 'loading' ? (
-        <output className="font-reading block text-sm leading-6 text-blog-description">
-          Loading Bluesky comments...
+        <output className="font-reading block text-sm leading-6">
+          <span className="t-shimmer" data-text={LOADING_LABEL}>
+            {LOADING_LABEL}
+          </span>
         </output>
       ) : null}
 

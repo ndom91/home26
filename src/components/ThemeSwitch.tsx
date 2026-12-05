@@ -86,6 +86,7 @@ export function useThemeToggle() {
 /**
  * The 26x14 "Lights" switch track. On (light mode) is an ink track with a pink
  * knob on the right; off is an empty track with a faint knob on the left.
+ * The knob springs on the same ease as the theme reveal, so both land together.
  *
  * Styled off html[data-theme] rather than React state so the prerendered HTML
  * already shows the right position before hydration.
@@ -94,9 +95,9 @@ export function ThemeSwitchTrack() {
   return (
     <span
       aria-hidden="true"
-      className="relative block h-[14px] w-[26px] border border-ink bg-ink transition-colors duration-150 motion-reduce:transition-none dark:border-blog-faint dark:bg-transparent"
+      className="relative block h-[14px] w-[26px] border border-ink bg-ink dark:border-blog-faint dark:bg-transparent"
     >
-      <span className="absolute top-[2px] left-[14px] size-2 bg-accent-300 transition-[left,background-color] duration-150 motion-reduce:transition-none dark:left-[2px] dark:bg-blog-faint" />
+      <span className="absolute top-[2px] left-[14px] size-2 bg-accent-300 transition-[left] duration-350 ease-spring-toggle motion-reduce:transition-none dark:left-[2px] dark:bg-blog-faint" />
     </span>
   )
 }
