@@ -9,7 +9,8 @@ import { linkScreenshotUrls } from '../lib/link-screenshots.generated'
 import { getProjects } from '../lib/projects'
 import { canonicalLink, socialMeta } from '../lib/social-meta'
 
-const projectsDescription = 'Tools, libraries, and side projects I have built.'
+const projectsDescription =
+  "Tools, libraries, and side projects I've built, some shipped, some still brewing."
 
 export const Route = createFileRoute('/projects')({
   head: () => ({

@@ -326,8 +326,9 @@ type MobileSectionProps = {
 function MobileSection({ label, count, open, allHref, allLabel, children }: MobileSectionProps) {
   return (
     <details open={open} className="home-disclosure group/section border-b border-rule">
-      <summary className="flex h-14 cursor-pointer list-none items-center justify-between px-5 [&::-webkit-details-marker]:hidden">
-        <span className="text-xs uppercase tracking-[0.2em]">
+      {/* A tinted band, so it reads as a section header rather than another post or project row. */}
+      <summary className="flex h-14 cursor-pointer list-none items-center justify-between bg-blog-panel px-5 outline-none transition-colors active:bg-blog-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+        <span className="text-xs uppercase tracking-[0.2em] text-ink">
           {label} <span className={faintClass}>· {count}</span>
         </span>
         <span
