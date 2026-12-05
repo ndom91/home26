@@ -130,7 +130,7 @@ export function MobileToc({ headings, containerRef, readTime, readTimeSeconds }:
         id={PANEL_ID}
         aria-label="On this page"
         hidden={!isOpen}
-        className="max-h-[70dvh] overflow-y-auto border-t border-rule bg-paper shadow-[0_16px_24px_-16px_rgb(0_0_0/0.35)]"
+        className="max-h-[70dvh] overflow-y-auto bg-paper shadow-[0_16px_24px_-16px_rgb(0_0_0/0.35)]"
       >
         <ol className="m-0 list-none p-0">
           {headings.map((heading, index) => {
