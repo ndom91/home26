@@ -4,6 +4,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { type CSSProperties, Suspense, useRef } from 'react'
 import { BlueskyComments } from '../components/BlueskyComments'
 import { mobileNavClearance } from '../components/MobileNav'
+import { MobileToc } from '../components/MobileToc'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
 import { PostShare } from '../components/PostShare'
 import { ProgressiveImage } from '../components/ProgressiveImage'
@@ -285,21 +286,15 @@ function BlogPost() {
             <PostShare key={meta.slug} title={meta.title} url={postUrl} />
           </aside>
           <div className="min-w-0 pt-12 sm:pt-16">
-            {meta.headings.length > 0 ? (
-              <details className="mx-auto mb-10 max-w-[680px] border-y border-blog-rule min-[1100px]:hidden">
-                <summary className="cursor-pointer py-4 font-mono text-sm uppercase tracking-widest text-blog-muted marker:text-blog-accent focus-visible:outline-2 focus-visible:outline-blog-accent">
-                  On this page
-                </summary>
-                <TableOfContents
-                  key={meta.slug}
-                  headings={meta.headings}
-                  containerRef={articleRef}
-                  readTime={readTime}
-                  mobile
-                  className="pb-5"
-                />
-              </details>
-            ) : null}
+            <div className="min-[1100px]:hidden">
+              <MobileToc
+                key={meta.slug}
+                headings={meta.headings}
+                containerRef={articleRef}
+                readTime={readTime}
+                readTimeSeconds={meta.readTimeSeconds}
+              />
+            </div>
             <article
               id="article-introduction"
               ref={articleRef}

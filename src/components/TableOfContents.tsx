@@ -1,8 +1,7 @@
-import { type MouseEvent, type RefObject, useEffect, useRef, useState } from 'react'
+import { type RefObject, useEffect, useRef } from 'react'
 import type { PostHeading } from '../lib/post-headings'
+import { navigateToHeading, useTocProgress } from '../lib/use-toc-progress'
 
-// A shared offset keeps the active section and anchor landing position aligned.
-const ACTIVE_OFFSET_PX = 140
 const MARKER_GAP_PX = 12
 const MARKER_SIZE_PX = 5
 const ARC_STEPS = 16
@@ -12,99 +11,19 @@ export function TableOfContents({
   containerRef,
   className,
   readTime,
-  mobile = false,
 }: {
   /** Extracted at build time (src/lib/post-headings.ts), so the TOC prerenders. */
   headings: PostHeading[]
   containerRef: RefObject<HTMLElement | null>
   className?: string
   readTime: string
-  mobile?: boolean
 }) {
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const [progress, setProgress] = useState(0)
+  const { activeId, progress } = useTocProgress(headings, containerRef, '(min-width: 1100px)')
   const scrollerRef = useRef<HTMLDivElement>(null)
   const markerRef = useRef<HTMLSpanElement>(null)
   const headingRefs = useRef(new Map<string, HTMLLIElement>())
   const markerPosition = useRef<{ x: number; y: number } | null>(null)
   const markerAnimation = useRef<Animation | null>(null)
-
-  // Track which heading the reader is currently under as they scroll.
-  useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-
-    const visible = window.matchMedia(mobile ? '(width < 1100px)' : '(min-width: 1100px)')
-    const observer = new ResizeObserver(() => {
-      if (visible.matches) onScroll()
-    })
-    let frame = 0
-
-    const updateActive = () => {
-      frame = 0
-      const nodes = headings
-        .map((heading) => document.getElementById(heading.id))
-        .filter((node): node is HTMLElement => node !== null)
-
-      const article = container.getBoundingClientRect()
-      const distance = article.height - window.innerHeight + ACTIVE_OFFSET_PX
-      let fraction = 0
-      if (article.top <= ACTIVE_OFFSET_PX) {
-        fraction =
-          distance <= 0 ? 1 : Math.max(0, Math.min(1, (ACTIVE_OFFSET_PX - article.top) / distance))
-      }
-      setProgress(Math.round(fraction * 100))
-
-      if (nodes.length === 0) return
-      const articleComplete = article.bottom <= window.innerHeight
-
-      // Treat the final heading as current once the article has been fully read.
-      if (articleComplete) {
-        setActiveId(nodes[nodes.length - 1].id)
-        return
-      }
-
-      // Otherwise the current section is the last heading above the offset line.
-      let current = nodes[0].id
-      for (const node of nodes) {
-        if (node.getBoundingClientRect().top <= ACTIVE_OFFSET_PX + 1) {
-          current = node.id
-        } else {
-          break
-        }
-      }
-      setActiveId(current)
-    }
-
-    const onScroll = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(updateActive)
-    }
-
-    const stop = () => {
-      if (frame) window.cancelAnimationFrame(frame)
-      frame = 0
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      observer.disconnect()
-    }
-    const sync = () => {
-      stop()
-      if (!visible.matches) return
-      updateActive()
-      observer.observe(container)
-      window.addEventListener('scroll', onScroll, { passive: true })
-      window.addEventListener('resize', onScroll, { passive: true })
-    }
-
-    sync()
-    visible.addEventListener('change', sync)
-
-    return () => {
-      stop()
-      visible.removeEventListener('change', sync)
-    }
-  }, [headings, containerRef, mobile])
 
   // Sweep the marker along a short arc rather than teleporting it between sections.
   useEffect(() => {
@@ -217,23 +136,6 @@ export function TableOfContents({
     return () => markerAnimation.current?.cancel()
   }, [])
 
-  const navigateToHeading = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey)
-      return
-    const target = document.getElementById(id)
-    if (!target) return
-    event.preventDefault()
-    window.history.pushState(null, '', `#${id}`)
-    target.tabIndex = -1
-    target.focus({ preventScroll: true })
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - ACTIVE_OFFSET_PX,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
-    })
-  }
-
   return (
     <nav
       aria-label="Table of contents"
@@ -241,11 +143,9 @@ export function TableOfContents({
     >
       {headings.length > 0 ? (
         <>
-          {!mobile ? (
-            <p className="shrink-0 font-mono text-xs uppercase tracking-[0.28em] text-blog-muted">
-              On this page
-            </p>
-          ) : null}
+          <p className="shrink-0 font-mono text-xs uppercase tracking-[0.28em] text-blog-muted">
+            On this page
+          </p>
           {/* The left gutter keeps the bouncing marker inside the scrollable area. */}
           <div ref={scrollerRef} className="-ml-10 min-h-0 overflow-y-auto pl-10">
             <div className="relative">
