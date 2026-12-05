@@ -81,8 +81,17 @@ function Home() {
           className="relative flex flex-col justify-end border-b border-rule px-6 pt-[calc(var(--rail-h)+3rem)] pb-11 min-[521px]:min-h-[calc(340px+var(--rail-h))] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
           aria-labelledby="home-title"
         >
+          {/* PageHero's accent wash, mirrored to the top-left so it stays clear of the globe;
+            softer in dark mode. The grit fades out with it toward the bottom-right.
+            -z-1 drops both into the root's isolated stack, under the globe. */}
           <div
-            className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.5] mix-blend-overlay dark:opacity-[0.20]"
+            className="pointer-events-none absolute inset-0 -z-1 bg-[radial-gradient(circle_at_18%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_38%),linear-gradient(135deg,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent_55%)] dark:bg-[radial-gradient(circle_at_18%_0%,color-mix(in_oklab,var(--color-accent)_14%,transparent),transparent_38%),linear-gradient(135deg,color-mix(in_oklab,var(--color-accent)_7%,transparent),transparent_55%)]"
+            aria-hidden="true"
+          />
+          {/* The grit files are sparse specks (1852px / 800px wide); tiled much smaller they
+            shrink below a pixel and vanish, as does a mix-blend-overlay on the dark paper. */}
+          <div
+            className="pointer-events-none absolute inset-0 -z-1 bg-(image:--grit-image) bg-size-[926px_auto] bg-repeat opacity-35 mask-[linear-gradient(135deg,black_20%,transparent_75%)] dark:opacity-20"
             aria-hidden="true"
           />
           <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 max-[820px]:gap-7 min-[821px]:grid-cols-[minmax(0,1fr)_27.5rem]">
