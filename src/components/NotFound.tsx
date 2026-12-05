@@ -2,20 +2,21 @@ import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { Link } from '@tanstack/react-router'
 import { EyebrowBars } from './EyebrowBars'
 import { LifeField } from './LifeField'
+import { mobileNavClearance } from './MobileNav'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 
 export function NotFound() {
   return (
-    <main
+    <div
       data-page="not-found"
-      className="relative grid min-h-dvh grid-rows-[auto_1fr_auto] overflow-hidden bg-paper font-body text-ink"
+      className={`relative grid min-h-dvh grid-rows-[auto_1fr_auto] overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
       <LifeField />
 
       <SiteHeader />
 
-      <section
+      <main
         className="relative z-1 grid place-items-center px-6 md:px-24 py-16 sm:py-24"
         aria-labelledby="notfound-title"
       >
@@ -55,9 +56,9 @@ export function NotFound() {
             </div>
           </div>
         </div>
-      </section>
+      </main>
 
       <SiteFooter />
-    </main>
+    </div>
   )
 }

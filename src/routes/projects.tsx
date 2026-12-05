@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { mobileNavClearance } from '../components/MobileNav'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
 import { PageHero } from '../components/PageHero'
 import { ProjectCard } from '../components/ProjectCard'
@@ -39,7 +40,7 @@ function Projects() {
   const projects = getProjects()
 
   return (
-    <div className="flex min-h-dvh flex-col bg-paper font-body text-ink">
+    <div className={`flex min-h-dvh flex-col bg-paper font-body text-ink ${mobileNavClearance}`}>
       <SiteHeader />
 
       <PageHero

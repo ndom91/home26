@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { FeaturedPostCard } from '../components/FeaturedPostCard'
+import { mobileNavClearance } from '../components/MobileNav'
 import { PageHero } from '../components/PageHero'
 import { PostCard } from '../components/PostCard'
 import { SiteFooter } from '../components/SiteFooter'
@@ -71,7 +72,7 @@ function BlogIndex() {
   const [featuredPost, ...archivePosts] = posts
 
   return (
-    <div className="flex min-h-screen flex-col bg-blog-bg text-blog-text">
+    <div className={`flex min-h-screen flex-col bg-blog-bg text-blog-text ${mobileNavClearance}`}>
       <SiteHeader />
 
       <PageHero

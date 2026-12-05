@@ -3,6 +3,7 @@ import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { type CSSProperties, Suspense, useRef } from 'react'
 import { BlueskyComments } from '../components/BlueskyComments'
+import { mobileNavClearance } from '../components/MobileNav'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
 import { PostShare } from '../components/PostShare'
 import { ProgressiveImage } from '../components/ProgressiveImage'
@@ -145,7 +146,7 @@ function BlogPost() {
   const postUrl = `${blogUrl}/${meta.slug}`
 
   return (
-    <div className="flex min-h-screen flex-col bg-blog-bg text-blog-text">
+    <div className={`flex min-h-screen flex-col bg-blog-bg text-blog-text ${mobileNavClearance}`}>
       <SiteHeader />
 
       <header className="relative isolate overflow-hidden border-b border-blog-rule bg-[radial-gradient(circle_at_18%_8%,color-mix(in_oklab,var(--color-blog-accent)_20%,transparent),transparent_32%),radial-gradient(circle_at_82%_18%,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_28%),linear-gradient(135deg,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_48%)] px-5 pb-8 sm:px-6 sm:py-12 lg:py-16">
@@ -157,10 +158,18 @@ function BlogPost() {
           <div className="flex h-14 items-center sm:block sm:h-auto">
             <Link
               to="/blog"
+              aria-label="Writing"
               className="font-mono relative inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blog-muted transition-colors before:absolute before:inset-x-[-0.35rem] before:inset-y-[-0.75rem] before:content-[''] hover:text-blog-accent focus-visible:outline-2! focus-visible:outline-blog-accent! focus-visible:outline-offset-2!"
             >
-              <ArrowLeft aria-hidden="true" size={16} />
-              WRITING
+              <span className="contents max-[520px]:hidden">
+                <ArrowLeft aria-hidden="true" size={16} />
+                WRITING
+              </span>
+              {/* Phones have no top nav, so the back link doubles as the section marker. */}
+              <span className="text-sm normal-case tracking-normal min-[521px]:hidden">
+                <span className="text-blog-faint">./</span>
+                <span className="text-blog-accent">write</span>
+              </span>
             </Link>
           </div>
           <div

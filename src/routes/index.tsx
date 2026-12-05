@@ -1,6 +1,7 @@
 import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { mobileNavClearance } from '../components/MobileNav'
 import { OrbGlobe } from '../components/OrbGlobe'
 import { SiteHeader } from '../components/SiteHeader'
 import { type BlogPost, getPublishedPosts } from '../lib/blog'
@@ -66,79 +67,81 @@ function Home() {
   const projects = getProjects()
 
   return (
-    <main
+    <div
       data-page="home"
-      className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-paper font-body text-ink"
+      className={`relative isolate flex min-h-dvh flex-col overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
       {/* Centred 70px in from the top-right corner (35px on phones), so only its lower-left quarter shows. */}
       <OrbGlobe className="pointer-events-none absolute top-[-45px] right-[70px] w-[800px] translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-[0.22] max-[520px]:top-[-22px] max-[520px]:right-[35px] max-[520px]:w-[520px]" />
 
       <SiteHeader overlay />
 
-      <section
-        className="relative flex flex-col justify-end border-b border-rule px-6 pt-12 pb-11 min-[521px]:min-h-[340px] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[140px] max-[520px]:pb-10"
-        aria-labelledby="home-title"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.5] mix-blend-overlay dark:opacity-[0.20]"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 max-[820px]:gap-7 min-[821px]:grid-cols-[minmax(0,1fr)_27.5rem]">
-          {/* Desktop size tracks the space left of the 27.5rem column; "domino" is about 3.1em wide. */}
-          <h1
-            id="home-title"
-            data-text=".domino"
-            className="glitch-text m-0 whitespace-nowrap font-domino text-[clamp(4rem,24vw,9rem)] font-bold leading-[0.8] tracking-[-0.075em] min-[821px]:text-[clamp(4rem,calc((100vw-34rem)/3.2),11rem)] max-[520px]:text-[clamp(4rem,26.5vw,7rem)]"
-          >
-            .domino
-          </h1>
-          <div className="flex flex-col gap-[22px]">
-            <p className="m-0 text-pretty font-body text-[1.75rem] font-extralight leading-[1.16] tracking-[-0.04em] max-[520px]:text-[21px]">
-              Web tinkerer, recovering smart home addict, owner of too many ESP32s. Mostly on
-              purpose.
-            </p>
-            {/* One strip, prefix stacked over value, so all four fit on a 360px phone.
-                From 1024px the About column in the index table replaces it. */}
-            <ul
-              aria-label="About"
-              className="m-0 flex list-none divide-x divide-rule border border-rule p-0 text-[11px] uppercase tracking-[0.12em] text-ink min-[521px]:w-fit min-[1024px]:hidden"
+      <main className="flex grow flex-col">
+        <section
+          className="relative flex flex-col justify-end border-b border-rule px-6 pt-12 pb-11 min-[521px]:min-h-[340px] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
+          aria-labelledby="home-title"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.5] mix-blend-overlay dark:opacity-[0.20]"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto grid w-full max-w-7xl items-end gap-12 max-[820px]:gap-7 min-[821px]:grid-cols-[minmax(0,1fr)_27.5rem]">
+            {/* Desktop size tracks the space left of the 27.5rem column; "domino" is about 3.1em wide. */}
+            <h1
+              id="home-title"
+              data-text=".domino"
+              className="glitch-text m-0 whitespace-nowrap font-domino text-[clamp(4rem,24vw,9rem)] font-bold leading-[0.8] tracking-[-0.075em] min-[821px]:text-[clamp(4rem,calc((100vw-34rem)/3.2),11rem)] max-[520px]:text-[clamp(4rem,26.5vw,7rem)]"
             >
-              {aboutItems.map((item) => {
-                const content = (
-                  <>
-                    <span className={`text-[10px] ${faintClass}`}>{item.prefix}</span>
-                    {item.value}
-                  </>
-                )
-                return (
-                  <li key={item.prefix} className="flex flex-auto">
-                    {'href' in item ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`${aboutCellClass} transition-colors hover:text-accent motion-reduce:transition-none`}
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <span className={aboutCellClass}>{content}</span>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
+              .domino
+            </h1>
+            <div className="flex flex-col gap-[22px]">
+              <p className="m-0 text-pretty font-body text-[1.75rem] font-extralight leading-[1.16] tracking-[-0.04em] max-[520px]:text-[21px]">
+                Web tinkerer, recovering smart home addict, owner of too many ESP32s. Mostly on
+                purpose.
+              </p>
+              {/* One strip, prefix stacked over value, so all four fit on a 360px phone.
+                From 1024px the About column in the index table replaces it. */}
+              <ul
+                aria-label="About"
+                className="m-0 flex list-none divide-x divide-rule border border-rule p-0 text-[11px] uppercase tracking-[0.12em] text-ink min-[521px]:w-fit min-[1024px]:hidden"
+              >
+                {aboutItems.map((item) => {
+                  const content = (
+                    <>
+                      <span className={`text-[10px] ${faintClass}`}>{item.prefix}</span>
+                      {item.value}
+                    </>
+                  )
+                  return (
+                    <li key={item.prefix} className="flex flex-auto">
+                      {'href' in item ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`${aboutCellClass} transition-colors hover:text-accent motion-reduce:transition-none`}
+                        >
+                          {content}
+                        </a>
+                      ) : (
+                        <span className={aboutCellClass}>{content}</span>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <IndexTable posts={posts.slice(0, 4)} projects={projects.slice(0, 4)} />
-      <MobileIndex
-        posts={posts.slice(0, 3)}
-        postCount={posts.length}
-        projects={projects.slice(0, 3)}
-        projectCount={projects.length}
-      />
+        <IndexTable posts={posts.slice(0, 4)} projects={projects.slice(0, 4)} />
+        <MobileIndex
+          posts={posts.slice(0, 3)}
+          postCount={posts.length}
+          projects={projects.slice(0, 3)}
+          projectCount={projects.length}
+        />
+      </main>
 
       <footer className="relative flex items-center justify-between gap-6 border-t border-rule px-6 py-2 text-[0.7rem] uppercase tracking-[0.16em] text-muted max-[520px]:border-t-0 max-[520px]:text-[0.72rem] max-[520px]:tracking-[0.17em] max-[520px]:px-5 max-[520px]:py-4">
         <span className="min-w-0 truncate max-[520px]:hidden">{tagline}</span>
@@ -154,7 +157,7 @@ function Home() {
           ))}
         </nav>
       </footer>
-    </main>
+    </div>
   )
 }
 

@@ -265,7 +265,7 @@
 
   /* 404 and home fill the viewport and rarely scroll, so drop the reserved
      gutter that would otherwise leave a gap at the right edge. */
-  html:has(main:is([data-page='not-found'], [data-page='home'])) {
+  html:has([data-page='not-found'], [data-page='home']) {
     scrollbar-gutter: auto;
   }
 
