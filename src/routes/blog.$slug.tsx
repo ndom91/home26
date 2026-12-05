@@ -9,7 +9,7 @@ import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-contex
 import { PostShare } from '../components/PostShare'
 import { ProgressiveImage } from '../components/ProgressiveImage'
 import { SiteFooter } from '../components/SiteFooter'
-import { SiteHeader } from '../components/SiteHeader'
+import { railGlassClass, SiteHeader } from '../components/SiteHeader'
 import { TableOfContents } from '../components/TableOfContents'
 import type { BlogPost as BlogPostType } from '../lib/blog'
 import { getPublishedPosts, longestWordEm } from '../lib/blog'
@@ -150,31 +150,34 @@ function BlogPost() {
     <div className={`flex min-h-screen flex-col bg-blog-bg text-blog-text ${mobileNavClearance}`}>
       <SiteHeader />
 
-      <header className="relative isolate overflow-hidden border-b border-blog-rule bg-[radial-gradient(circle_at_18%_8%,color-mix(in_oklab,var(--color-blog-accent)_20%,transparent),transparent_32%),radial-gradient(circle_at_82%_18%,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_28%),linear-gradient(135deg,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_48%)] px-5 pb-8 sm:px-6 sm:py-12 lg:py-16">
+      <header className="relative isolate overflow-hidden border-b border-blog-rule bg-[radial-gradient(circle_at_18%_8%,color-mix(in_oklab,var(--color-blog-accent)_20%,transparent),transparent_32%),radial-gradient(circle_at_82%_18%,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_28%),linear-gradient(135deg,color-mix(in_oklab,var(--color-blog-accent)_12%,transparent),transparent_48%)] px-5 pb-8 sm:px-6 sm:pb-12 min-[521px]:pt-[calc(var(--rail-h)+2.5rem)] lg:pt-[calc(var(--rail-h)+3rem)] lg:pb-16">
         <div
           className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.05] mix-blend-overlay"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl">
-          <div className="flex h-14 items-center sm:block sm:h-auto">
+          {/* Phones only: above 520px the rail already links back to Write. */}
+          <div className="pt-4 pb-5 min-[521px]:hidden">
+            {/* A detached rail cell. Reads like running `back` in a shell. */}
             <Link
               to="/blog"
-              aria-label="Writing"
-              className="font-mono relative inline-flex items-center gap-2 text-xs uppercase tracking-widest text-blog-muted transition-colors before:absolute before:inset-x-[-0.35rem] before:inset-y-[-0.75rem] before:content-[''] hover:text-blog-accent focus-visible:outline-2! focus-visible:outline-blog-accent! focus-visible:outline-offset-2!"
+              aria-label="Back to writing"
+              className={`group inline-flex h-11 items-center gap-1.5 pr-4 pl-3.5 font-mono text-[13px] transition-[scale,border-color] duration-150 ease-smooth-out outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent active:scale-[0.97] active:border-blog-faint motion-reduce:transition-none ${railGlassClass}`}
             >
-              <span className="contents max-[520px]:hidden">
-                <ArrowLeft aria-hidden="true" size={16} />
-                WRITING
+              <span
+                aria-hidden="true"
+                className="inline-flex text-blog-accent transition-transform duration-150 ease-smooth-out group-active:-translate-x-0.5 motion-reduce:transition-none"
+              >
+                <ArrowLeft size={14} />
               </span>
-              {/* Phones have no top nav, so the back link doubles as the section marker. */}
-              <span className="text-sm normal-case tracking-normal min-[521px]:hidden">
+              <span>
                 <span className="text-blog-faint">./</span>
-                <span className="text-blog-accent">write</span>
+                <span className="text-blog-text">back</span>
               </span>
             </Link>
           </div>
           <div
-            className={`grid gap-7 sm:mt-8 ${
+            className={`grid gap-7 ${
               meta.coverImageUrl
                 ? 'lg:grid-cols-[minmax(22rem,0.95fr)_minmax(0,0.75fr)] lg:items-center lg:gap-10'
                 : 'mx-auto max-w-5xl lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start'
@@ -230,12 +233,13 @@ function BlogPost() {
             </div>
 
             {meta.coverImageUrl ? (
-              <figure className="relative order-first -mx-5 sm:mx-0 lg:order-none lg:rotate-[-1.4deg]">
+              <figure className="relative order-first mx-1 mt-3 rotate-[-1.4deg] sm:mx-0 sm:mt-0 lg:order-none">
+                {/* Tilted on a backing card at every size; full-bleed on phones read as detached from the header. */}
                 <div
-                  className="pointer-events-none absolute -inset-4 hidden border border-blog-rule bg-blog-panel/55 dark:bg-ink lg:block"
+                  className="pointer-events-none absolute -inset-3 border border-blog-rule bg-blog-panel/55 dark:bg-ink lg:-inset-4"
                   aria-hidden="true"
                 />
-                <div className="relative overflow-hidden border-y border-blog-rule bg-blog-panel shadow-[0_1.5rem_4rem_color-mix(in_oklab,var(--color-blog-accent)_18%,transparent)] sm:border">
+                <div className="relative overflow-hidden border border-blog-rule bg-blog-panel shadow-[0_1.5rem_4rem_color-mix(in_oklab,var(--color-blog-accent)_18%,transparent)]">
                   <ProgressiveImage
                     src={meta.coverImageUrl}
                     srcSet={meta.coverImageSrcSet ?? undefined}
@@ -265,14 +269,7 @@ function BlogPost() {
           <aside className="sticky top-0 hidden h-dvh min-h-0 -translate-x-[clamp(0rem,calc((100vw_-_80rem)/2_-_3rem),8rem)] flex-col justify-between gap-[clamp(16px,5dvh,40px)] py-[clamp(16px,5dvh,40px)] min-[1100px]:flex">
             <div className="flex min-h-0 flex-col gap-[clamp(12px,3dvh,24px)]">
               <div className="shrink-0">
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center gap-2 py-2 font-mono text-xs uppercase tracking-widest text-blog-muted transition-colors hover:text-blog-accent focus-visible:outline-2 focus-visible:outline-blog-accent motion-reduce:transition-none"
-                >
-                  <ArrowLeft aria-hidden="true" size={16} />
-                  WRITING
-                </Link>
-                <p className="mt-2 max-w-[300px] wrap-break-word font-heading text-[1.3rem] font-semibold leading-[1.15] text-blog-text">
+                <p className="max-w-[300px] wrap-break-word font-heading text-[1.3rem] font-semibold leading-[1.15] text-blog-text">
                   {meta.title}
                 </p>
               </div>

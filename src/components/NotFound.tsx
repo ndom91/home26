@@ -10,14 +10,14 @@ export function NotFound() {
   return (
     <div
       data-page="not-found"
-      className={`relative grid min-h-dvh grid-rows-[auto_1fr_auto] overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
+      className={`relative grid min-h-dvh grid-rows-[1fr_auto] overflow-hidden bg-paper font-body text-ink ${mobileNavClearance}`}
     >
       <LifeField />
 
       <SiteHeader />
 
       <main
-        className="relative z-1 grid place-items-center px-6 md:px-24 py-16 sm:py-24"
+        className="relative z-1 grid place-items-center px-6 pt-[calc(var(--rail-h)+4rem)] pb-16 md:px-24 sm:pt-[calc(var(--rail-h)+6rem)] sm:pb-24"
         aria-labelledby="notfound-title"
       >
         <div className="w-full max-w-7xl">

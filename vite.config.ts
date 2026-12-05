@@ -1,3 +1,4 @@
+import { globSync } from 'node:fs'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import contentCollections from '@content-collections/vite'
 import mdx from '@mdx-js/rollup'
@@ -34,6 +35,14 @@ function useFilenameAsCodeTitle(meta: string) {
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // Post count for the nav rail. Importing allPosts there would pull every
+  // post's metadata and cover images into each page bundle. Same glob as
+  // content-collections.ts; dev picks up new posts on restart.
+  define: {
+    __POST_COUNT__: JSON.stringify(
+      globSync('content/blog/**/*.mdx', { cwd: import.meta.dirname }).length
+    ),
+  },
   // Read by scripts/preload-post-bodies.ts after the build, then deleted.
   environments: { client: { build: { manifest: true } } },
   plugins: [

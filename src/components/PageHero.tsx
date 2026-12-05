@@ -9,7 +9,7 @@ type PageHeroProps = {
 
 export function PageHero({ title, description, meta, titleOffset }: PageHeroProps) {
   return (
-    <div className="relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden border-b border-rule px-6 pt-12 pb-11 max-[520px]:min-h-0 max-[520px]:px-5 max-[520px]:pt-16 max-[520px]:pb-10 bg-[radial-gradient(circle_at_82%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_34%),linear-gradient(225deg,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent_48%)]">
+    <div className="relative isolate flex flex-col justify-end overflow-hidden border-b border-rule px-6 pt-[calc(var(--rail-h)+3.75rem)] pb-11 max-[520px]:px-5 max-[520px]:pt-16 max-[520px]:pb-10 bg-[radial-gradient(circle_at_82%_0%,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent_34%),linear-gradient(225deg,color-mix(in_oklab,var(--color-accent)_12%,transparent),transparent_48%)]">
       <div
         className="pointer-events-none absolute inset-0 bg-(image:--grit-image) bg-size-[220px_220px] bg-repeat opacity-[0.5] dark:opacity-[0.20] mix-blend-overlay"
         aria-hidden="true"

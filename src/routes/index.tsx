@@ -74,11 +74,11 @@ function Home() {
       {/* Centred 70px in from the top-right corner (35px on phones), so only its lower-left quarter shows. */}
       <OrbGlobe className="pointer-events-none absolute top-[-45px] right-[70px] w-[800px] translate-x-1/2 -translate-y-1/2 opacity-20 dark:opacity-[0.22] max-[520px]:top-[-22px] max-[520px]:right-[35px] max-[520px]:w-[520px]" />
 
-      <SiteHeader overlay />
+      <SiteHeader />
 
       <main className="flex grow flex-col">
         <section
-          className="relative flex flex-col justify-end border-b border-rule px-6 pt-12 pb-11 min-[521px]:min-h-[340px] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
+          className="relative flex flex-col justify-end border-b border-rule px-6 pt-[calc(var(--rail-h)+3rem)] pb-11 min-[521px]:min-h-[calc(340px+var(--rail-h))] min-[521px]:grow-3 max-[520px]:px-5 max-[520px]:pt-[150px] max-[520px]:pb-10"
           aria-labelledby="home-title"
         >
           <div
@@ -197,7 +197,8 @@ function ProjectLink({ project, className }: { project: Project; className: stri
 type ColumnHeaderProps = {
   id: string
   label: string
-  link?: { to: '/blog' | '/projects'; label: string }
+  /** Both links read "./more" on screen, so each needs its own accessible name. */
+  link?: { to: '/blog' | '/projects'; ariaLabel: string }
 }
 
 function ColumnHeader({ id, label, link }: ColumnHeaderProps) {
@@ -209,9 +210,10 @@ function ColumnHeader({ id, label, link }: ColumnHeaderProps) {
       {link && (
         <Link
           to={link.to}
+          aria-label={link.ariaLabel}
           className="group/link relative inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-accent transition-colors duration-350 ease-smooth-out before:absolute before:-inset-3 before:content-[''] hover:text-ink focus-visible:text-ink motion-reduce:transition-none"
         >
-          {link.label}
+          ./more
           {/* Nudges toward the destination on hover, timed like transitions.dev's learn-more hover. */}
           <span
             aria-hidden="true"
@@ -252,14 +254,18 @@ function AboutColumn() {
 
 function IndexTable({ posts, projects }: { posts: BlogPost[]; projects: Project[] }) {
   return (
-    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-rule min-[1281px]:border-x max-[520px]:hidden min-[821px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
+    <div className="relative mx-auto grid w-full max-w-7xl grow grid-cols-1 content-start border-rule min-[1329px]:border-x max-[520px]:hidden min-[821px]:grid-cols-[1.25fr_1fr] min-[1024px]:grid-cols-[0.8fr_1.2fr_1fr]">
       <AboutColumn />
 
       <section
         aria-labelledby="index-writing"
         className="min-w-0 min-[821px]:border-r min-[821px]:border-rule"
       >
-        <ColumnHeader id="index-writing" label="Writing" link={{ to: '/blog', label: './write' }} />
+        <ColumnHeader
+          id="index-writing"
+          label="Writing"
+          link={{ to: '/blog', ariaLabel: 'More writing' }}
+        />
         <ul className="m-0 list-none p-0">
           {posts.map((post) => (
             <li key={post.slug}>
@@ -279,7 +285,7 @@ function IndexTable({ posts, projects }: { posts: BlogPost[]; projects: Project[
         <ColumnHeader
           id="index-building"
           label="Building"
-          link={{ to: '/projects', label: './build' }}
+          link={{ to: '/projects', ariaLabel: 'More projects' }}
         />
         <ul className="m-0 list-none p-0">
           {projects.map((project) => (
