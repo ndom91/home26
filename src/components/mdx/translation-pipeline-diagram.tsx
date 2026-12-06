@@ -8,17 +8,17 @@ import { Chevron, Node } from './diagram-primitives'
 type Step = { title: string; sub: string; mono?: boolean }
 
 const BEFORE: Step[] = [
-  { title: 'Strip', sub: 'URLs, code, headers' },
-  { title: 'Split', sub: 'paragraph → sentence' },
-  { title: 'Detect', sub: 'eld, every sentence' },
-  { title: 'Pick model', sub: '14 pairs or mul-en' },
-  { title: 'Translate', sub: '2 beams, no repeats' },
-  { title: 'Clean up', sub: 'strip fake markdown' },
+  { title: 'Strip', sub: 'URLs, code' },
+  { title: 'Split', sub: 'into sentences' },
+  { title: 'Detect', sub: 'eld per sentence' },
+  { title: 'Pick model', sub: '14 pairs + mul-en' },
+  { title: 'Translate', sub: 'beam search' },
+  { title: 'Clean up', sub: 'fake markdown' },
 ]
 
 const AFTER: Step[] = [
   { title: 'Gate', sub: 'franc-min · 127 KB', mono: true },
-  { title: 'LLM', sub: 'whole message, in context' },
+  { title: 'LLM', sub: 'whole message' },
   { title: 'Cache', sub: '24h · 3 in flight', mono: true },
 ]
 
@@ -65,7 +65,7 @@ export function TranslationPipelineDiagram() {
           <text x={X0} y={184} className="nd-mono nd-faint">
             one cached query
           </text>
-          <NodeRow steps={AFTER} y={200} w={150} gap={52} accent />
+          <NodeRow steps={AFTER} y={200} w={160} gap={42} accent />
 
           <text x={890} y={226} textAnchor="end" className="nd-stat">
             <tspan className="nd-muted">+510 / </tspan>

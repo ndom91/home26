@@ -563,16 +563,16 @@ html[data-theme='dark'] :where([data-rehype-pretty-code-figure]) span {
 }
 .diagram-figure svg .nd-mono {
   font-family: var(--font-body);
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 .diagram-figure svg .nd-title {
-  font-size: 14.5px;
+  font-size: 16.5px;
 }
 .diagram-figure svg .nd-small {
-  font-size: 11px;
+  font-size: 13px;
 }
 .diagram-figure svg .nd-eyebrow {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   fill: var(--blog-muted);
@@ -655,17 +655,17 @@ html[data-theme='dark'] :where([data-rehype-pretty-code-figure]) span {
 .diagram-figure svg .nd-ring-text {
   fill: var(--blog-accent);
   font-family: var(--font-body);
-  font-size: 9.5px;
+  font-size: 10.5px;
 }
 
 /* Body-size text for figures that quote content (messages, logs). */
 .diagram-figure svg .nd-body {
-  font-size: 13px;
+  font-size: 15px;
 }
 /* A single headline number, e.g. a diff stat. */
 .diagram-figure svg .nd-stat {
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 24px;
 }
 .diagram-figure .nd-dot-on {
   fill: var(--blog-accent);

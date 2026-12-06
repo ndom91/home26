@@ -5,8 +5,8 @@
  * firmware. Ids use an `erd-` prefix.
  */
 
-const AXIS_X0 = 140
-const PX_PER_MINUTE = 68
+const AXIS_X0 = 170
+const PX_PER_MINUTE = 65
 const DROP_AT = 6
 const BANNER_AT = DROP_AT + 2
 const END_AT = 10
@@ -116,7 +116,7 @@ export function EpaperRefreshDiagram() {
           <Tick minute={DROP_AT} kind="fast" />
           <Tick minute={BANNER_AT} kind="banner" />
 
-          <text x={xAt(0)} y={LANE_SCREEN_Y - 22} className="nd-small nd-muted">
+          <text x={xAt(0)} y={LANE_SCREEN_Y + 30} className="nd-small nd-muted">
             full refresh
           </text>
           <text x={xAt(1) - 1} y={LANE_SCREEN_Y - 22} className="nd-small nd-muted">

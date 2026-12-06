@@ -5,9 +5,9 @@
 
 const LABEL_X = 20
 const COLUMNS = [
-  { label: 'Key exchange', x: 300 },
-  { label: 'Host key', x: 500 },
-  { label: 'User key', x: 700 },
+  { label: 'Key exchange', x: 330 },
+  { label: 'Host key', x: 520 },
+  { label: 'User key', x: 710 },
 ]
 
 type Cell = { algorithm: string; hybrid: boolean }

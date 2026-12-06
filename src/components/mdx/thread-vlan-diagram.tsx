@@ -99,10 +99,10 @@ export function ThreadVlanDiagram() {
             <line x1="505" y1={RET_Y} x2="407" y2={RET_Y} markerEnd="url(#tvd-chev)" />
             <line x1="255" y1={RET_Y} x2="172" y2={RET_Y} markerEnd="url(#tvd-chev)" />
           </g>
-          <text x="462" y={FWD_Y - 8} textAnchor="middle" className="nd-mono nd-muted nd-halo">
+          <text x="458" y={FWD_Y - 8} textAnchor="middle" className="nd-mono nd-muted nd-halo">
             dst fd01::
           </text>
-          <text x="470" y={RET_Y + 17} textAnchor="middle" className="nd-mono nd-muted nd-halo">
+          <text x="462" y={RET_Y + 17} textAnchor="middle" className="nd-mono nd-muted nd-halo">
             src fd01::
           </text>
 
@@ -139,7 +139,7 @@ export function ThreadVlanDiagram() {
 
           {/* Nodes, drawn last so lines tuck under them */}
           <Node x={40} y={114} w={130} title="Phone" sub="commissioner" />
-          <Node x={255} y={114} w={150} title="OPNsense" sub="route fd01:: → otbr" mono accentSub />
+          <Node x={255} y={114} w={150} title="OPNsense" sub="fd01:: → otbr" mono accentSub />
           <Node x={505} y={114} w={130} title="HAOS · OTBR" sub="border router" />
           <Node x={740} y={114} w={110} title="Device" sub="udp 5540" mono />
           <Node x={255} y={262} w={150} title="Avahi reflector" sub="eth1 · eth2" mono accent />
