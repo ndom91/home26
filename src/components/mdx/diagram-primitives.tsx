@@ -26,8 +26,9 @@ export function DiagramFigure({
   children: ReactNode
 }) {
   return (
-    <figure className="diagram-figure not-prose my-10">
-      <div className="overflow-x-auto">
+    <figure className="diagram-figure not-prose @container my-10">
+      {/* Below the svg's 640px floor the figure scrolls; pad so the scrollbar clears the drawing. */}
+      <div className="overflow-x-auto @max-[640px]:pb-4">
         <svg
           viewBox={viewBox}
           role="img"
