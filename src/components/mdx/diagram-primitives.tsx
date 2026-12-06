@@ -3,8 +3,6 @@
  * the `.diagram-figure` block in `styles.css` (`nd-*` classes).
  */
 
-const NODE_HEIGHT = 54
-
 /** Open chevron arrowhead. Marker ids are document-global, so prefix them per figure. */
 export function Chevron({ id, accent = false }: { id: string; accent?: boolean }) {
   return (
@@ -27,6 +25,7 @@ export function Node({
   x,
   y,
   w,
+  h = 54,
   title,
   sub,
   mono = false,
@@ -36,6 +35,8 @@ export function Node({
   x: number
   y: number
   w: number
+  /** Taller nodes keep their text at the top, so lines can run across the body. */
+  h?: number
   title: string
   sub: string
   mono?: boolean
@@ -50,7 +51,7 @@ export function Node({
         x={x}
         y={y}
         width={w}
-        height={NODE_HEIGHT}
+        height={h}
         rx={7}
         className={accent ? 'nd-node nd-node-accent' : 'nd-node'}
       />

@@ -658,6 +658,45 @@ html[data-theme='dark'] :where([data-rehype-pretty-code-figure]) span {
   font-size: 9.5px;
 }
 
+/* Body-size text for figures that quote content (messages, logs). */
+.diagram-figure svg .nd-body {
+  font-size: 13px;
+}
+/* A single headline number, e.g. a diff stat. */
+.diagram-figure svg .nd-stat {
+  font-family: var(--font-body);
+  font-size: 20px;
+}
+.diagram-figure .nd-dot-on {
+  fill: var(--blog-accent);
+}
+.diagram-figure .nd-dot-off {
+  fill: none;
+  stroke: var(--nd-line);
+  stroke-width: 1.25;
+}
+.diagram-figure .nd-gutter-muted {
+  fill: var(--blog-rule);
+}
+.diagram-figure .nd-lifeline {
+  stroke: var(--blog-rule);
+  stroke-dasharray: 3 5;
+}
+.diagram-figure .nd-bar {
+  fill: color-mix(in oklab, var(--blog-muted) 45%, transparent);
+}
+.diagram-figure .nd-band {
+  fill: color-mix(in oklab, var(--blog-text) 7%, transparent);
+}
+.diagram-figure .nd-band-accent {
+  fill: color-mix(in oklab, var(--blog-accent) 16%, transparent);
+}
+.diagram-figure .nd-outline {
+  fill: none;
+  stroke: var(--nd-border);
+  stroke-dasharray: 4 4;
+}
+
 @property --theme-reveal-radius {
   syntax: '<length>';
   inherits: false;

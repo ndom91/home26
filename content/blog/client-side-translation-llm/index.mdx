@@ -38,6 +38,8 @@ The first prototype was a few dozen lines: load a pipeline, pass in text, get En
 
 Support messages are rarely clean, single-language input. They contain quoted replies, signatures, URLs, code snippets, form headers, and sometimes a switch of language halfway through a sentence.
 
+<MixedMessageDiagram />
+
 Here are some of the things we had to build around it.
 
 ### 1. Deciding if a message is foreign at all
@@ -127,6 +129,8 @@ We deleted the on-device path entirely:
 - the old on-device preference and its feature flag
 
 That PR was **+510 / -2,283 lines**, and almost every workaround above went with it.
+
+<TranslationPipelineDiagram />
 
 ### A 16x smaller language detector
 
