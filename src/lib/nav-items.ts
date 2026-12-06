@@ -1,11 +1,9 @@
 import { getProjects } from './projects'
 
-// Primary nav entries, shared by the desktop rail and the mobile thumb bar.
+// Primary nav entries for the desktop rail. The mobile thumb bar skips external links.
 export type NavItem = {
   num: string
   label: string
-  /** Tighter label for the 5-column mobile bar. */
-  shortLabel?: string
   /** Shown after the label in the desktop rail. */
   count?: number
 } & ({ to: '/' | '/blog' | '/projects'; external?: false } | { to: string; external: true })
@@ -17,11 +15,10 @@ export const navItems: NavItem[] = [
   {
     num: '04',
     label: 'GitHub',
-    shortLabel: 'Git',
     to: 'https://github.com/ndom91',
     external: true,
   },
 ]
 
-/** The Lights switch is the fifth and last numbered cell in both navs. */
+/** The Lights switch number on the desktop rail. The phone bar numbers its own. */
 export const LIGHTS_NUM = '05'
