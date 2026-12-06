@@ -40,8 +40,8 @@ const aboutItems = [
     accentClass: '[--detail-accent:88_135_50]',
   },
   { prefix: 'In', value: 'Berlin', accentClass: '[--detail-accent:8_151_154]' },
-  { prefix: 'Always', value: 'Building', accentClass: '[--detail-accent:219_126_39]' },
-  { prefix: 'Open', value: 'Source', accentClass: '[--detail-accent:118_76_153]' },
+  { prefix: 'Smart', value: 'Home', accentClass: '[--detail-accent:219_126_39]' },
+  { prefix: 'Saw', value: 'Dust', accentClass: '[--detail-accent:118_76_153]' },
 ] as const
 
 const tagline = 'Software Engineer · Open Source · Linux · Woodworking · Electronics'
