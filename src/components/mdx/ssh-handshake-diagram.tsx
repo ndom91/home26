@@ -1,8 +1,10 @@
-import { Chevron, Node } from './diagram-primitives'
+import { arrow, DiagramFigure, Node } from './diagram-primitives'
+
+const ID = 'shd'
 
 /**
  * The three independent parts of one SSH connection, each with the `ssh -vv`
- * line that reveals it. Ids use a `shd-` prefix.
+ * line that reveals it.
  */
 
 // Client and server are a header node with a dashed lifeline below it.
@@ -46,54 +48,41 @@ const LANES: Lane[] = [
 
 export function SshHandshakeDiagram() {
   return (
-    <figure className="diagram-figure not-prose my-10">
-      <div className="overflow-x-auto">
-        <svg
-          viewBox="0 0 900 290"
-          role="img"
-          aria-labelledby="shd-title shd-desc"
-          className="block h-auto w-full min-w-[640px]"
-        >
-          <title id="shd-title">The three parts of an SSH connection</title>
-          <desc id="shd-desc">
-            Between client and server, an SSH connection negotiates three things separately: the key
-            exchange that encrypts the session, the server's host key, and your user key. Each one
-            shows up as its own line in ssh -vv output.
-          </desc>
+    <DiagramFigure
+      id={ID}
+      viewBox="0 0 900 290"
+      title="The three parts of an SSH connection"
+      description="Between client and server, an SSH connection negotiates three things separately: the key exchange that encrypts the session, the server's host key, and your user key. Each one shows up as its own line in ssh -vv output."
+      caption={
+        <>
+          Each part is negotiated separately, and <code>ssh -vv</code> prints a line for each.
+          Upgrading one doesn’t change the others.
+        </>
+      }
+    >
+      <text x={450} y={22} textAnchor="middle" className="nd-eyebrow">
+        One connection, three separate choices
+      </text>
 
-          <defs>
-            <Chevron id="shd-chev" />
-          </defs>
+      <line x1={CLIENT_X} y1={94} x2={CLIENT_X} y2={262} className="nd-lifeline" />
+      <line x1={SERVER_X} y1={94} x2={SERVER_X} y2={262} className="nd-lifeline" />
 
-          <text x={450} y={22} textAnchor="middle" className="nd-eyebrow">
-            One connection, three separate choices
+      {LANES.map((lane) => (
+        <g key={lane.title}>
+          <LaneLine lane={lane} />
+          <text x={450} y={lane.y - 12} textAnchor="middle" className="nd-body">
+            {lane.title}
+            <tspan className="nd-small nd-muted"> · {lane.purpose}</tspan>
           </text>
+          <text x={450} y={lane.y + 20} textAnchor="middle" className="nd-mono nd-accent-text">
+            {lane.debug}
+          </text>
+        </g>
+      ))}
 
-          <line x1={CLIENT_X} y1={94} x2={CLIENT_X} y2={262} className="nd-lifeline" />
-          <line x1={SERVER_X} y1={94} x2={SERVER_X} y2={262} className="nd-lifeline" />
-
-          {LANES.map((lane) => (
-            <g key={lane.title}>
-              <LaneLine lane={lane} />
-              <text x={450} y={lane.y - 12} textAnchor="middle" className="nd-body">
-                {lane.title}
-                <tspan className="nd-small nd-muted"> · {lane.purpose}</tspan>
-              </text>
-              <text x={450} y={lane.y + 20} textAnchor="middle" className="nd-mono nd-accent-text">
-                {lane.debug}
-              </text>
-            </g>
-          ))}
-
-          <Node x={CLIENT_X - 75} y={40} w={150} title="Client" sub="ssh 10.6p2" mono />
-          <Node x={SERVER_X - 75} y={40} w={150} title="Server" sub="sshd 10.6p2" mono />
-        </svg>
-      </div>
-      <figcaption className="mt-3 text-center font-reading text-blog-muted text-sm">
-        Each part is negotiated separately, and <code>ssh -vv</code> prints a line for each.
-        Upgrading one doesn’t change the others.
-      </figcaption>
-    </figure>
+      <Node x={CLIENT_X - 75} y={40} w={150} title="Client" sub="ssh 10.6p2" mono />
+      <Node x={SERVER_X - 75} y={40} w={150} title="Server" sub="sshd 10.6p2" mono />
+    </DiagramFigure>
   )
 }
 
@@ -107,8 +96,8 @@ function LaneLine({ lane }: { lane: Lane }) {
       x2={toClient ? LANE_X1 : LANE_X2}
       y2={lane.y}
       className="nd-line"
-      markerStart={lane.direction === 'both' ? 'url(#shd-chev)' : undefined}
-      markerEnd="url(#shd-chev)"
+      markerStart={lane.direction === 'both' ? arrow(ID) : undefined}
+      markerEnd={arrow(ID)}
     />
   )
 }

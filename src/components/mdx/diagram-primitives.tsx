@@ -1,10 +1,67 @@
+import type { ReactNode } from 'react'
+
 /**
  * Shared building blocks for hand-built SVG explainer figures. Styling lives in
  * the `.diagram-figure` block in `styles.css` (`nd-*` classes).
  */
 
-/** Open chevron arrowhead. Marker ids are document-global, so prefix them per figure. */
-export function Chevron({ id, accent = false }: { id: string; accent?: boolean }) {
+/**
+ * Shell for every explainer figure: scroll wrapper, accessible svg, arrowhead
+ * markers, and caption. `id` prefixes every document-global id (title, desc,
+ * markers), so it must be unique per figure.
+ */
+export function DiagramFigure({
+  id,
+  viewBox,
+  title,
+  description,
+  caption,
+  children,
+}: {
+  id: string
+  viewBox: string
+  title: string
+  description: string
+  caption: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <figure className="diagram-figure not-prose my-10">
+      <div className="overflow-x-auto">
+        <svg
+          viewBox={viewBox}
+          role="img"
+          aria-labelledby={`${id}-title ${id}-desc`}
+          className="block h-auto w-full min-w-[640px]"
+        >
+          <title id={`${id}-title`}>{title}</title>
+          <desc id={`${id}-desc`}>{description}</desc>
+          <defs>
+            <Chevron id={`${id}-chev`} />
+            <Chevron id={`${id}-chev-accent`} accent />
+          </defs>
+          {children}
+        </svg>
+      </div>
+      <figcaption className="mt-3 text-center font-reading text-blog-muted text-sm">
+        {caption}
+      </figcaption>
+    </figure>
+  )
+}
+
+/** Marker reference for a line drawn inside `<DiagramFigure id={id}>`. */
+export function arrow(id: string, accent = false) {
+  return accent ? `url(#${id}-chev-accent)` : `url(#${id}-chev)`
+}
+
+/** Joins the truthy class names. */
+export function cx(...classes: Array<string | false | null | undefined>) {
+  return classes.filter(Boolean).join(' ')
+}
+
+/** Open chevron arrowhead, emitted by `DiagramFigure`. */
+function Chevron({ id, accent = false }: { id: string; accent?: boolean }) {
   return (
     <marker
       id={id}
