@@ -9,6 +9,7 @@ import Zoom from 'react-medium-image-zoom'
 import { CodeFigure } from './components/mdx/code-block'
 import { MermaidFigure } from './components/mdx/mermaid'
 import { ScreenshotLink } from './components/mdx/screenshot-link'
+import { ThreadVlanDiagram } from './components/mdx/thread-vlan-diagram'
 import { ProgressiveImage } from './components/ProgressiveImage'
 import { normalizeLinkScreenshotTarget } from './lib/link-screenshot'
 
@@ -25,6 +26,7 @@ export const mdxComponents: MDXComponents = {
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
   table: MdxTable as unknown as MDXComponent,
+  ThreadVlanDiagram: ThreadVlanDiagram as unknown as MDXComponent,
 }
 
 function MdxImage({ alt = '', className, dataLqip: placeholderSrc, ...props }: MdxImageProps) {

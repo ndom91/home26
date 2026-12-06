@@ -49,6 +49,8 @@ These are the pieces that had to be in place. I'll use my prefixes and interface
 | NAS (OTBR) | `2a03:…:dd02::/64` | border router / Home Assistant |
 | Thread OMR | `fd01:7e50:6f0d:1::/64` | the mesh's operational prefix (ULA) |
 
+<ThreadVlanDiagram />
+
 ### 1. Reflect mDNS between the two VLANs
 
 This is the discovery half, and there is bad news for OPNsense users. There is no plugin I could find that repeats IPv6 mDNS. The existing options are all **IPv4-only**. `os-mdns-repeater` and `os-udpbroadcastrelay` will not carry the IPv6 mDNS that Matter/Thread uses, and the old `os-avahi` plugin was removed from the repository. OPNsense itself cannot do it.

@@ -123,6 +123,46 @@ Notes:
 - In Node, pele estimates text widths from built-in font metrics, not the site fonts. Very long labels may fit slightly loose or tight; prefer multiline `<br/>` labels.
 - `linkStyle` (per-edge colors) and `subgraph ... direction` are honored. `linkStyle` indices are edge-declaration order across the whole graph, so reordering edges shifts them.
 
+## Explainer Illustrations (Custom SVG)
+
+Explainer figures in posts are hand-built inline SVG React components, not Mermaid. Mermaid is fine for a quick throwaway flowchart; anything that explains the core idea of a post gets a custom illustration. `src/components/mdx/thread-vlan-diagram.tsx` is the reference implementation, built from the shared primitives in `src/components/mdx/diagram-primitives.tsx` (`Node`, `Chevron`, `Ring`, `NumberedLabel`). Reuse and extend those primitives instead of redrawing them per figure.
+
+When to add one:
+
+- Add a figure where the prose describes a path, a sequence, a before/after, or something spatial that the reader otherwise has to assemble in their head.
+- One figure per concept. Place it directly after the paragraph that introduces the concept.
+- Skip it where photos, screenshots, a table, or a code block already carry the point.
+
+Wiring:
+
+- One component per figure in `src/components/mdx/<name>-diagram.tsx`, registered in `src/mdx-components.tsx` so posts use `<NameDiagram />` without an import.
+- Static SVG only. No client JS, no images, no runtime data. It must prerender.
+- Styles live in `src/styles.css` under the `.diagram-figure` block (`nd-*` classes). Reuse those classes; add new ones there rather than inline colors. Never hard-code a hex color in the component.
+- Root element: `<figure className="diagram-figure not-prose my-10">`. `.diagram-figure` scopes the styles and gets the same extra desktop width as Mermaid figures.
+
+Visual language:
+
+- No outer card, border, or panel. The SVG sits on the page background (`--blog-bg`).
+- Two tones only. Grey (`--blog-muted` mixes) for the normal structure; `--blog-accent` for the one thing the figure is about (what the reader must add, the gotcha, the winning path). If everything is accent, nothing is.
+- Nodes: rounded rects (`rx` ≈ 7), 1px subtle border (`nd-node`), title in the reading font at regular weight (`nd-title`), one muted subtitle line below. Use a mono subtitle (`nd-mono`) for addresses, paths, commands, and identifiers. Emphasized nodes use `nd-node-accent`.
+- Lines: 1.25px, open chevron arrowheads (`Chevron`), never filled triangles. Dashed (`nd-dashed`) for discovery, optional, or tool paths. Orthogonal routes turn with a small rounded corner (`Q` in the path), not a hard 90°.
+- Labels sit beside lines with no background. When a label must cross a line, add `nd-halo` (a page-colored stroke behind the text) instead of a box.
+- Grouping: small uppercase letter-spaced eyebrows (`nd-eyebrow`) and dashed dividers (`nd-divider`), not filled zone boxes.
+- Numbers only when they map to numbered steps in the prose: small outlined accent rings (`Ring`), never filled badges, and no separate legend.
+- Caption: one sentence that states the takeaway, centered, `font-reading text-blog-muted text-sm`.
+
+Layout and accessibility:
+
+- Fixed `viewBox` (about 900 wide), `w-full h-auto`, inside `overflow-x-auto` with a `min-w-[640px]` floor so labels stay legible; phones scroll sideways.
+- Keep about 85px or more between connected nodes so edge labels fit without touching arrowheads. Draw nodes last so lines tuck under them.
+- `role="img"` with `<title>` and a `<desc>` that states what the figure shows in prose. Children need no ARIA.
+- Marker ids are document-global. Prefix them per figure (`tvd-…`) so two figures on one page don't collide.
+
+Verification:
+
+- Check both themes. Every color must come from theme variables so light and dark both work.
+- `pnpm build`, then confirm the figure is in the prerendered HTML under `dist/client/blog/<slug>/index.html`.
+
 ## Commands
 
 Use pnpm.
