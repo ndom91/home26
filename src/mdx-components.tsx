@@ -10,6 +10,8 @@ import { CodeFigure } from './components/mdx/code-block'
 import { MermaidFigure } from './components/mdx/mermaid'
 import { MixedMessageDiagram } from './components/mdx/mixed-message-diagram'
 import { ScreenshotLink } from './components/mdx/screenshot-link'
+import { SshHandshakeDiagram } from './components/mdx/ssh-handshake-diagram'
+import { SshResultsDiagram } from './components/mdx/ssh-results-diagram'
 import { ThreadVlanDiagram } from './components/mdx/thread-vlan-diagram'
 import { TranslationPipelineDiagram } from './components/mdx/translation-pipeline-diagram'
 import { ProgressiveImage } from './components/ProgressiveImage'
@@ -28,6 +30,8 @@ export const mdxComponents: MDXComponents = {
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
   MixedMessageDiagram: MixedMessageDiagram as unknown as MDXComponent,
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
+  SshHandshakeDiagram: SshHandshakeDiagram as unknown as MDXComponent,
+  SshResultsDiagram: SshResultsDiagram as unknown as MDXComponent,
   table: MdxTable as unknown as MDXComponent,
   ThreadVlanDiagram: ThreadVlanDiagram as unknown as MDXComponent,
   TranslationPipelineDiagram: TranslationPipelineDiagram as unknown as MDXComponent,

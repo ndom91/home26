@@ -43,6 +43,8 @@ OpenSSH's post-quantum algorithms are hybrids: they combine a post-quantum algor
 
 Updating your user key doesn't change the server's host key, and neither tells you which key exchange the connection negotiated.
 
+<SshHandshakeDiagram />
+
 Filippo's post also discusses a possible more immediate threat to some elliptic curve cryptography. That is his interpretation of an advisory that doesn't disclose the underlying discoveries, not a published demonstration of a specific attack.
 
 ## Which OpenSSH version do I need?
@@ -155,6 +157,8 @@ With no `^`, this requires the hybrid host key and fails instead of falling back
 My Proxmox host runs Debian 13, and my Docker LXC container runs Ubuntu 26.04. Both servers are up to date using their configured repositories, but neither can accept the current ML-DSA user key. Offering it to the Ubuntu server failed and SSH moved on to the next authentication method.
 
 Both connections negotiated `mlkem768x25519-sha256`, though. The server host keys were still Ed25519, and I logged in with my existing RSA user key. An older user key doesn't necessarily mean the connection uses a classical key exchange.
+
+<SshResultsDiagram />
 
 For now I'm keeping the distribution-managed SSH servers and my existing keys on these machines. A locally built package or a separate OpenSSH build could get me there sooner, but I'd need to maintain it myself. If you replace `sshd` or mix packages from another distribution release, make sure you have console access and a rollback plan.
 
