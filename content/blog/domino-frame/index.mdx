@@ -150,6 +150,8 @@ When the Go application starts, it advertises the custom service as `DominoFrame
 
 The browser then writes WiFi credentials and frame configuration to separate BLE characteristics. The configuration includes the frame name, image host, API endpoint, and API key. Finally, it sends a `complete_setup` command. The frame connects to the requested WiFi network with NetworkManager, verifies that connection, and saves the configuration to a local `config.json` file. There is also a `test_wifi` command in the setup sequence, though it currently only pings `1.1.1.1`; the actual WiFi connection happens during `complete_setup`.
 
+<BleOnboardingDiagram />
+
 I knew Web Bluetooth made this local BLE onboarding experience possible from the browser, but getting it to fully work was the most complicated and head-scratching part of the whole project. First of all, support for this API is spotty among browsers, especially the BLE GATT part. Second, the common Linux Bluetooth stack package is super out of date on the Raspberry Pi OS repo, so I had to manually compile the latest version of BlueZ a few times. Maybe I should have just skipped this by creating the DB entry manually for every new frame and writing out its config file by hand whenever a new set of family members gets one of these 😂
 
 ![Web app new frame on-boarding empty state](./app_onboarding.png)

@@ -6,6 +6,7 @@ import type {
 } from 'react'
 import { createContext, useContext } from 'react'
 import Zoom from 'react-medium-image-zoom'
+import { BleOnboardingDiagram } from './components/mdx/ble-onboarding-diagram'
 import { CodeFigure } from './components/mdx/code-block'
 import { MermaidFigure } from './components/mdx/mermaid'
 import { MixedMessageDiagram } from './components/mdx/mixed-message-diagram'
@@ -25,6 +26,7 @@ const ImageZoomDisabledContext = createContext(false)
 
 export const mdxComponents: MDXComponents = {
   a: MdxAnchor as unknown as MDXComponent,
+  BleOnboardingDiagram: BleOnboardingDiagram as unknown as MDXComponent,
   figure: CodeFigure as unknown as MDXComponent,
   img: MdxImage as unknown as MDXComponent,
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
