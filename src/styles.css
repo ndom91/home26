@@ -685,6 +685,9 @@ html[data-theme='dark'] :where([data-rehype-pretty-code-figure]) span {
 .diagram-figure .nd-bar {
   fill: color-mix(in oklab, var(--blog-muted) 45%, transparent);
 }
+.diagram-figure .nd-tick-strong {
+  fill: color-mix(in oklab, var(--blog-text) 75%, transparent);
+}
 .diagram-figure .nd-band {
   fill: color-mix(in oklab, var(--blog-text) 7%, transparent);
 }

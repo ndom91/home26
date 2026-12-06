@@ -31,6 +31,8 @@ E-ink is a good fit here because these are numbers I want to glance at occasiona
 
 One detail I wanted to get right was what happens when the data stops arriving. E-paper happily keeps showing its last image, so a disconnected display can look reassuringly healthy. Mine shows an offline banner after losing its connection for two minutes, as long as the panel itself still has power. Missing readings also show as missing, rather than quietly becoming `0%`.
 
+<EpaperRefreshDiagram />
+
 There is a similar distinction with the service tiles: a Proxmox guest being "running" doesn't necessarily mean the application inside it is healthy. If you want to know whether Jellyfin is actually responding, use an application health check for that tile. Otherwise you're just displaying whether its container is up.
 
 ### The mount and the files
