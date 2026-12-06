@@ -63,6 +63,8 @@ Debian's [package tracker](https://tracker.debian.org/pkg/openssh) lists 10.3 in
 
 OpenSSH 10.4 and 10.5 had experimental support for ML-DSA-44/Ed25519 signatures, but 10.6 changed the format and enabled it by default. Keys generated with the experimental implementation [must be regenerated](https://www.openssh.org/txt/release-10.6). I ran into this myself.
 
+OpenSSH has just [merged support](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94) for a new hybrid key algorithm, ML-DSA-87/P-384. Once it's available as a stable, non-experimental option on your clients and servers, I'd use it for new keys instead.
+
 ## Getting a newer SSH client on macOS
 
 My Mac's system `ssh-keygen` was OpenSSH 10.5p1, so the first key I generated used the experimental format. Check the start of your **public** key to see which one you have:
