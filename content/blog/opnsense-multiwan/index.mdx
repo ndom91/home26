@@ -16,39 +16,13 @@ First, let's summarize some of the prerequisites and what I had in-place before 
 2. Tailscale FreeBSD client running on the OPNsense firewall. ~See [Installing Tailscale on OPNsense](https://www.zenarmor.com/docs/network-security-tutorials/how-to-install-and-configure-tailscale-on-opnsense#2-install-tailscale-on-opnsense)~ Tailscale is now available as a first-party addon in OPNSense.
 3. Another device running Tailscale advertising itself as an exit-node.
 
-```mermaid
-flowchart LR
-  subgraph vlan["Home VLAN 1"]
-    direction TB
-    H1[Host] --> FW["OPNsense<br/>Firewall"]
-    H2[Host] --> FW
-    H3[Host] --> FW
-  end
-  FW --> NET["Internet"]
-  subgraph exit["Tailscale Exit Path"]
-    direction LR
-    TS["Tailnet"] --> COLO["Colo<br/>Server"]
-  end
-  subgraph wan[" "]
-    NET
-  end
-  FW --> TS
-  COLO --> NET
-  linkStyle 3 stroke:#22c55e,stroke-width:2px
-  linkStyle 4,5,6 stroke:#3b82f6,stroke-width:2px
-```
-
-<p className="not-prose mt-3 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-widest text-blog-muted">
-  <span className="inline-flex items-center gap-2"><span className="inline-block h-0.5 w-5 bg-[#22c55e]" /> Before our change</span>
-  <span className="inline-flex items-center gap-2"><span className="inline-block h-0.5 w-5 bg-[#3b82f6]" /> After our change</span>
-</p>
-
+<TailscaleExitDiagram />
 
 ## Tailscale
 
-Let's begin with Tailscale. As of a few weeks (months?) ago, you can install Tailscale via the OPNSense GUI. You can find it in the OPNSense "Plugins" section, under **System** -> **Firmware** -> **Plugins**. Install it there and follow the instructions to signin.
+Let's begin with Tailscale. As of a few weeks (months?) ago, you can install Tailscale via the OPNSense GUI. You can find it in the OPNSense "Plugins" section, under **System** -> **Firmware** -> **Plugins**. Install it there and follow the instructions to sign in.
 
-Next, I've noticed when starting tailscale via the CLI (i.e. `tailscale up --ssh --exit-node=..`, the routes for `100.0.0.0/8` don't get correctly setup. If you start tailscale via the addon's UI in the OPNSense dashboard, it works as expected. So go to **VPN** -> **Tailscale** -> **Settings**, and ensure you're authenticated and have your exit-node selected.
+Next, I've noticed when starting tailscale via the CLI (i.e. `tailscale up --ssh --exit-node=..`), the routes for `100.0.0.0/8` don't get correctly setup. If you start tailscale via the addon's UI in the OPNSense dashboard, it works as expected. So go to **VPN** -> **Tailscale** -> **Settings**, and ensure you're authenticated and have your exit-node selected.
 
 ## OPNSense Configuration
 
@@ -71,8 +45,8 @@ First, since we want to selectively route some traffic out via the Tailscale exi
 
 | Field       | Description                                                                                           |
 | ----------- | ----------------------------------------------------------------------------------------------------- |
-| Enabled     | Call it whatever you want                                                                             |
-| Name        | Call it whatever your want, eg `tailscale_target_hosts`                                               |
+| Enabled     | Checked                                                                                               |
+| Name        | Call it whatever you want, eg `tailscale_target_hosts`                                               |
 | Type        | Select either Host(s) or Network(s) in the dropdown, depending on how you want to specify the members |
 | Content     | Enter the host IPs, hostnames, or the network in CIDR format                                          |
 | Description | Add one if you wish to                                                                                |
@@ -85,7 +59,7 @@ First, since we want to selectively route some traffic out via the Tailscale exi
 
 Besides for its own IP address, every device needs to know the first hop that packets should take by default. This is known as the gateway.
 
-So initially, our OPNSense box has 1 default gateway that's assigned to us by our ISP. This is indicated by the big green line from the firewall to the Internet in the diagram above. In the local network, your OPNSense box is most likely the default gateway for every device in your local network / behind it. The firewall, however, also needs a gateway configured so it knows where to send its traffic.
+So initially, our OPNSense box has 1 default gateway that's assigned to us by our ISP. This is the grey "default route" path through your ISP in the diagram above. In the local network, your OPNSense box is most likely the default gateway for every device in your local network / behind it. The firewall, however, also needs a gateway configured so it knows where to send its traffic.
 
 We want our firewall to continue to send most traffic out via the pre-existing default gateway, however, _some_ traffic should go out toward the internet via a different route, so we'll need to setup a second gateway. This is the Tailscale exit-node.
 

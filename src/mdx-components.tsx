@@ -16,6 +16,7 @@ import { MixedMessageDiagram } from './components/mdx/mixed-message-diagram'
 import { ScreenshotLink } from './components/mdx/screenshot-link'
 import { SshHandshakeDiagram } from './components/mdx/ssh-handshake-diagram'
 import { SshResultsDiagram } from './components/mdx/ssh-results-diagram'
+import { TailscaleExitDiagram } from './components/mdx/tailscale-exit-diagram'
 import { ThreadVlanDiagram } from './components/mdx/thread-vlan-diagram'
 import { TranslationPipelineDiagram } from './components/mdx/translation-pipeline-diagram'
 import { VoiceTimerMirrorDiagram } from './components/mdx/voice-timer-mirror-diagram'
@@ -41,6 +42,7 @@ export const mdxComponents: MDXComponents = {
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
   SshHandshakeDiagram: SshHandshakeDiagram as unknown as MDXComponent,
   SshResultsDiagram: SshResultsDiagram as unknown as MDXComponent,
+  TailscaleExitDiagram: TailscaleExitDiagram as unknown as MDXComponent,
   VoiceTimerMirrorDiagram: VoiceTimerMirrorDiagram as unknown as MDXComponent,
   table: MdxTable as unknown as MDXComponent,
   ThreadVlanDiagram: ThreadVlanDiagram as unknown as MDXComponent,
