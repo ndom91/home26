@@ -78,15 +78,7 @@ export function TailscaleExitDiagram() {
       <Node x={FIREWALL.x} y={TOP_Y} w={FIREWALL.w} h={TALL_H} title="OPNsense" sub="LAN rule" />
       <Node x={GATEWAYS.x} y={TOP_Y} w={GATEWAYS.w} title="Exit node" sub="via Tailscale" accent />
       <Node x={GATEWAYS.x} y={BOTTOM_Y} w={GATEWAYS.w} title="ISP" sub="default WAN" />
-      <Node
-        x={INTERNET.x}
-        y={TOP_Y}
-        w={INTERNET.w}
-        h={TALL_H}
-        title="Internet"
-        sub="wtfismyip"
-        mono
-      />
+      <Node x={INTERNET.x} y={TOP_Y} w={INTERNET.w} h={TALL_H} title="Internet" />
 
       {/* ③ The LAN rule's match, drawn inside the firewall between the two paths */}
       <Ring n={3} x={FIREWALL_CX} y={TOP_Y + 82} />

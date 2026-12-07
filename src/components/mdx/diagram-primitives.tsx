@@ -96,7 +96,7 @@ export function Node({
   /** Taller nodes keep their text at the top, so lines can run across the body. */
   h?: number
   title: string
-  sub: string
+  sub?: string
   mono?: boolean
   accent?: boolean
   accentSub?: boolean
@@ -116,9 +116,11 @@ export function Node({
       <text x={cx} y={y + 24} textAnchor="middle" className="nd-title">
         {title}
       </text>
-      <text x={cx} y={y + 41} textAnchor="middle" className={subClass}>
-        {sub}
-      </text>
+      {sub && (
+        <text x={cx} y={y + 41} textAnchor="middle" className={subClass}>
+          {sub}
+        </text>
+      )}
     </g>
   )
 }
