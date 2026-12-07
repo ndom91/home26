@@ -16,10 +16,6 @@ First, let's summarize some of the prerequisites and what I had in-place before 
 2. Tailscale FreeBSD client running on the OPNsense firewall. ~See [Installing Tailscale on OPNsense](https://www.zenarmor.com/docs/network-security-tutorials/how-to-install-and-configure-tailscale-on-opnsense#2-install-tailscale-on-opnsense)~ Tailscale is now available as a first-party addon in OPNSense.
 3. Another device running Tailscale advertising itself as an exit-node.
 
-Here's what we're working toward. When we're done, only the hosts we pick will send their internet-bound traffic out via the Tailscale exit-node, while every other device keeps using the regular WAN gateway. The numbers match the four pieces of OPNsense configuration we'll set up below.
-
-<TailscaleExitDiagram />
-
 ## Tailscale
 
 Let's begin with Tailscale. As of a few weeks (months?) ago, you can install Tailscale via the OPNSense GUI. You can find it in the OPNSense "Plugins" section, under **System** -> **Firmware** -> **Plugins**. Install it there and follow the instructions to sign in.
@@ -34,6 +30,8 @@ This setup consists of the following pieces.
 2. A second gateway configuration for the Tailscale exit-node
 3. Firewall rules allowing traffic out to that node
 4. Outbound NAT rules to map traffic from our exit-node to the local IPs of our target hosts
+
+<TailscaleExitDiagram />
 
 Let's go through each of those in more detail.
 
