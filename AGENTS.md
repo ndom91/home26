@@ -138,7 +138,7 @@ Wiring:
 - One component per figure in `src/components/mdx/<name>-diagram.tsx`, registered in `src/mdx-components.tsx` so posts use `<NameDiagram />` without an import.
 - Static SVG only. No client JS, no images, no runtime data. It must prerender.
 - Styles live in `src/styles.css` under the `.diagram-figure` block (`nd-*` classes). Reuse those classes; add new ones there rather than inline colors. Never hard-code a hex color in the component.
-- Wrap every figure in `<DiagramFigure id viewBox title description caption>`. It renders the `.diagram-figure` root (which scopes the styles and gets the same extra desktop width as Mermaid figures), the scroll wrapper, the accessible `<svg>`, both arrowhead markers, and the caption. The figure component only draws its contents.
+- Wrap every figure in `<DiagramFigure id viewBox title description caption>`. It renders the `.diagram-figure` root (which scopes the styles and stays in the text column, unlike Mermaid figures and images), the scroll wrapper, the accessible `<svg>`, both arrowhead markers, and the caption. The figure component only draws its contents.
 
 Visual language:
 
@@ -153,8 +153,9 @@ Visual language:
 
 Layout and accessibility:
 
-- Fixed `viewBox` about 900 wide. `DiagramFigure` scales it to the column with a `min-w-[640px]` floor so labels stay legible; phones scroll sideways.
-- Keep about 85px or more between connected nodes so edge labels fit without touching arrowheads. Draw nodes last so lines tuck under them.
+- Fixed `viewBox` exactly 680 wide, the width of the text column, so text renders at its CSS size. A wider viewBox shrinks every label. `DiagramFigure` keeps a `min-w-[600px]` floor so labels stay legible; phones scroll sideways.
+- If a row doesn't fit in 680, restructure it (wrap a long chain into two rows, stack a label above its values) rather than shrinking text.
+- Make each gap between connected nodes wider than its edge label so labels don't touch arrowheads. Estimate widths at about 7.5px per character for `nd-mono`, 6.5px for `nd-small`, and 8.3px for `nd-eyebrow`. Draw nodes last so lines tuck under them.
 - `title` names the figure and `description` states what it shows in prose; `DiagramFigure` wires them up as `role="img"` with `<title>`/`<desc>`. Children need no ARIA.
 - Ids are document-global. Give each figure a unique short `id` prefix (`tvd`, `tpd`, …); `DiagramFigure` and `arrow` derive every id from it.
 

@@ -7,8 +7,8 @@ import { DiagramFigure } from './diagram-primitives'
  * firmware.
  */
 
-const AXIS_X0 = 170
-const PX_PER_MINUTE = 65
+const AXIS_X0 = 130
+const PX_PER_MINUTE = 52
 const DROP_AT = 6
 const BANNER_AT = DROP_AT + 2
 const END_AT = 10
@@ -32,16 +32,16 @@ export function EpaperRefreshDiagram() {
   return (
     <DiagramFigure
       id="erd"
-      viewBox="0 30 900 184"
+      viewBox="0 30 680 184"
       title="When the e-ink dashboard redraws"
       description="While connected to Home Assistant, the panel does a partial refresh once a minute, a fast redraw when a service changes state, and periodic full refreshes. When the connection drops it redraws quickly, then keeps showing the last data. Two minutes later it shows an offline banner."
       caption="E-paper keeps its last image, so a dead connection would look healthy. After two minutes without data, the panel says so."
     >
       {/* Lane labels */}
-      <text x={20} y={LANE_HA_Y + 4} className="nd-eyebrow">
+      <text x={0} y={LANE_HA_Y + 4} className="nd-eyebrow">
         Home Assistant
       </text>
-      <text x={20} y={LANE_SCREEN_Y + 4} className="nd-eyebrow">
+      <text x={0} y={LANE_SCREEN_Y + 4} className="nd-eyebrow">
         Screen
       </text>
 
@@ -121,7 +121,7 @@ export function EpaperRefreshDiagram() {
         textAnchor="middle"
         className="nd-small nd-muted"
       >
-        still shows old data
+        shows stale data
       </text>
       <text x={xAt(BANNER_AT) + 6} y={LANE_SCREEN_Y - 22} className="nd-small nd-accent-text">
         offline banner
@@ -134,12 +134,8 @@ export function EpaperRefreshDiagram() {
       >
         service changed: fast redraw
       </text>
-      <text
-        x={xAt(DROP_AT)}
-        y={LANE_SCREEN_Y + 30}
-        textAnchor="middle"
-        className="nd-small nd-muted nd-halo"
-      >
+      {/* Starts just left of the drop so it clears the service-change label. */}
+      <text x={xAt(DROP_AT) - 10} y={LANE_SCREEN_Y + 30} className="nd-small nd-muted nd-halo">
         dropped: fast redraw
       </text>
 

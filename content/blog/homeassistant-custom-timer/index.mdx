@@ -8,7 +8,7 @@ cover:
   imageFile: "./cover.png"
 ---
 
-I've been building a little Stream-Deck-style control panel for my desk that talks to Home Assistant (future more in-depth blog post coming soon). However, I want to share this deep dive into Home Assitant timers first.
+I've been building a little Stream-Deck-style control panel for my desk that talks to Home Assistant (future more in-depth blog post coming soon). However, I want to share this deep dive into Home Assistant timers first.
 
 I often set a timer for something in the kitchen, and then hop back on the computer while it runs. So I wanted to mirror the Home Assistant timer that I'd set via the Voice PE to the deck's display and trigger an alert animation on its screen as well.
 
@@ -30,9 +30,9 @@ Concretely that meant three things:
 2. **Point the voice agent at it.** I turned off "Prefer handling commands locally" so the Voice PE stopped grabbing "set a timer" itself, and added a few lines to my LLM agent's system prompt telling it to always call `timer.start` on `timer.kitchen`.
 3. **Bridge the alarm back.** Routing around the native timer meant the Voice PE's `on_timer_finished` never fired, so it went silent. The alarm is driven by an internal `timer_ringing` switch (marked `internal: true`), but its `id` still exists in the compiled firmware — so a one-line template button that flips it, plus an automation on the helper's `timer.finished` event, brought the native ring back.
 
-This worked, the panel showed the countdown and the Voice PE rang. But it had a some downsides.
+This worked, the panel showed the countdown and the Voice PE rang. But it had some downsides.
 
-First,the Voice PE's **LED countdown ring** never animated, because, just like the alarm, that ring is driven entirely by the device's internal timer objects, with no external hook to trigger it. In addition, disabling "Prefer handling commands locally" was also a pure downgrade. There are a few other commands I use often like "what's the weather" that it's able to handle itself much faster by skipping the LLM call entirely.
+First, the Voice PE's **LED countdown ring** never animated, because, just like the alarm, that ring is driven entirely by the device's internal timer objects, with no external hook to trigger it. In addition, disabling "Prefer handling commands locally" was also a pure downgrade. There are a few other commands I use often like "what's the weather" that it's able to handle itself much faster by skipping the LLM call entirely.
 
 ## A cleaner approach: let the Voice PE keep its timer
 
@@ -93,3 +93,5 @@ It's filtered to just the entities you name (so the frames stay tiny — the esp
 ## The result
 
 I say "set a timer for two minutes" like always. The Voice PE starts its native timer — LED ring and all — and mirrors it into `timer.kitchen`, which my desk panel watches and counts down. When it finishes, the Voice PE rings its real alarm and the panel flashes. One helper entity ties it all together, and the timer is now visible to anything in my house that can speak websocket, not just the satellite that set it.
+
+<VoiceTimerMirrorDiagram />

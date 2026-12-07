@@ -8,18 +8,18 @@ const ID = 'bod'
  * custom BLE GATT writes.
  */
 
-const BROWSER_X = 150
-const API_X = 450
-const FRAME_X = 750
+const BROWSER_X = 90
+const API_X = 340
+const FRAME_X = 590
 // Labels sit between the browser and API lifelines, clear of both.
-const LABEL_X = 300
+const LABEL_X = (BROWSER_X + API_X) / 2
 const LIFELINE_BOTTOM = 400
 
 export function BleOnboardingDiagram() {
   return (
     <DiagramFigure
       id={ID}
-      viewBox="0 28 900 392"
+      viewBox="0 28 680 392"
       title="Domino Frame onboarding over Web Bluetooth"
       description="The browser connects to the frame's BLE service, registers the frame with the API and gets back an API key, then writes Wi-Fi credentials and the frame configuration to BLE characteristics and sends complete_setup. The frame joins Wi-Fi with NetworkManager and saves config.json."
       caption={
@@ -52,19 +52,19 @@ export function BleOnboardingDiagram() {
         <tspan className="nd-mono">complete_setup</tspan>
       </Message>
 
-      {/* Bracket naming the three writes as BLE characteristics */}
-      <line x1={792} y1={258} x2={792} y2={352} className="nd-divider" />
-      <text x={804} y={302} className="nd-small nd-muted">
+      {/* Bracket naming the three writes as BLE characteristics, left of the browser */}
+      <line x1={BROWSER_X - 12} y1={258} x2={BROWSER_X - 12} y2={352} className="nd-divider" />
+      <text x={BROWSER_X - 22} y={302} textAnchor="end" className="nd-small nd-muted">
         BLE GATT
       </text>
-      <text x={804} y={317} className="nd-small nd-muted">
+      <text x={BROWSER_X - 22} y={317} textAnchor="end" className="nd-small nd-muted">
         writes
       </text>
 
-      <Node x={BROWSER_X - 80} y={40} w={160} title="Browser" sub="Web Bluetooth" />
-      <Node x={API_X - 80} y={40} w={160} title="API" sub="Next.js on Vercel" />
-      <Node x={FRAME_X - 80} y={40} w={160} title="Frame" sub="Go app · BlueZ" />
-      <Node x={FRAME_X - 90} y={364} w={180} title="Join Wi-Fi" sub="nmcli → config.json" mono />
+      <Node x={BROWSER_X - 75} y={40} w={150} title="Browser" sub="Web Bluetooth" />
+      <Node x={API_X - 75} y={40} w={150} title="API" sub="Next.js on Vercel" />
+      <Node x={FRAME_X - 75} y={40} w={150} title="Frame" sub="Go app · BlueZ" />
+      <Node x={FRAME_X - 85} y={364} w={170} title="Join Wi-Fi" sub="nmcli → config.json" mono />
     </DiagramFigure>
   )
 }

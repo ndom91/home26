@@ -5,11 +5,11 @@ import { DiagramFigure } from './diagram-primitives'
  * connection. Accent dots are hybrid post-quantum.
  */
 
-const LABEL_X = 20
+// Each row puts the connection name on one line and its three results below it.
 const COLUMNS = [
-  { label: 'Key exchange', x: 330 },
-  { label: 'Host key', x: 520 },
-  { label: 'User key', x: 710 },
+  { label: 'Key exchange', x: 0 },
+  { label: 'Host key', x: 230 },
+  { label: 'User key', x: 460 },
 ]
 
 type Cell = { algorithm: string; hybrid: boolean }
@@ -45,21 +45,18 @@ const ROWS: Row[] = [
   },
 ]
 
-const FIRST_ROW_Y = 70
-const ROW_STEP = 42
+const FIRST_ROW_TOP = 40
+const ROW_STEP = 72
 
 export function SshResultsDiagram() {
   return (
     <DiagramFigure
       id="srd"
-      viewBox="0 0 900 172"
+      viewBox="0 0 680 254"
       title="What each test connection negotiated"
       description="OPNsense with default preferences: hybrid key exchange, classical Ed25519 host key, hybrid user key. OPNsense with the host key forced: all three hybrid. Debian and Ubuntu: hybrid key exchange, classical Ed25519 host key, classical RSA user key."
       caption="Accent dots are hybrid post-quantum. Every connection got a post-quantum key exchange, even where the keys stayed classical."
     >
-      <text x={LABEL_X} y={26} className="nd-eyebrow">
-        Connection
-      </text>
       {COLUMNS.map((column) => (
         <text key={column.label} x={column.x} y={26} className="nd-eyebrow">
           {column.label}
@@ -67,11 +64,12 @@ export function SshResultsDiagram() {
       ))}
 
       {ROWS.map((row, r) => {
-        const y = FIRST_ROW_Y + r * ROW_STEP
+        const top = FIRST_ROW_TOP + r * ROW_STEP
+        const cellY = top + 52
         return (
           <g key={`${row.name}-${row.note}`}>
-            <line x1={LABEL_X} y1={y - 26} x2={880} y2={y - 26} className="nd-divider" />
-            <text x={LABEL_X} y={y} className="nd-body">
+            <line x1={0} y1={top} x2={680} y2={top} className="nd-divider" />
+            <text x={0} y={top + 26} className="nd-body">
               {row.name}
               <tspan className="nd-small nd-muted"> · {row.note}</tspan>
             </text>
@@ -79,13 +77,13 @@ export function SshResultsDiagram() {
               <g key={COLUMNS[i].label}>
                 <circle
                   cx={COLUMNS[i].x + 5}
-                  cy={y - 4}
+                  cy={cellY - 4}
                   r={4.5}
                   className={cell.hybrid ? 'nd-dot-on' : 'nd-dot-off'}
                 />
                 <text
                   x={COLUMNS[i].x + 18}
-                  y={y}
+                  y={cellY}
                   className={cell.hybrid ? 'nd-mono' : 'nd-mono nd-muted'}
                 >
                   {cell.algorithm}

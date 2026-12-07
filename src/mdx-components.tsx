@@ -9,6 +9,8 @@ import Zoom from 'react-medium-image-zoom'
 import { BleOnboardingDiagram } from './components/mdx/ble-onboarding-diagram'
 import { CodeFigure } from './components/mdx/code-block'
 import { EpaperRefreshDiagram } from './components/mdx/epaper-refresh-diagram'
+import { MatterCommissioningDiagram } from './components/mdx/matter-commissioning-diagram'
+import { MatterStackDiagram } from './components/mdx/matter-stack-diagram'
 import { MermaidFigure } from './components/mdx/mermaid'
 import { MixedMessageDiagram } from './components/mdx/mixed-message-diagram'
 import { ScreenshotLink } from './components/mdx/screenshot-link'
@@ -16,6 +18,7 @@ import { SshHandshakeDiagram } from './components/mdx/ssh-handshake-diagram'
 import { SshResultsDiagram } from './components/mdx/ssh-results-diagram'
 import { ThreadVlanDiagram } from './components/mdx/thread-vlan-diagram'
 import { TranslationPipelineDiagram } from './components/mdx/translation-pipeline-diagram'
+import { VoiceTimerMirrorDiagram } from './components/mdx/voice-timer-mirror-diagram'
 import { ProgressiveImage } from './components/ProgressiveImage'
 import { normalizeLinkScreenshotTarget } from './lib/link-screenshot'
 
@@ -31,11 +34,14 @@ export const mdxComponents: MDXComponents = {
   EpaperRefreshDiagram: EpaperRefreshDiagram as unknown as MDXComponent,
   figure: CodeFigure as unknown as MDXComponent,
   img: MdxImage as unknown as MDXComponent,
+  MatterCommissioningDiagram: MatterCommissioningDiagram as unknown as MDXComponent,
+  MatterStackDiagram: MatterStackDiagram as unknown as MDXComponent,
   MermaidFigure: MermaidFigure as unknown as MDXComponent,
   MixedMessageDiagram: MixedMessageDiagram as unknown as MDXComponent,
   ScreenshotLink: ScreenshotLink as unknown as MDXComponent,
   SshHandshakeDiagram: SshHandshakeDiagram as unknown as MDXComponent,
   SshResultsDiagram: SshResultsDiagram as unknown as MDXComponent,
+  VoiceTimerMirrorDiagram: VoiceTimerMirrorDiagram as unknown as MDXComponent,
   table: MdxTable as unknown as MDXComponent,
   ThreadVlanDiagram: ThreadVlanDiagram as unknown as MDXComponent,
   TranslationPipelineDiagram: TranslationPipelineDiagram as unknown as MDXComponent,

@@ -30,16 +30,18 @@ Thread runs exclusively over IPv6. So if your home network can't at least intern
 > [!NOTE]
 > You **do not** need a public IPv6 address from your ISP to run Thread. Simply enabling support on your local router is sufficient.
 
-Thread, being designed for consumer smart home use, also does not support more complex network topologies like VLANs. This means that if you're network at home is segregated via VLANs and Subnets, you'll need to make sure that your Thread devices are all on the same subnet as your Thread Border Router. Additional experimentation to work around this can be found [below](#subnetting).
+Thread, being designed for consumer smart home use, also does not support more complex network topologies like VLANs. This means that if your network at home is segregated via VLANs and Subnets, you'll need to make sure that your Thread devices are all on the same subnet as your Thread Border Router. Additional experimentation to work around this can be found [below](#subnetting).
 
 ## Jumping the gun
 
 Okay so far we've established that Matter is the API, so to speak, and Thread is the physical link layer protocol over which Matter often (but not exclusively!) runs.
 
-My very first, uninformed, attempt to be an early adopter here resulted in me buying the [Ikea Drigeria hub](https://www.ikea.com/de/de/p/dirigera-hub-fuer-smarte-produkte-weiss-smart-10503406/) which I'd read just added Matter support in a recent firmware update. I was under the impression that I could use this for both the Ikea smart home devices, as well as any other Matter / Thread devices. Unfortunately Ikea's implementation is using Zigbee as underlying radio, but does use Matter as the API layer.
+My very first, uninformed, attempt to be an early adopter here resulted in me buying the [Ikea Dirigera hub](https://www.ikea.com/de/de/p/dirigera-hub-fuer-smarte-produkte-weiss-smart-10503406/) which I'd read just added Matter support in a recent firmware update. I was under the impression that I could use this for both the Ikea smart home devices, as well as any other Matter / Thread devices. Unfortunately Ikea's implementation is using Zigbee as underlying radio, but does use Matter as the API layer.
+
+<MatterStackDiagram />
 
 > [!NOTE]
-> I've actually been really happy with the Ikea smart-home line of products. They're super easy to setup, reliable, and plug into Homeassistant very well via the [Drigeria integration](https://github.com/sanjoyg/dirigera_platform).
+> I've actually been really happy with the Ikea smart-home line of products. They're super easy to setup, reliable, and plug into Homeassistant very well via the [Dirigera integration](https://github.com/sanjoyg/dirigera_platform).
 
 ## Hardware
 
@@ -82,6 +84,8 @@ Once installed, provisioning new devices works by using your Android / iOS devic
 
 Once scanned, your phone will attempt to connect to the device via the discovery capabilities the QR code says the device supports. I've only ever encountered Bluetooth as the discovery capability, so the smartphone then uses Bluetooth Low Energy (BLE) to initiate the pairing process with the target Matter + Thread device. Once it's been joined to your physical Thread network, Homeassistant will begin to look for the target device on the network. OpenThread Border Router will publish a service under the mDNS prefix `_meshcop._udp` as defined in the Thread specification. This helps devices find your Border Router. Once found, Homeassistant creates the device entries which can then be found under the "Matter" integration on your Homeassistant's "Integrations/Devices" page. This is where I was stuck for a long, long time :lolsob:, more info below.
 
+<MatterCommissioningDiagram />
+
 > [!NOTE]
 > It is important to note that not every feature of your chosen device may be available to you if you decide to use it via Matter + Thread. For example, the Matter specification defines which functionalities your device can expose. So it might not support advanced features like setting scenes on your LED strip or measuring power on your smart power sockets. Something that might have been possible when the same device was used over Wifi and the manufacturer's own app might not be now, since the manufacturer is now not writing and controlling the whole API.
 >
@@ -120,7 +124,7 @@ Android doesn't support DHCPv6 yet, so you'll need to ensure that your network s
   - Each interface should have IPv6 enabled and a static address assigned to them.
   - Then you'll notice that a new "Router Advertisement" service appears in your sidebar
   - In the Router Advertisement section, ensure each interface is set to "Unmanaged", which enables SLAAC-only (no DHCPv6) and that "Advertise Default Gateway"	is enabled.
-  - I also noticed that under "System" -> "Gateways" my relevant interfaces IPv6 Gateways didnt have any IP added. So I ensured they had the IP of the interface set as the gateway IP that will be shared to client devices.
+  - I also noticed that under "System" -> "Gateways" my relevant interfaces IPv6 Gateways didn't have any IP added. So I ensured they had the IP of the interface set as the gateway IP that will be shared to client devices.
   - I also noticed that when using Tailscale (the official VPN add-on in OPNSense under VPN -> Tailscale), it would add itself and its IPv6 Subnet as the default route for IPv6. I'm not sure how much of an issue this is, but I always disabled Tailscale when trying to provision and add a new Thread/Matter device.
   - In regard to firewall rules, I have the following enabled on the AP interface / network:
     - Allow IPv4/v6, any direction, any source / destination, ports 5540-5541 - These are the Matter autodiscovery ports
@@ -131,7 +135,7 @@ Android doesn't support DHCPv6 yet, so you'll need to ensure that your network s
 </details>
 
 > [!NOTE]
-> If, like me, you're only familiar with ICMP as the protocol used by `ping` requests (i.e. an ICMP `echo`), then you'll be pleased to learn that in IPv6 ICMP messages are used for much more then just ping. There are many predefined ICMPv6 message types and they are commonly used for important network management functoins such as SLAAC, but also neighbor discovery, router advertisements, etc.
+> If, like me, you're only familiar with ICMP as the protocol used by `ping` requests (i.e. an ICMP `echo`), then you'll be pleased to learn that in IPv6 ICMP messages are used for much more than just ping. There are many predefined ICMPv6 message types and they are commonly used for important network management functions such as SLAAC, but also neighbor discovery, router advertisements, etc.
 
 ### Wifi
 
@@ -143,14 +147,14 @@ Many of the things mentioned in this post hopefully shouldn't be required knowle
 
 After struggling with my setup for a few days, I'm still a bit unsure how to feel about Thread + Matter as technologies. Are they ready for prime time? If you just read through this whole post, then you'll probably agree with my initial gut feeling of "no way!". However, the more I think about it, the more I think most of the issues I ran into were due to my "unusual" network configuration and my inability to stop fiddling with settings 😂. I think (hope) that an average consumer that has a Nest Max or Apple Homepod at home and their ISP's router would have success much more quickly than I had. If that's not the case I'd love to hear your story though.
 
-With all that being said, I think I'd hesitantly recommend folks dip their toes into Matter + Thread. If and only if they're also not afraid of being an early adopter and maybe paying that tax with some debugging and tweaking of their network. After all, it was a great learning experience for me and I definitely came out the other end being more knowledgable about networking generally, and IPv6 specifically.
+With all that being said, I think I'd hesitantly recommend folks dip their toes into Matter + Thread. If and only if they're also not afraid of being an early adopter and maybe paying that tax with some debugging and tweaking of their network. After all, it was a great learning experience for me and I definitely came out the other end being more knowledgeable about networking generally, and IPv6 specifically.
 
 ## Notes
 
 Some other notes that I didn't know where to put here, but that I found helpful while debugging and troubleshooting.
 
 - Homeassistant has a great [Matter documentation page](https://www.home-assistant.io/integrations/matter/) that includes some troubleshooting tips, common problems and solutions.
-- The Border Router will advertise itself under the `_meshcop._udp` mDNS prefix, as previously mentioned, but the devices themselves will also advertise their hostnames under the `_matter._udp` mDNS prefix. This can be helpful to see if your device is advertising itself properly and if it's reachable from your Homeassistant instance. There is a useful Android app to browser mDNS services on your local network called [Service Browser](https://play.google.com/store/apps/details?id=com.druk.servicebrowser). An iOS alternative I haven't personally tried is [DNS-SD Browser](https://apps.apple.com/app/discovery-dns-sd-browser/id305441017).
+- The Border Router will advertise itself under the `_meshcop._udp` mDNS prefix, as previously mentioned, but the devices themselves will also advertise their hostnames under the `_matter._udp` mDNS prefix. This can be helpful to see if your device is advertising itself properly and if it's reachable from your Homeassistant instance. There is a useful Android app to browse mDNS services on your local network called [Service Browser](https://play.google.com/store/apps/details?id=com.druk.servicebrowser). An iOS alternative I haven't personally tried is [DNS-SD Browser](https://apps.apple.com/app/discovery-dns-sd-browser/id305441017).
 - On a computer, there are the `avahi-*` tools, such as `avahi-browse-domains` to browse all available mDNS hosts, as well as `avahi-resolve` to attempt resolving specific hostnames. Both were helpful in debugging.
 - Homeassistant will run its own mDNS daemon, so I disabled the `avahi-daemon` systemd service on the host to avoid interference there and disabled mDNS in the `systemd-resolved` config as well.
 - There are many IPv6 multicast addresses that you can ping to get a response from certain device types which can be useful for debugging to see if devices can see one another. Some of the useful ones include:

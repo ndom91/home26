@@ -27,13 +27,13 @@ export function DiagramFigure({
 }) {
   return (
     <figure className="diagram-figure not-prose @container my-10">
-      {/* Below the svg's 640px floor the figure scrolls; pad so the scrollbar clears the drawing. */}
-      <div className="overflow-x-auto @max-[640px]:pb-4">
+      {/* Below the svg's 600px floor the figure scrolls; pad so the scrollbar clears the drawing. */}
+      <div className="overflow-x-auto @max-[600px]:pb-4">
         <svg
           viewBox={viewBox}
           role="img"
           aria-labelledby={`${id}-title ${id}-desc`}
-          className="block h-auto w-full min-w-[640px]"
+          className="block h-auto w-full min-w-[600px]"
         >
           <title id={`${id}-title`}>{title}</title>
           <desc id={`${id}-desc`}>{description}</desc>

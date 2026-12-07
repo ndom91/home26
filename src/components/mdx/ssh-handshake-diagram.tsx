@@ -8,8 +8,9 @@ const ID = 'shd'
  */
 
 // Client and server are a header node with a dashed lifeline below it.
-const CLIENT_X = 105
-const SERVER_X = 795
+const CLIENT_X = 75
+const SERVER_X = 605
+const MID_X = (CLIENT_X + SERVER_X) / 2
 const LANE_X1 = CLIENT_X + 4
 const LANE_X2 = SERVER_X - 4
 
@@ -50,7 +51,7 @@ export function SshHandshakeDiagram() {
   return (
     <DiagramFigure
       id={ID}
-      viewBox="0 0 900 290"
+      viewBox="0 0 680 290"
       title="The three parts of an SSH connection"
       description="Between client and server, an SSH connection negotiates three things separately: the key exchange that encrypts the session, the server's host key, and your user key. Each one shows up as its own line in ssh -vv output."
       caption={
@@ -60,7 +61,7 @@ export function SshHandshakeDiagram() {
         </>
       }
     >
-      <text x={450} y={22} textAnchor="middle" className="nd-eyebrow">
+      <text x={MID_X} y={22} textAnchor="middle" className="nd-eyebrow">
         One connection, three separate choices
       </text>
 
@@ -70,18 +71,18 @@ export function SshHandshakeDiagram() {
       {LANES.map((lane) => (
         <g key={lane.title}>
           <LaneLine lane={lane} />
-          <text x={450} y={lane.y - 12} textAnchor="middle" className="nd-body">
+          <text x={MID_X} y={lane.y - 12} textAnchor="middle" className="nd-body">
             {lane.title}
             <tspan className="nd-small nd-muted"> · {lane.purpose}</tspan>
           </text>
-          <text x={450} y={lane.y + 20} textAnchor="middle" className="nd-mono nd-accent-text">
+          <text x={MID_X} y={lane.y + 20} textAnchor="middle" className="nd-mono nd-accent-text">
             {lane.debug}
           </text>
         </g>
       ))}
 
-      <Node x={CLIENT_X - 75} y={40} w={150} title="Client" sub="ssh 10.6p2" mono />
-      <Node x={SERVER_X - 75} y={40} w={150} title="Server" sub="sshd 10.6p2" mono />
+      <Node x={CLIENT_X - 65} y={40} w={130} title="Client" sub="ssh 10.6p2" mono />
+      <Node x={SERVER_X - 65} y={40} w={130} title="Server" sub="sshd 10.6p2" mono />
     </DiagramFigure>
   )
 }

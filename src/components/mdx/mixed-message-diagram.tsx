@@ -5,9 +5,9 @@ import { cx, DiagramFigure } from './diagram-primitives'
  * worker did with it. Accent lines reached the model.
  */
 
-const MESSAGE_X = 150
-const GUTTER_X = 134
-const TAG_X = 590
+const MESSAGE_X = 16
+const GUTTER_X = 0
+const TAG_X = 470
 
 type Line = {
   y: number
@@ -40,7 +40,7 @@ export function MixedMessageDiagram() {
   return (
     <DiagramFigure
       id="mmd"
-      viewBox="0 0 900 236"
+      viewBox="0 0 680 236"
       title="How the on-device worker handled one mixed-language message"
       description="A German support message. The two German sentences are translated. A pasted English error line is skipped. A German sentence containing a URL is translated with the URL masked out. A quoted English reply at the bottom is skipped as one block."
       caption="Only the highlighted lines reached the model. Every other kind of input needed its own rule to keep it out."
@@ -94,7 +94,7 @@ export function MixedMessageDiagram() {
         y2={QUOTE_BOTTOM - 2}
         className="nd-divider"
       />
-      <Tag y={198} muted="skip · quoted English, one block" />
+      <Tag y={198} muted="skip · quoted, one block" />
     </DiagramFigure>
   )
 }
