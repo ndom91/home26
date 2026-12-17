@@ -2,6 +2,7 @@
 // Keyed by lowercase `owner/repo`. Committed so the build never calls the
 // GitHub API — refresh with `pnpm stars` and commit the result.
 export const stars: Record<string, number> = {
+  'ndom91/agentpot': 3,
   'ndom91/ai-infra-monitoring': 1,
   'ndom91/android-hn': 1,
   'ndom91/briefkasten': 1179,
@@ -18,5 +19,6 @@ export const stars: Record<string, number> = {
   'ndom91/react-timezone-select': 243,
   'ndom91/svelte-infinite': 110,
   'ndom91/tmux-ai-window-name': 5,
+  'ndom91/voxel-ow': 2,
   'nextauthjs/next-auth': 28390,
 }

@@ -25,6 +25,33 @@ export type Project = {
 
 const projects: Project[] = [
   {
+    title: 'Voxel-Wöllstadt',
+    blurb:
+      'I turned open geodata into a 3D model of Ober-Wöllstadt, half a meter per voxel. The buses follow the local timetable, the weather matches the village, and the floodlights come on before home games.',
+    repo: 'https://github.com/ndom91/voxel-ow',
+    demo: 'https://voxel-woellstadt.de',
+    status: 'live',
+    tags: ['Three.js', 'Python', 'Open Data'],
+  },
+  {
+    title: 'llama-dash',
+    blurb:
+      'llama-dash turns a self-hosted local inference box into an observable, policy-controlled AI gateway: one UI for model state, request history, API keys, routing rules, proxy metrics, and client setup.',
+    repo: 'https://github.com/ndom91/llama-dash',
+    demo: 'https://llama-dash.dev',
+    status: 'live',
+    featured: true,
+    tags: ['TanStack', 'Local LLM', 'Observability'],
+  },
+  {
+    title: 'AgentPot',
+    blurb:
+      'A self-hosted honeypot for AI agents. Point a client at a decoy model API or MCP server and replay the session to see exactly which prompts and tool arguments it sent.',
+    repo: 'https://github.com/ndom91/AgentPot',
+    status: 'live',
+    tags: ['AI Agents', 'MCP', 'Security'],
+  },
+  {
     title: 'domino-wire',
     blurb:
       'Domino Wire brings reporting from different publishers together, groups articles into stories, and links related stories into narratives. Compare coverage, follow how events unfold, and find stories you may have missed.',
@@ -32,15 +59,6 @@ const projects: Project[] = [
     demo: 'https://dominowire.com',
     status: 'live',
     tags: ['News', 'RSS', 'Aggregator'],
-    featured: true,
-  },
-  {
-    title: 'open-plan-annotator',
-    blurb:
-      "A fully local agentic coding plugin that intercepts plan mode and opens an annotation UI in your browser. Mark up the plan, send structured feedback to the agent, and receive a revised version — iterate as many times as you need until you're ready to approve.",
-    repo: 'https://github.com/ndom91/open-plan-annotator',
-    status: 'live',
-    tags: ['Agent Plugin', 'TypeScript'],
   },
   {
     title: 'ESP32 e-ink Homelab Dashboard',
@@ -48,6 +66,15 @@ const projects: Project[] = [
     repo: 'https://github.com/ndom91/crowpanel-homelab-dashboard',
     status: 'live',
     tags: ['ESP32', 'Smart Home'],
+  },
+  {
+    title: 'open-plan-annotator',
+    blurb:
+      "A fully local agentic coding plugin that intercepts plan mode and opens an annotation UI in your browser. Mark up the plan, send structured feedback to the agent, and receive a revised version — iterate as many times as you need until you're ready to approve.",
+    repo: 'https://github.com/ndom91/open-plan-annotator',
+    status: 'live',
+    featured: true,
+    tags: ['Agent Plugin', 'TypeScript'],
   },
   {
     title: 'next-auth (Auth.js)',
@@ -88,17 +115,7 @@ const projects: Project[] = [
     tags: ['Python', 'Home Assistant'],
   },
   {
-    title: 'llama-dash',
-    blurb:
-      'llama-dash turns a self-hosted local inference box into an observable, policy-controlled AI gateway: one UI for model state, request history, API keys, routing rules, proxy metrics, and client setup.',
-    repo: 'https://github.com/ndom91/llama-dash',
-    demo: 'https://llama-dash.dev',
-    status: 'live',
-    featured: true,
-    tags: ['TanStack', 'Local LLM', 'Observability'],
-  },
-  {
-    title: 'ai-infra-monitoring',
+    title: 'artificialliabilities',
     blurb:
       'Tracking the balance sheet behind the AI build-out: GPU pricing, credit, and capex risk, with source-level provenance.',
     repo: 'https://github.com/ndom91/ai-infra-monitoring',
