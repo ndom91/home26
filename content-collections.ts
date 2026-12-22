@@ -6,7 +6,13 @@ import {
 import readingTime from 'reading-time'
 import * as v from 'valibot'
 import { imageLqip } from './src/lib/image-lqip'
-import { imageVariants, socialImageQuery, srcsetQuery, variantQuery } from './src/lib/image-variants'
+import {
+  COVER_QUALITY,
+  imageVariants,
+  socialImageQuery,
+  srcsetQuery,
+  variantQuery,
+} from './src/lib/image-variants'
 import { extractHeadings } from './src/lib/post-headings'
 import { descriptionFromContent, slugFromPath } from './src/lib/post-meta'
 import { collectBlogLinkTargets } from './src/lib/link-screenshot-targets'
@@ -38,6 +44,21 @@ function imageImportPath(postPath: string, imageFile: string) {
   return `#content/blog/${imageFilePath(postPath, imageFile)}`
 }
 
+/** Display URL, srcset and blurred placeholder for one cover file. */
+async function coverAssets(postPath: string, imageFile: string | undefined) {
+  if (!imageFile) return null
+
+  const filePath = `${process.cwd()}/content/blog/${imageFilePath(postPath, imageFile)}`
+  const importPath = imageImportPath(postPath, imageFile)
+  const { width, widths } = await imageVariants(filePath)
+
+  return {
+    url: createDefaultImport<string>(`${importPath}${variantQuery(widths.at(-1) ?? width, COVER_QUALITY)}`),
+    srcSet: createDefaultImport<string>(`${importPath}${srcsetQuery(widths, COVER_QUALITY)}`),
+    lqip: await imageLqip(filePath),
+  }
+}
+
 function linkScreenshotUrlsFromContent(content: string) {
   return signLinkScreenshotUrls(collectBlogLinkTargets(content))
 }
@@ -65,6 +86,8 @@ const posts = defineCollection({
     cover: v.optional(
       v.object({
         imageFile: v.string(),
+        // Shown instead of imageFile in the dark theme. Social cards keep imageFile.
+        darkImageFile: v.optional(v.string()),
       })
     ),
     content: v.string(),
@@ -76,13 +99,8 @@ const posts = defineCollection({
       throw new Error(`Missing publishedAt/date frontmatter for post: ${post._meta.filePath}`)
     }
 
-    const coverPath = post.cover
-      ? `${process.cwd()}/content/blog/${imageFilePath(post._meta.filePath, post.cover.imageFile)}`
-      : null
-    const coverVariants = coverPath ? await imageVariants(coverPath) : null
-    const coverImport = post.cover
-      ? imageImportPath(post._meta.filePath, post.cover.imageFile)
-      : null
+    const cover = await coverAssets(post._meta.filePath, post.cover?.imageFile)
+    const darkCover = await coverAssets(post._meta.filePath, post.cover?.darkImageFile)
 
     return {
       title: post.title,
@@ -96,18 +114,17 @@ const posts = defineCollection({
       readTimeSeconds: readTimeSecondsFromContent(post.content),
       headings: await extractHeadings(post.content),
       linkScreenshotUrls: await linkScreenshotUrlsFromContent(post.content),
-      coverImageUrl:
-        coverImport && coverVariants
-          ? createDefaultImport<string>(`${coverImport}${variantQuery(coverVariants.widths.at(-1) ?? coverVariants.width)}`)
-          : null,
-      coverImageSrcSet:
-        coverImport && coverVariants
-          ? createDefaultImport<string>(`${coverImport}${srcsetQuery(coverVariants.widths)}`)
-          : null,
-      coverImageSocialUrl: coverImport
-        ? createDefaultImport<string>(`${coverImport}${socialImageQuery()}`)
+      coverImageUrl: cover?.url ?? null,
+      coverImageSrcSet: cover?.srcSet ?? null,
+      coverImageSocialUrl: post.cover
+        ? createDefaultImport<string>(
+            `${imageImportPath(post._meta.filePath, post.cover.imageFile)}${socialImageQuery()}`
+          )
         : null,
-      coverImageLqip: coverPath ? await imageLqip(coverPath) : null,
+      coverImageLqip: cover?.lqip ?? null,
+      coverImageDarkUrl: darkCover?.url ?? null,
+      coverImageDarkSrcSet: darkCover?.srcSet ?? null,
+      coverImageDarkLqip: darkCover?.lqip ?? null,
       bodyPath: post._meta.filePath,
     }
   },

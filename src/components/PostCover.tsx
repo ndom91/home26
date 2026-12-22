@@ -1,7 +1,7 @@
 import type { ImgHTMLAttributes } from 'react'
 import type { PostListItem } from '../lib/blog'
+import { CoverImage } from './CoverImage'
 import { FieldNoteBadge } from './FieldNoteBadge'
-import { ProgressiveImage } from './ProgressiveImage'
 
 // Shared shell for post list cards (PostCard, FeaturedPostCard); both run the pointer sweep.
 export const postCardShellClass =
@@ -18,14 +18,7 @@ export function PostCover({ post, className, imageClassName, ...imageProps }: Po
 
   return (
     <div className={className}>
-      <ProgressiveImage
-        src={post.coverImageUrl}
-        srcSet={post.coverImageSrcSet ?? undefined}
-        placeholderSrc={post.coverImageLqip}
-        alt=""
-        className={imageClassName}
-        {...imageProps}
-      />
+      <CoverImage post={post} className={imageClassName} {...imageProps} />
       {post.type === 'field-notes' ? <FieldNoteBadge /> : null}
     </div>
   )

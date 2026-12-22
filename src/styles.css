@@ -458,6 +458,12 @@
   }
 }
 
+/* Theme-specific images: both are in the HTML, only the matching one shows. */
+html[data-theme='dark'] [data-only-theme='light'],
+html:not([data-theme='dark']) [data-only-theme='dark'] {
+  display: none;
+}
+
 html[data-theme='dark'] .image-outline {
   outline-color: rgb(255 255 255 / 0.1);
 }

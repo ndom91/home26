@@ -5,18 +5,21 @@ import { SOCIAL_IMAGE } from './social-meta'
 // 1600 covers the widest render (42rem prose / half-width covers) at 2x.
 const VARIANT_WIDTHS = [640, 1024, 1600]
 
+// Grainy covers barely compress; 65 looks the same as the default 80 and is ~30% smaller.
+export const COVER_QUALITY = 65
+
 const RASTER_IMAGE = /\.(jpe?g|png|webp|avif|tiff?)$/i
 
 export function isRasterImage(path: string) {
   return RASTER_IMAGE.test(path)
 }
 
-export function variantQuery(width: number) {
-  return `?w=${width}&format=webp`
+export function variantQuery(width: number, quality = 80) {
+  return `?w=${width}&format=webp&quality=${quality}`
 }
 
-export function srcsetQuery(widths: number[]) {
-  return `?w=${widths.join(';')}&format=webp&as=srcset`
+export function srcsetQuery(widths: number[], quality = 80) {
+  return `?w=${widths.join(';')}&format=webp&quality=${quality}&as=srcset`
 }
 
 // JPEG because LinkedIn and some Slack/iMessage unfurlers still choke on WebP.

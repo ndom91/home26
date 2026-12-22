@@ -32,6 +32,7 @@ The site should stay static, lean, and fast. Blog content lives in this reposito
 - `content/blog/**/index.mdx` and `content/blog/*.mdx` contain blog posts.
 - `src/components/mdx/` contains React components intended for MDX usage.
 - `src/mdx-components.tsx` provides the MDX component mapping.
+- `scripts/covers/` draws the post covers; see Post Covers below.
 - `vite.config.ts` wires together Cloudflare, Content Collections, Tailwind, MDX, TanStack Start, React, and MDX rehype/remark plugins.
 - `wrangler.jsonc` configures the Cloudflare Worker entrypoint and compatibility settings.
 - `README.md` is intentionally concise and project-facing; keep operational details here in `AGENTS.md` if they are mainly for coding agents.
@@ -51,6 +52,7 @@ tags:
   - example
 cover:
   imageFile: ./cover.png
+  darkImageFile: ./cover.dark.png
 discussionAtprotoUri: at://did:plc:example/app.bsky.feed.post/example
 ---
 
@@ -64,6 +66,7 @@ Notes:
 - If `description` is omitted, it is derived from the first suitable content paragraph.
 - Slugs are derived from the file path. For example, `content/blog/macbook/index.mdx` becomes `/blog/macbook`; `content/blog/hello-mdx.mdx` becomes `/blog/hello-mdx`.
 - Keep drafts outside `content/blog/`: everything there is compiled and shipped.
+- `cover.darkImageFile` is optional and replaces the cover in the dark theme. Social cards always use `imageFile`.
 - Cover images are imported at build time through the `#content/*` import alias.
 
 ## MDX Pipeline
@@ -122,6 +125,42 @@ Notes:
 - pele targets Mermaid 12.1.0 syntax but uses its own layout and visual style.
 - In Node, pele estimates text widths from built-in font metrics, not the site fonts. Very long labels may fit slightly loose or tight; prefer multiline `<br/>` labels.
 - `linkStyle` (per-edge colors) and `subgraph ... direction` are honored. `linkStyle` indices are edge-declaration order across the whole graph, so reordering edges shifts them.
+
+## Post Covers
+
+Every post has a light and a dark cover, drawn by code rather than an image model so the set stays consistent. Each is one small 3D scene (signed-distance shapes) that gets lit and shaded with speckle, echoing the homepage globe.
+
+- `scripts/covers/scenes.py` holds the shape helpers, one scene function per post, and the `COVERS` table (camera, background globe, light).
+- `scripts/covers/render.py` traces, lights, and prints them. It needs [uv](https://docs.astral.sh/uv/), which installs the pinned Python dependencies by itself.
+
+```sh
+uv run scripts/covers/render.py --out /tmp/drafts <slug>   # draft
+uv run scripts/covers/render.py <slug>                     # writes cover.png and cover.dark.png into the post
+uv run scripts/covers/render.py --all                      # redraw everything, after a style change
+```
+
+To add one:
+
+1. Write a scene function in `scenes.py`. It takes a point and returns the distance to the nearest surface and that surface's brightness.
+2. Register it in `COVERS` under the post's folder name.
+3. Draft it, look at both themes and at card size, then render it into the post.
+4. Set both `cover.imageFile` and `cover.darkImageFile` in the frontmatter, and commit the PNGs. The site build does not run the renderer.
+
+Style:
+
+- One idea per cover, built from a few chunky lit forms. Abstract, but it should come from what the post is about. No text or logos.
+- Plum and rose only. Tone comes from light and a surface's brightness, never a new color.
+- Keep the subject within y 190-1010 of 1200. The social card crops to 1.91:1. Fix clipping with `zoom` and `shift`.
+
+When a scene looks wrong:
+
+- Flat, even pink: give large faces a recess (brightness around 0.25), a puffed surface (`pillow`), or a lower brightness, so the grain can fade across them.
+- Seen from underneath: use a negative `pitch`. Positive looks up from below, which suits upright panels but not things standing on a surface.
+- Murky front faces: raise `light_z`, or use a positive `yaw` to turn the face toward the light, which comes from the upper left.
+- Neighbors shading each other: move `light_x` closer to 0.
+- Dark all over: a scene that caps its distance too low reads as shadowed.
+
+On the site, `CoverImage` puts both covers in the HTML and CSS shows the one matching `data-theme`. They load lazily so the hidden one is not downloaded.
 
 ## Explainer Illustrations (Custom SVG)
 

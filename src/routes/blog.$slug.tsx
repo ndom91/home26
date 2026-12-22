@@ -3,11 +3,11 @@ import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { type CSSProperties, Suspense, useRef } from 'react'
 import { BlueskyComments } from '../components/BlueskyComments'
+import { CoverImage } from '../components/CoverImage'
 import { mobileNavClearance } from '../components/MobileNav'
 import { MobileToc } from '../components/MobileToc'
 import { LinkScreenshotProvider } from '../components/mdx/link-screenshot-context'
 import { PostShare } from '../components/PostShare'
-import { ProgressiveImage } from '../components/ProgressiveImage'
 import { SiteFooter } from '../components/SiteFooter'
 import { railGlassClass } from '../components/SiteHeader'
 import { TableOfContents } from '../components/TableOfContents'
@@ -232,12 +232,9 @@ function BlogPost() {
                   aria-hidden="true"
                 />
                 <div className="relative overflow-hidden border border-blog-rule bg-blog-panel shadow-[0_1.5rem_4rem_color-mix(in_oklab,var(--color-blog-accent)_18%,transparent)]">
-                  <ProgressiveImage
-                    src={meta.coverImageUrl}
-                    srcSet={meta.coverImageSrcSet ?? undefined}
+                  <CoverImage
+                    post={meta}
                     sizes="(min-width: 64rem) 50vw, 100vw"
-                    placeholderSrc={meta.coverImageLqip}
-                    alt=""
                     width="1448"
                     height="1086"
                     loading="eager"
